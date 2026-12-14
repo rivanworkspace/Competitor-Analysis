@@ -217,6 +217,7 @@ const BROKERS = [
         "Pusat Bantuan di aplikasi membuka Support Center web yang sama (support.mifx.com), termasuk bagian Pembukaan Akun. Jadi informasi KYC/CDD di aplikasi sama dengan versi web.",
         "Buka Akun Live dari aplikasi diawali verifikasi email.",
         "Alur pendaftaran akun live (dari rekaman layar aplikasi): 3 langkah, yaitu Upload Dokumen, Isi Formulir, dan Perjanjian. Di langkah Perjanjian nasabah membaca dan menyetujui 11 halaman formulir CDD Sederhana (PBK.CDDS.01 sampai PBK.CDDS.10), termasuk profil perusahaan pialang, simulasi/pengalaman transaksi, dokumen pemberitahuan risiko, perjanjian amanat, trading rules, dan kode akses transaksi.",
+        "Isi formulir PBK.CDDS.04 (aplikasi pembukaan rekening): data pribadi lengkap (KTP, NPWP, nama ibu kandung, status perkawinan, kontak), tujuan pembukaan rekening, pengalaman investasi, pertanyaan apakah ada keluarga yang bekerja di Bappebti/bursa/kliring, status pailit, kontak darurat, pekerjaan, daftar kekayaan (penghasilan per tahun, rumah, deposit bank), dan rekening bank untuk setor/tarik margin. Ini bentuk KYC dan profil sumber dana.",
         "Pernyataan sumber dana (PBK.CDDS.09): nasabah menyatakan dana yang dipakai adalah milik pribadi, bukan dana pihak lain, tidak berasal dari kejahatan (penipuan, korupsi, narkotika, pencucian uang, dll), dan tidak untuk pencucian uang atau pendanaan terorisme. Ini satu-satunya teks yang menyebut anti pencucian uang secara eksplisit di MIFX.",
         "Pemicu dokumen tambahan (layar setelah pendaftaran): setelah terverifikasi, nasabah bisa deposit awal Rp500 ribu hingga Rp10 juta. Nasabah diminta melengkapi dokumen jika: sudah punya akun live MIFX, deposit awal lebih dari Rp10 juta, equity lebih dari Rp25 juta, memiliki posisi terbuka maksimal 1 lot (sesuai teks di aplikasi), atau teridentifikasi sebagai PEP.",
         "Langkah lengkapi data: \"Lengkapi Data Anda\" (disebut untuk keamanan dan memenuhi regulasi), lalu upload foto NPWP atau Kartu Keluarga (KK) milik sendiri."
@@ -228,15 +229,21 @@ const BROKERS = [
         ["mifx_app_bantuan.jpg", "Aplikasi MIFX: Pusat Bantuan membuka Support Center web"],
         ["mifx_app_cdds01.jpg", "Pendaftaran live: Formulir PBK.CDDS.01, profil perusahaan pialang"],
         ["mifx_app_profil_pialang.jpg", "Pendaftaran live: profil, pengurus, dan pemegang saham MIFX"],
-        ["mifx_app_dokumen_lampiran.jpg", "Pendaftaran live: daftar dokumen yang dilampirkan"],
-        ["mifx_app_risiko.jpg", "Pendaftaran live: Dokumen Pemberitahuan Adanya Risiko (PBK.CDDS.05.2)"],
-        ["mifx_app_cdds09_dana.jpg", "Pendaftaran live: pernyataan dana milik sendiri, bukan hasil kejahatan/pencucian uang (PBK.CDDS.09)"],
-        ["mifx_app_cdds10.jpg", "Pendaftaran live: verifikasi kelengkapan CDD Sederhana (PBK.CDDS.10)"],
+        ["mifx_app_cdds02_simulasi.jpg", "PBK.CDDS.02: pernyataan telah melakukan simulasi transaksi (data diri diblur)"],
+        ["mifx_app_cdds04_rekening.jpg", "PBK.CDDS.04: aplikasi pembukaan rekening transaksi (data diri diblur)"],
+        ["mifx_app_cdds04_datapribadi.jpg", "PBK.CDDS.04: data pribadi, KTP, NPWP, nama ibu kandung, kontak (diblur)"],
+        ["mifx_app_cdds04_pertanyaan.jpg", "PBK.CDDS.04: tujuan, pengalaman, keluarga di Bappebti/bursa/kliring, pailit (jawaban diblur)"],
+        ["mifx_app_cdds04_kekayaan.jpg", "PBK.CDDS.04: pekerjaan dan daftar kekayaan / penghasilan (angka diblur)"],
+        ["mifx_app_cdds04_bank.jpg", "PBK.CDDS.04: rekening bank nasabah untuk setor/tarik margin (diblur)"],
+        ["mifx_app_dokumen_lampiran.jpg", "Daftar dokumen yang dilampirkan"],
+        ["mifx_app_risiko.jpg", "Dokumen Pemberitahuan Adanya Risiko (PBK.CDDS.05.2)"],
+        ["mifx_app_cdds09_full.jpg", "PBK.CDDS.09: pernyataan dana milik sendiri, bukan hasil kejahatan/pencucian uang (data diri diblur)"],
+        ["mifx_app_cdds10.jpg", "PBK.CDDS.10: verifikasi kelengkapan proses CDD Sederhana"],
         ["mifx_app_pemicu_dokumen.jpg", "Setelah pendaftaran: kapan nasabah diminta melengkapi dokumen"],
         ["mifx_app_lengkapi_data.jpg", "Lengkapi Data Anda"],
         ["mifx_app_upload_npwp.jpg", "Upload foto NPWP atau Kartu Keluarga"]
       ],
-      note: "Foto dari rekaman layar pendaftaran yang dilakukan sendiri. Frame yang memuat data pribadi (nama, KTP, alamat, rekening, penghasilan) sengaja tidak ditampilkan atau dipotong."
+      note: "Foto dari rekaman layar pendaftaran yang dilakukan sendiri. Semua data pribadi (nama, tanggal lahir, alamat, KTP, NPWP, kontak, rekening, penghasilan, dan jawaban kuesioner) sudah diblur."
     },
     docs: {
       "About Us": {
