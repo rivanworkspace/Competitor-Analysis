@@ -155,12 +155,33 @@ const BROKERS = [
           "Tidak ada halaman AML Policy di website, sitemap, maupun footer.",
           "Kebijakan Privasi bagian 3 menyebut pencegahan pencucian uang (AML), pendanaan terorisme (CTF), dan KYC sebagai dasar hukum pemrosesan data.",
           "Bagian 10: data transaksi dan verifikasi identitas disimpan sesuai jangka waktu peraturan pencegahan pencucian uang.",
-          "Penerapan terlihat di Help Center: verifikasi akun, verifikasi wajah, dan verifikasi tambahan Customer Due Diligence (CDD)."
+          "Penerapan terlihat di Help Center: verifikasi akun, verifikasi wajah, dan verifikasi tambahan Customer Due Diligence (CDD) Standar.",
+          "Dasar aturan (dikonfirmasi CS Finex lewat live chat): Peraturan Bappebti No. 10 Tahun 2021 tentang Penerimaan Nasabah secara Elektronik Online dengan Mekanisme CDD Sederhana, Pasal 9 ayat (1): jika equity nasabah bertambah menjadi lebih dari Rp25.000.000, pialang wajib melakukan CDD Standar.",
+          "CDD Standar dipicu salah satu dari: deposit pertama lebih dari Rp10.000.000, equity lebih dari Rp25.000.000 (termasuk karena profit), atau membuat profil kedua dengan email berbeda tetapi KTP sama.",
+          "Dokumen CDD Standar: NPWP, pilihan penyelesaian sengketa (BAKTI atau PN Jakarta Selatan), video selfie membaca pernyataan pemahaman risiko, dan satu dokumen pendukung atas nama sendiri (mutasi bank 3 bulan PDF, billing kartu kredit 1 bulan terakhir PDF, atau BPKB bagian I–III).",
+          "Selama CDD Standar belum disetujui: tidak bisa buka posisi baru dan tidak bisa tarik dana; posisi lama tetap bisa ditutup dan deposit tetap bisa. Setelah CDD Standar, deposit hanya lewat transfer dari rekening terverifikasi (tidak lewat QRIS, VA, e-wallet, setor tunai)."
         ],
+        examples: {
+          title: "Contoh kasus: kapan nasabah Finex wajib CDD Standar (identitas lengkap)",
+          rule: "Batasnya: deposit pertama Rp10 juta dan equity Rp25 juta. Cukup salah satu terlewati, termasuk equity yang naik karena profit, nasabah wajib melengkapi CDD Standar.",
+          cases: [
+            { name: "Kasus 1", deposit: "Rp5 juta", equity: "Rp5 juta", level: "dasar",
+              result: "Masih di bawah kedua batas. Cukup verifikasi akun biasa (CDD Sederhana) saat pendaftaran." },
+            { name: "Kasus 2", deposit: "Rp5 juta", equity: "Naik jadi lebih dari Rp25 juta (profit)", level: "lengkap",
+              result: "Deposit di bawah batas, tapi equity melewati Rp25 juta. Wajib CDD Standar (Perba Bappebti 10/2021 Pasal 9 ayat 1). Sebelum disetujui, tidak bisa buka posisi baru atau tarik dana." },
+            { name: "Kasus 3", deposit: "Rp15 juta", equity: "Rp15 juta", level: "lengkap",
+              result: "Deposit pertama lebih dari Rp10 juta. Langsung wajib CDD Standar walaupun equity belum Rp25 juta." },
+            { name: "Kasus 4", deposit: "Profil kedua", equity: "—", level: "lengkap",
+              result: "Daftar lagi dengan email berbeda tapi KTP sama. Langsung diminta CDD Standar, dan profil kedua belum bisa menerima deposit sebelum disetujui." }
+          ],
+          note: "Rp10 juta dan Rp25 juta bukan batas maksimal deposit, melainkan batas sebelum Finex meminta dokumen identitas lengkap (CDD Standar)."
+        },
         shots: [
           ["finex_privacy_aml.jpg", "Kebijakan Privasi bagian 3: AML, CTF, KYC"],
           ["finex_privacy_retention.jpg", "Kebijakan Privasi bagian 10: penyimpanan data"],
-          ["finex_aml.jpg", "Help Center: verifikasi tambahan untuk CDD Standar"]
+          ["finex_aml.jpg", "Help Center: verifikasi tambahan untuk CDD Standar"],
+          ["finex_cs_cdd_1.jpg", "Jawaban CS Finex (live chat): dasar aturan Perba Bappebti 10/2021 Pasal 9"],
+          ["finex_cs_cdd_2.jpg", "Jawaban CS Finex (live chat): dokumen yang diperlukan untuk CDD Standar"]
         ]
       }
     }
@@ -226,19 +247,6 @@ const BROKERS = [
           "Verifikasi video call wajib untuk akun Pro/Pro Rebate, akun live kedua dan seterusnya, serta penambahan dokumen untuk equity hingga Rp25 juta. Nasabah WNA wajib menyerahkan TIN (nomor pajak negara asal).",
           "Yang mendekati kebijakan AML: Kebijakan Privasi (KYC, pencegahan kejahatan keuangan) dan Direktur Kepatuhan di halaman Tentang."
         ],
-        examples: {
-          title: "Contoh kasus: kapan nasabah MIFX wajib melengkapi identitas",
-          rule: "Batasnya: margin awal Rp10 juta dan equity Rp25 juta. Selama keduanya masih di bawah batas, dokumen dasar sudah cukup. Begitu salah satu sampai batas (termasuk equity yang naik karena profit), nasabah wajib konfirmasi identitas lengkap.",
-          cases: [
-            { name: "Kasus 1", deposit: "Rp5 juta", equity: "Rp5 juta", level: "dasar",
-              result: "Cukup dokumen dasar: data pribadi, data pekerjaan, rekening atas nama sendiri, KTP, dan foto memegang KTP." },
-            { name: "Kasus 2", deposit: "Rp5 juta", equity: "Naik ke Rp25 juta (profit)", level: "lengkap",
-              result: "Deposit masih di bawah batas, tapi equity sudah sampai batas. Wajib konfirmasi identitas lengkap: data penghasilan, kontak darurat, dokumen bukti alamat, dan verifikasi video call." },
-            { name: "Kasus 3", deposit: "Rp30 juta", equity: "Rp30 juta", level: "lengkap",
-              result: "Melewati kedua batas sejak awal. Langsung wajib konfirmasi identitas lengkap saat buka akun." }
-          ],
-          note: "Rp10 juta dan Rp25 juta bukan batas maksimal deposit, melainkan batas sebelum MIFX meminta dokumen identitas lengkap."
-        },
         shots: [
           ["mifx_aml_section.jpg", "Support Center MIFX > Pembukaan Akun (daftar artikel, termasuk PEP dan TIN)"],
           ["mifx_aml_pep.jpg", "Artikel: Apa itu PEP (Politically Exposed Person)?"],
@@ -254,6 +262,7 @@ const FINDINGS = [
   "Kedua broker tidak punya halaman AML Policy khusus. Finex menyebut AML/CTF/KYC di Kebijakan Privasi (bagian 3 & 10) dan punya artikel CDD; MIFX menunjukkan praktik KYC/CDD di Support Center (PEP, persyaratan dokumen bertingkat, video call, TIN) tanpa menyebut APU-PPT.",
   "Dokumen legal MIFX (Syarat & Ketentuan, Kebijakan Privasi) hanya ada sebagai pop-up di formulir Buka Akun Live, tidak di footer website utama.",
   "Finex tidak punya halaman About Us dan ToS tersendiri; ToS berupa PDF Trading Rules.",
+  "Finex menerapkan CDD Standar jika deposit pertama lebih dari Rp10 juta atau equity lebih dari Rp25 juta (termasuk karena profit), sesuai Perba Bappebti 10/2021 Pasal 9 (dikonfirmasi CS Finex).",
   "Keduanya berizin BAPPEBTI dan menyatakan dana nasabah disimpan di rekening terpisah yang diawasi lembaga kliring."
 ];
 </script>
@@ -313,10 +322,10 @@ for (const b of BROKERS) {
       <ul>${x.points.map(p => `<li>${linkify(p)}</li>`).join("")}</ul>`;
     if (x.examples) {
       const E = x.examples, tagLv = l => l === "dasar"
-        ? '<span class="badge ok">Dokumen dasar</span>' : '<span class="badge no">Identitas lengkap</span>';
+        ? '<span class="badge ok">CDD Sederhana</span>' : '<span class="badge no">CDD Standar</span>';
       h += `<div class="example"><div class="ex-title">💡 ${esc(E.title)}</div>
         <p class="ex-rule">${esc(E.rule)}</p>
-        <table class="ex-table"><tr><th>Kasus</th><th>Deposit (margin awal)</th><th>Equity</th><th>Dokumen</th><th>Keterangan</th></tr>
+        <table class="ex-table"><tr><th>Kasus</th><th>Deposit pertama</th><th>Equity</th><th>Dokumen</th><th>Keterangan</th></tr>
         ${E.cases.map(c => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.deposit)}</td><td>${esc(c.equity)}</td>
           <td>${tagLv(c.level)}</td><td>${esc(c.result)}</td></tr>`).join("")}</table>
         <p class="ex-note">${esc(E.note)}</p></div>`;
