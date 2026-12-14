@@ -101,7 +101,7 @@
 const LAST_UPDATE = "14 Desember 2026";
 
 // Cakupan pengecekan. Ubah teks ini kalau versi aplikasi (app) sudah dicek.
-const SCOPE_NOTE = "Analisis ini utamanya versi WEB (website resmi di browser). Aplikasi MIFX (iOS, akun demo) sudah dicek sebagian: tidak ada dokumen legal/AML tambahan di dalam aplikasi, lihat bagian Versi Aplikasi di MIFX. Aplikasi Finex belum dicek.";
+const SCOPE_NOTE = "Analisis ini utamanya versi WEB (website resmi di browser). Aplikasi MIFX (iOS) sudah dicek: menu akun demo dan alur pendaftaran akun live, lihat bagian Versi Aplikasi di MIFX. Aplikasi Finex belum dicek.";
 
 const STATUS = {
   ada:      ["ok",   "Ada (halaman khusus)"],
@@ -209,20 +209,34 @@ const BROKERS = [
     website: "https://mifx.com/",
     license: "BAPPEBTI 178/BAPPEBTI/SI/I/2003",
     appNotes: {
-      checked: "14 Desember 2026, aplikasi MIFX iOS (akun demo) lewat iPhone Mirroring",
+      checked: "14 Desember 2026, aplikasi MIFX iOS: menu akun demo (iPhone Mirroring) dan alur pendaftaran akun live (rekaman layar)",
       points: [
         "Tidak ada menu Syarat & Ketentuan, Kebijakan Privasi, atau AML di dalam aplikasi. Menu Lainnya hanya berisi Program (MIFX Rewards, Referral), Akun (Profil, Akun Saya, Informasi Bank, Pengaturan), Bantuan, media sosial, dan kontak MIRA.",
         "Pengaturan: notifikasi, keamanan akun (kata sandi, PIN, biometrik), tampilan, Daily & Monthly Statement, dan download log aktivitas akun. Tidak ada dokumen legal.",
         "Profil berisi Data Identitas, Data Alamat, Data Pribadi, dan Kontak Darurat, sesuai daftar dokumen di artikel persyaratan akun live (kontak darurat termasuk syarat tingkat atas).",
         "Pusat Bantuan di aplikasi membuka Support Center web yang sama (support.mifx.com), termasuk bagian Pembukaan Akun. Jadi informasi KYC/CDD di aplikasi sama dengan versi web.",
-        "Buka Akun Live dari aplikasi diawali verifikasi email, sehingga syarat & ketentuan di alur pendaftaran live belum terlihat dari akun demo."
+        "Buka Akun Live dari aplikasi diawali verifikasi email.",
+        "Alur pendaftaran akun live (dari rekaman layar aplikasi): 3 langkah, yaitu Upload Dokumen, Isi Formulir, dan Perjanjian. Di langkah Perjanjian nasabah membaca dan menyetujui 11 halaman formulir CDD Sederhana (PBK.CDDS.01 sampai PBK.CDDS.10), termasuk profil perusahaan pialang, simulasi/pengalaman transaksi, dokumen pemberitahuan risiko, perjanjian amanat, trading rules, dan kode akses transaksi.",
+        "Pernyataan sumber dana (PBK.CDDS.09): nasabah menyatakan dana yang dipakai adalah milik pribadi, bukan dana pihak lain, tidak berasal dari kejahatan (penipuan, korupsi, narkotika, pencucian uang, dll), dan tidak untuk pencucian uang atau pendanaan terorisme. Ini satu-satunya teks yang menyebut anti pencucian uang secara eksplisit di MIFX.",
+        "Pemicu dokumen tambahan (layar setelah pendaftaran): setelah terverifikasi, nasabah bisa deposit awal Rp500 ribu hingga Rp10 juta. Nasabah diminta melengkapi dokumen jika: sudah punya akun live MIFX, deposit awal lebih dari Rp10 juta, equity lebih dari Rp25 juta, memiliki posisi terbuka maksimal 1 lot (sesuai teks di aplikasi), atau teridentifikasi sebagai PEP.",
+        "Langkah lengkapi data: \"Lengkapi Data Anda\" (disebut untuk keamanan dan memenuhi regulasi), lalu upload foto NPWP atau Kartu Keluarga (KK) milik sendiri."
       ],
       shots: [
         ["mifx_app_lainnya.jpg", "Aplikasi MIFX: menu Lainnya (tanpa menu dokumen legal)"],
         ["mifx_app_pengaturan.jpg", "Aplikasi MIFX: Pengaturan"],
         ["mifx_app_profil.jpg", "Aplikasi MIFX: Profil (Data Identitas, Alamat, Pribadi, Kontak Darurat)"],
-        ["mifx_app_bantuan.jpg", "Aplikasi MIFX: Pusat Bantuan membuka Support Center web"]
-      ]
+        ["mifx_app_bantuan.jpg", "Aplikasi MIFX: Pusat Bantuan membuka Support Center web"],
+        ["mifx_app_cdds01.jpg", "Pendaftaran live: Formulir PBK.CDDS.01, profil perusahaan pialang"],
+        ["mifx_app_profil_pialang.jpg", "Pendaftaran live: profil, pengurus, dan pemegang saham MIFX"],
+        ["mifx_app_dokumen_lampiran.jpg", "Pendaftaran live: daftar dokumen yang dilampirkan"],
+        ["mifx_app_risiko.jpg", "Pendaftaran live: Dokumen Pemberitahuan Adanya Risiko (PBK.CDDS.05.2)"],
+        ["mifx_app_cdds09_dana.jpg", "Pendaftaran live: pernyataan dana milik sendiri, bukan hasil kejahatan/pencucian uang (PBK.CDDS.09)"],
+        ["mifx_app_cdds10.jpg", "Pendaftaran live: verifikasi kelengkapan CDD Sederhana (PBK.CDDS.10)"],
+        ["mifx_app_pemicu_dokumen.jpg", "Setelah pendaftaran: kapan nasabah diminta melengkapi dokumen"],
+        ["mifx_app_lengkapi_data.jpg", "Lengkapi Data Anda"],
+        ["mifx_app_upload_npwp.jpg", "Upload foto NPWP atau Kartu Keluarga"]
+      ],
+      note: "Foto dari rekaman layar pendaftaran yang dilakukan sendiri. Frame yang memuat data pribadi (nama, KTP, alamat, rekening, penghasilan) sengaja tidak ditampilkan atau dipotong."
     },
     docs: {
       "About Us": {
@@ -284,15 +298,15 @@ const BROKERS = [
           title: "Contoh kasus MIFX: kapan nasabah wajib menambah dokumen",
           depositHeader: "Margin awal (deposit)",
           labels: { dasar: "Dokumen dasar", lengkap: "Dokumen tambahan", edd: "EDD (risiko tinggi)" },
-          same: "Mirip dengan Finex: kedua broker memakai batas yang sama dari aturan Bappebti, yaitu Rp10 juta (deposit/margin awal) dan Rp25 juta (equity). Di bawah batas cukup dokumen dasar; di atas batas wajib identitas lengkap. Bedanya: MIFX menulis \"margin awal DAN equity\", Finex cukup salah satu; jenis dokumen tambahannya juga sedikit berbeda.",
+          same: "Mirip dengan Finex: kedua broker memakai batas yang sama dari aturan Bappebti, yaitu Rp10 juta (deposit/margin awal) dan Rp25 juta (equity). Di bawah batas cukup dokumen dasar; di atas batas wajib identitas lengkap. Di aplikasi MIFX pemicunya cukup salah satu (deposit awal > Rp10 juta, equity > Rp25 juta, sudah punya akun live, atau PEP), sama dengan Finex. Artikel Support Center MIFX masih menulis \"margin awal dan equity\". Jenis dokumen tambahannya sedikit berbeda.",
           rule: "Menurut artikel persyaratan MIFX (Perka Bappebti 107/BAPPEBTI/PER/11/2013): dokumen dasar cukup untuk akun biasa. Dokumen tambahan diminta untuk akun dengan margin awal lebih dari Rp10 juta dan equity lebih dari Rp25 juta.",
           cases: [
             { name: "Kasus 1", deposit: "Rp5 juta", equity: "Rp5 juta", level: "dasar",
               result: "Di bawah batas. Cukup data pribadi, data pekerjaan, rekening atas nama sendiri, KTP, dan foto memegang KTP. Sama seperti Kasus 1 Finex." },
             { name: "Kasus 2", deposit: "Rp30 juta", equity: "Rp30 juta", level: "lengkap",
-              result: "Melewati kedua batas. Wajib tambah data penghasilan, kontak darurat, dan satu dokumen bukti alamat yang sama dengan KTP (KK, NPWP, STNK, rekening koran, atau tagihan). Setara CDD Standar di Finex." },
+              result: "Melewati batas. Wajib tambah data penghasilan, kontak darurat, dan satu dokumen bukti alamat yang sama dengan KTP (KK, NPWP, STNK, rekening koran, atau tagihan). Setara CDD Standar di Finex." },
             { name: "Kasus 3", deposit: "Rp5 juta", equity: "Naik jadi lebih dari Rp25 juta (profit)", level: "lengkap",
-              result: "Kemungkinan besar wajib dokumen tambahan, sama seperti Finex, karena Perba Bappebti 10/2021 Pasal 9 berlaku untuk semua pialang yang menerima nasabah online. Artikel MIFX tidak menulisnya secara eksplisit, jadi perlu dikonfirmasi ke CS MIFX." },
+              result: "Wajib melengkapi dokumen, sama seperti Finex. Terkonfirmasi di aplikasi MIFX: layar setelah pendaftaran menyebut \"Equity lebih dari Rp25 juta\" sebagai pemicu (lihat Versi Aplikasi). Sejalan dengan Perba Bappebti 10/2021 Pasal 9." },
             { name: "Kasus 4", deposit: "Berapa pun", equity: "Berapa pun", level: "edd",
               result: "Nasabah berstatus PEP (pejabat publik atau keluarganya). MIFX meminta pengkinian data dan dokumen tambahan; akun bisa dibatasi sementara sampai selesai. Ini bentuk EDD (pemeriksaan lebih ketat untuk nasabah berisiko tinggi)." },
             { name: "Kasus 5", deposit: "Berapa pun", equity: "Berapa pun", level: "lengkap",
@@ -311,7 +325,8 @@ const BROKERS = [
 ];
 
 const FINDINGS = [
-  "Cakupan: versi web, plus aplikasi MIFX (dicek sebagian, akun demo) yang tidak memuat dokumen legal/AML tambahan; Pusat Bantuan di aplikasi membuka Support Center web yang sama. Aplikasi Finex belum dicek.",
+  "Cakupan: versi web, plus aplikasi MIFX (menu akun demo dan alur pendaftaran akun live). Aplikasi Finex belum dicek.",
+  "Di alur pendaftaran aplikasi MIFX ada pernyataan sumber dana (PBK.CDDS.09) yang menyebut anti pencucian uang dan pendanaan terorisme secara eksplisit. Pemicu dokumen tambahan MIFX di aplikasi (deposit > Rp10 juta atau equity > Rp25 juta, akun kedua, PEP) praktis sama dengan Finex.",
   "Kedua broker tidak punya halaman AML Policy khusus. Finex menyebut AML/CTF/KYC di Kebijakan Privasi (bagian 3 & 10) dan punya artikel CDD; MIFX menunjukkan praktik KYC/CDD di Support Center (PEP, persyaratan dokumen bertingkat, video call, TIN) tanpa menyebut APU-PPT.",
   "Dokumen legal MIFX (Syarat & Ketentuan, Kebijakan Privasi) hanya ada sebagai pop-up di formulir Buka Akun Live, tidak di footer website utama.",
   "Finex tidak punya halaman About Us dan ToS tersendiri; ToS berupa PDF Trading Rules.",
@@ -394,11 +409,12 @@ for (const b of BROKERS) {
   }
   if (b.appNotes) {
     const A = b.appNotes;
-    h += `<div class="appbox"><h3>📱 Versi Aplikasi <span class="badge part">Sudah dicek sebagian</span></h3>
+    h += `<div class="appbox"><h3>📱 Versi Aplikasi <span class="badge ok">Sudah dicek</span></h3>
       <div class="loc">Dicek: ${esc(A.checked)}</div>
       <ul class="pts">${A.points.map(p => `<li>${boldLead(linkPoint(p))}</li>`).join("")}</ul>
       <div class="shots app">${A.shots.map(([f, c]) =>
-        `<figure><img src="assets/${f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div></div>`;
+        `<figure><img src="assets/${f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>
+      ${A.note ? `<p class="note">🔒 ${esc(A.note)}</p>` : ""}</div>`;
   }
   main.insertAdjacentHTML("beforeend", h + "</section>");
 }
