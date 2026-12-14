@@ -95,6 +95,33 @@
   .rel-title{font-weight:700;margin-bottom:6px;color:#1d2430}
   .related ul{margin:0;padding-left:20px} .related li{margin:6px 0;line-height:1.55;font-size:14.5px}
   .popup-link.rel-img{font-size:12px;padding:0 6px;margin-left:4px;white-space:nowrap}
+  @media print {
+    @page{size:A4;margin:12mm 11mm}
+    body{background:#fff;font-size:11.5px}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    nav,.dl,#lightbox,.appref-thumbs .src-btn{display:none!important}
+    header{padding:18px 16px 14px}
+    .wrap{max-width:none;padding:0}
+    section{border:none;padding:0;margin:14px 0}
+    section[id="finex"],section[id="mifx"]{break-before:page}
+    h2{font-size:18px} h3{font-size:14px;break-after:avoid}
+    .loc,.appref,.doc-head{break-inside:avoid}
+    .appbox{break-before:page}
+    .ex-head{flex-wrap:wrap}
+    .pts li,.related li{line-height:1.45;margin:3px 0}
+    .example,.related,.scope,table,figure,.ex-card{break-inside:avoid}
+    .shots{grid-template-columns:repeat(3,1fr);gap:8px}
+    .shots.app{grid-template-columns:repeat(5,1fr)}
+    figure img{max-height:330px;object-fit:contain;background:#f3f5f8}
+    figcaption{font-size:10px;padding:4px 6px}
+    .ex-cards{grid-template-columns:repeat(3,1fr);gap:8px}
+    .ex-card p{font-size:11px}
+    .popup-link{border:none;background:none;padding:0;text-decoration:none;color:#0B7A75}
+    .popup-link.thumb{display:none}
+    .rel-img{display:none}
+    a{color:#1F5FAF}
+    footer{padding:8px 0 0}
+  }
   footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 40px}
 </style>
 </head>
@@ -115,256 +142,506 @@
 const LAST_UPDATE = "14 Desember 2026";
 
 // Cakupan pengecekan. Ubah teks ini kalau versi aplikasi (app) sudah dicek.
-const SCOPE_NOTE = "Analisis ini utamanya versi WEB (website resmi di browser). Aplikasi MIFX (iOS) sudah dicek: menu akun demo dan alur pendaftaran akun live, lihat bagian Versi Aplikasi di MIFX. Aplikasi Finex belum dicek.";
+const SCOPE_NOTE = "Versi web + aplikasi MIFX (menu akun demo dan alur pendaftaran live). Aplikasi Finex belum dicek.";
 
 const STATUS = {
-  ada:      ["ok",   "Ada (halaman khusus)"],
-  sebagian: ["part", "Ada, tidak sebagai halaman khusus"],
-  tidak:    ["no",   "Tidak ditemukan"]
+  "ada": [
+    "ok",
+    "Ada (halaman khusus)"
+  ],
+  "sebagian": [
+    "part",
+    "Ada, bukan halaman khusus"
+  ],
+  "tidak": [
+    "no",
+    "Tidak ditemukan"
+  ]
 };
 
-const DOCS = ["About Us", "Terms of Service", "Privacy Policy", "AML Policy"];
+const DOCS = [
+  "About Us",
+  "Terms of Service",
+  "Privacy Policy",
+  "AML Policy"
+];
 
 const BROKERS = [
   {
-    id: "finex",
-    name: "Finex",
-    company: "PT Finex Bisnis Solusi Futures",
-    website: "https://www.finex.co.id/",
-    license: "BAPPEBTI 47/BAPPEBTI/SI/04/2013",
-    docs: {
+    "id": "finex",
+    "name": "Finex",
+    "company": "PT Finex Bisnis Solusi Futures",
+    "website": "https://www.finex.co.id/",
+    "license": "BAPPEBTI 47/BAPPEBTI/SI/04/2013",
+    "docs": {
       "About Us": {
-        status: "sebagian",
-        location: "Beranda https://www.finex.co.id/ (tidak ada halaman /about)",
-        points: [
-          "Tidak ada halaman About Us khusus (/about, /about-us, /about/company memberi 404). Profil perusahaan tersebar di beranda.",
-          "Berizin dan diawasi BAPPEBTI, mencantumkan Bank Indonesia dan OJK, serta tombol cek ke situs resmi regulator.",
-          "Keamanan dana: 70% dana nasabah di PT Kliring Berjangka Indonesia (KBI), 30% di rekening terpisah bank terdaftar.",
-          "Kantor: SOHO Pancoran, Splendor Tower Lt. 30 Unit 3005, Jakarta Selatan. Telepon +62 21-5010-1569, email customer@finex.co.id.",
-          "Produk: lot minimum 0,01, spread mulai 0,5 pip, deposit pertama $10, 78 instrumen, MetaTrader 5 dan Aplikasi Finex."
+        "status": "sebagian",
+        "location": "Beranda https://www.finex.co.id/ (tidak ada halaman /about)",
+        "points": [
+          "Izin: BAPPEBTI, dengan logo BI dan OJK serta tombol cek ke situs regulator.",
+          "Dana nasabah: 70% di KBI, 30% di rekening terpisah bank terdaftar.",
+          "Kantor: SOHO Pancoran, Splendor Tower Lt. 30, Jakarta Selatan; customer@finex.co.id.",
+          "Produk: min. 0,01 lot, spread mulai 0,5 pip, deposit pertama $10, 78 instrumen, MT5."
         ],
-        shots: [
-          ["finex_about.jpg", "Beranda Finex (bagian atas)"],
-          ["finex_about_license.jpg", "Berizin dan diawasi BAPPEBTI, BI, OJK; anggota bursa & kliring"],
-          ["finex_about_office.jpg", "Kantor Jakarta, kontak, dan tautan Dokumen di footer"]
+        "shots": [
+          [
+            "finex_about.jpg",
+            "Beranda Finex (bagian atas)"
+          ],
+          [
+            "finex_about_license.jpg",
+            "Berizin dan diawasi BAPPEBTI, BI, OJK; anggota bursa & kliring"
+          ],
+          [
+            "finex_about_office.jpg",
+            "Kantor Jakarta, kontak, dan tautan Dokumen di footer"
+          ]
         ]
       },
       "Terms of Service": {
-        status: "sebagian",
-        location: "Footer > Dokumen > \"Aturan trading untuk akun reguler\" — https://www.finex.co.id/docs/trading-rules-finex.pdf",
-        points: [
-          "Tidak ada halaman Syarat & Ketentuan tersendiri. Dokumen setara ToS adalah PDF Trading Rules (Peraturan Transaksi), 16 halaman.",
-          "Isi awal: risk disclosure, perjanjian pemberian amanat, daftar rekening segregated, dan syarat rekening efektif (good fund).",
-          "Kebijakan Privasi merujuk ke \"Syarat dan Ketentuan\", tetapi halaman dengan nama itu tidak dipublikasikan di website."
+        "status": "sebagian",
+        "location": "Footer > Dokumen > PDF Trading Rules https://www.finex.co.id/docs/trading-rules-finex.pdf",
+        "points": [
+          "Bentuk: PDF Trading Rules (16 halaman), bukan halaman Syarat & Ketentuan.",
+          "Isi: risk disclosure, perjanjian amanat, rekening segregated, syarat good fund."
         ],
-        shots: [
-          ["finex_terms_p1.jpg", "PDF Trading Rules, halaman sampul"],
-          ["finex_terms_p2.jpg", "PDF Trading Rules, halaman 2"]
+        "shots": [
+          [
+            "finex_terms_p1.jpg",
+            "PDF Trading Rules, halaman sampul"
+          ],
+          [
+            "finex_terms_p2.jpg",
+            "PDF Trading Rules, halaman 2"
+          ]
         ]
       },
       "Privacy Policy": {
-        status: "ada",
-        location: "https://www.finex.co.id/about/privacy-policy (diperbarui April 2026)",
-        points: [
-          "Pengendali data: PT FINEX Bisnis Solusi Futures (support@finex.co.id).",
-          "Data dikumpulkan: identitas, kontak, biometrik (selfie/video vs KTP), data keuangan & sumber dana, transaksi, NPWP, perangkat, IP, cookie, Trustpilot.",
-          "Dasar hukum: kontrak, kewajiban hukum (AML/CTF/KYC, pelaporan), dan kepentingan sah.",
-          "Data dapat dibagikan ke afiliasi, bank, auditor, penyedia IT, Meta/Google, mitra pembayaran & iklan; transfer ke luar negeri dengan SCC.",
-          "Hak nasabah lengkap (akses, koreksi, hapus, portabilitas, dll). Kebocoran data diberitahukan maks. 3 x 24 jam."
+        "status": "ada",
+        "location": "https://www.finex.co.id/about/privacy-policy (update April 2026)",
+        "points": [
+          "Data: identitas, kontak, biometrik, keuangan & sumber dana, NPWP, perangkat, cookie.",
+          "Dasar hukum: kontrak, kewajiban hukum (AML/CTF/KYC), kepentingan sah.",
+          "Dibagikan ke: afiliasi, bank, auditor, penyedia IT, Meta/Google, mitra iklan; bisa ke luar negeri (SCC).",
+          "Hak nasabah: akses, koreksi, hapus, portabilitas. Kebocoran data dilaporkan maks. 3x24 jam."
         ],
-        shots: [
-          ["finex_privacy.jpg", "Kebijakan Privasi Finex (bagian atas)"]
+        "shots": [
+          [
+            "finex_privacy.jpg",
+            "Kebijakan Privasi Finex (bagian atas)"
+          ]
         ]
       },
       "AML Policy": {
-        status: "tidak",
-        location: "Terkait: Kebijakan Privasi bagian 3 & 10, dan Help Center https://www.finex.co.id/help-center/verifikasi-akun/verifikasi-tambahan-untuk-cdd-standar",
-        points: [
-          "Tidak ada halaman AML Policy di website, sitemap, maupun footer.",
-          "Kebijakan Privasi bagian 3 menyebut pencegahan pencucian uang (AML), pendanaan terorisme (CTF), dan KYC sebagai dasar hukum pemrosesan data.",
-          "Bagian 10: data transaksi dan verifikasi identitas disimpan sesuai jangka waktu peraturan pencegahan pencucian uang.",
-          "Penerapan terlihat di Help Center: verifikasi akun, verifikasi wajah, dan verifikasi tambahan Customer Due Diligence (CDD) Standar.",
-          "Dasar aturan (dikonfirmasi CS Finex): Peraturan Bappebti No. 10 Tahun 2021 tentang Penerimaan Nasabah secara Elektronik Online dengan Mekanisme CDD Sederhana, Pasal 9 ayat (1): jika equity nasabah bertambah menjadi lebih dari Rp25.000.000, pialang wajib melakukan CDD Standar.",
-          "Pemicu CDD Standar (cukup salah satu): deposit pertama lebih dari Rp10.000.000, equity lebih dari Rp25.000.000 (termasuk karena profit), atau membuat profil kedua dengan email berbeda tetapi KTP sama.",
-          "Dokumen CDD Standar: NPWP, pilihan penyelesaian sengketa (BAKTI atau PN Jakarta Selatan), video selfie membaca pernyataan pemahaman risiko, dan satu dokumen pendukung atas nama sendiri (mutasi bank 3 bulan PDF, billing kartu kredit 1 bulan terakhir PDF, atau BPKB bagian I–III).",
-          "Selama belum disetujui: tidak bisa buka posisi baru dan tidak bisa tarik dana; posisi lama tetap bisa ditutup dan deposit tetap bisa. Setelah CDD Standar, deposit hanya lewat transfer dari rekening terverifikasi (tidak lewat QRIS, VA, e-wallet, setor tunai)."
+        "status": "tidak",
+        "location": "Tidak ada. Terkait: Kebijakan Privasi bag. 3 & 10 dan Help Center CDD Standar https://www.finex.co.id/help-center/verifikasi-akun/verifikasi-tambahan-untuk-cdd-standar",
+        "points": [
+          "Kebijakan Privasi: bag. 3 menyebut AML, CTF, KYC; bag. 10 menyimpan data sesuai aturan anti pencucian uang.",
+          "Dasar aturan (dikonfirmasi CS Finex): Perba Bappebti 10/2021 Pasal 9 ayat 1, equity > Rp25 juta wajib CDD Standar.",
+          "Pemicu CDD Standar: deposit pertama > Rp10 juta, equity > Rp25 juta, atau profil kedua dengan KTP sama.",
+          "Dokumen: NPWP, pilihan BAKTI/PN Jaksel, video selfie pernyataan risiko, 1 dokumen pendukung (mutasi 3 bulan, billing kartu kredit, atau BPKB).",
+          "Sebelum disetujui: tidak bisa buka posisi baru atau tarik dana; deposit hanya dari rekening terverifikasi."
         ],
-        examples: {
-          title: "Contoh kasus FINEX: kapan nasabah wajib CDD Standar (identitas lengkap)",
-          depositHeader: "Deposit pertama",
-          labels: { dasar: "CDD Sederhana", lengkap: "CDD Standar" },
-          rule: "Batasnya: deposit pertama Rp10 juta dan equity Rp25 juta. Cukup salah satu terlewati, termasuk equity yang naik karena profit, nasabah wajib melengkapi CDD Standar.",
-          cases: [
-            { name: "Kasus 1", deposit: "Rp5 juta", equity: "Rp5 juta", level: "dasar",
-              result: "Masih di bawah kedua batas. Cukup verifikasi akun biasa (CDD Sederhana) saat pendaftaran." },
-            { name: "Kasus 2", deposit: "Rp5 juta", equity: "Naik jadi lebih dari Rp25 juta (profit)", level: "lengkap",
-              result: "Deposit di bawah batas, tapi equity melewati Rp25 juta. Wajib CDD Standar (Perba Bappebti 10/2021 Pasal 9 ayat 1). Sebelum disetujui, tidak bisa buka posisi baru atau tarik dana." },
-            { name: "Kasus 3", deposit: "Rp15 juta", equity: "Rp15 juta", level: "lengkap",
-              result: "Deposit pertama lebih dari Rp10 juta. Langsung wajib CDD Standar walaupun equity belum Rp25 juta." },
-            { name: "Kasus 4", deposit: "Profil kedua", equity: "—", level: "lengkap",
-              result: "Daftar lagi dengan email berbeda tapi KTP sama. Langsung diminta CDD Standar, dan profil kedua belum bisa menerima deposit sebelum disetujui." }
+        "examples": {
+          "title": "Contoh kasus Finex: kapan wajib CDD Standar",
+          "depositHeader": "Deposit pertama",
+          "labels": {
+            "dasar": "CDD Sederhana",
+            "lengkap": "CDD Standar"
+          },
+          "rule": "Cukup salah satu: deposit pertama > Rp10 juta atau equity > Rp25 juta (termasuk karena profit).",
+          "cases": [
+            {
+              "name": "Kasus 1",
+              "deposit": "Rp5 juta",
+              "equity": "Rp5 juta",
+              "level": "dasar",
+              "result": "Di bawah batas. Cukup CDD Sederhana."
+            },
+            {
+              "name": "Kasus 2",
+              "deposit": "Rp5 juta",
+              "equity": "> Rp25 juta (profit)",
+              "level": "lengkap",
+              "result": "Equity lewat batas. Wajib CDD Standar; sebelum disetujui tidak bisa buka posisi atau tarik dana."
+            },
+            {
+              "name": "Kasus 3",
+              "deposit": "Rp15 juta",
+              "equity": "Rp15 juta",
+              "level": "lengkap",
+              "result": "Deposit pertama lewat batas. Langsung wajib CDD Standar."
+            },
+            {
+              "name": "Kasus 4",
+              "deposit": "Profil kedua",
+              "equity": "—",
+              "level": "lengkap",
+              "result": "Email beda, KTP sama. Langsung CDD Standar; belum bisa deposit sebelum disetujui."
+            }
           ],
-          note: "Rp10 juta dan Rp25 juta bukan batas maksimal deposit, melainkan batas sebelum Finex meminta dokumen identitas lengkap (CDD Standar)."
+          "note": "Rp10 juta / Rp25 juta bukan batas maksimal deposit, tapi batas sebelum diminta identitas lengkap."
         },
-        shots: [
-          ["finex_privacy_aml.jpg", "Kebijakan Privasi bagian 3: AML, CTF, KYC"],
-          ["finex_privacy_retention.jpg", "Kebijakan Privasi bagian 10: penyimpanan data"],
-          ["finex_aml.jpg", "Help Center: verifikasi tambahan untuk CDD Standar"],
-          ["finex_cs_cdd_1.jpg", "Jawaban CS Finex (live chat): dasar aturan Perba Bappebti 10/2021 Pasal 9"],
-          ["finex_cs_cdd_2.jpg", "Jawaban CS Finex (live chat): dokumen yang diperlukan untuk CDD Standar"]
+        "shots": [
+          [
+            "finex_privacy_aml.jpg",
+            "Kebijakan Privasi bagian 3: AML, CTF, KYC"
+          ],
+          [
+            "finex_privacy_retention.jpg",
+            "Kebijakan Privasi bagian 10: penyimpanan data"
+          ],
+          [
+            "finex_aml.jpg",
+            "Help Center: verifikasi tambahan untuk CDD Standar"
+          ],
+          [
+            "finex_cs_cdd_1.jpg",
+            "Jawaban CS Finex (live chat): dasar aturan Perba Bappebti 10/2021 Pasal 9"
+          ],
+          [
+            "finex_cs_cdd_2.jpg",
+            "Jawaban CS Finex (live chat): dokumen yang diperlukan untuk CDD Standar"
+          ]
         ]
       }
     }
   },
   {
-    id: "mifx",
-    name: "MIFX",
-    company: "PT Monex Investindo Futures",
-    website: "https://mifx.com/",
-    license: "BAPPEBTI 178/BAPPEBTI/SI/I/2003",
-    appNotes: {
-      checked: "14 Desember 2026, aplikasi MIFX iOS: menu akun demo (iPhone Mirroring) dan alur pendaftaran akun live (rekaman layar)",
-      points: [
-        "Tidak ada menu Syarat & Ketentuan, Kebijakan Privasi, atau AML di dalam aplikasi. Menu Lainnya hanya berisi Program (MIFX Rewards, Referral), Akun (Profil, Akun Saya, Informasi Bank, Pengaturan), Bantuan, media sosial, dan kontak MIRA.",
-        "Pengaturan: notifikasi, keamanan akun (kata sandi, PIN, biometrik), tampilan, Daily & Monthly Statement, dan download log aktivitas akun. Tidak ada dokumen legal.",
-        "Profil berisi Data Identitas, Data Alamat, Data Pribadi, dan Kontak Darurat, sesuai daftar dokumen di artikel persyaratan akun live (kontak darurat termasuk syarat tingkat atas).",
-        "Pusat Bantuan di aplikasi membuka Support Center web yang sama (support.mifx.com), termasuk bagian Pembukaan Akun. Jadi informasi KYC/CDD di aplikasi sama dengan versi web.",
-        "Buka Akun Live dari aplikasi diawali verifikasi email.",
-        "Alur pendaftaran akun live (dari rekaman layar aplikasi): 3 langkah, yaitu Upload Dokumen, Isi Formulir, dan Perjanjian. Di langkah Perjanjian nasabah membaca dan menyetujui 11 halaman formulir CDD Sederhana (PBK.CDDS.01 sampai PBK.CDDS.10), termasuk profil perusahaan pialang, simulasi/pengalaman transaksi, dokumen pemberitahuan risiko, perjanjian amanat, trading rules, dan kode akses transaksi.",
-        "Isi formulir PBK.CDDS.04 (aplikasi pembukaan rekening): data pribadi lengkap (KTP, NPWP, nama ibu kandung, status perkawinan, kontak), tujuan pembukaan rekening, pengalaman investasi, pertanyaan apakah ada keluarga yang bekerja di Bappebti/bursa/kliring, status pailit, kontak darurat, pekerjaan, daftar kekayaan (penghasilan per tahun, rumah, deposit bank), dan rekening bank untuk setor/tarik margin. Ini bentuk KYC dan profil sumber dana.",
-        "Pernyataan sumber dana (PBK.CDDS.09): nasabah menyatakan dana yang dipakai adalah milik pribadi, bukan dana pihak lain, tidak berasal dari kejahatan (penipuan, korupsi, narkotika, pencucian uang, dll), dan tidak untuk pencucian uang atau pendanaan terorisme. Ini satu-satunya teks yang menyebut anti pencucian uang secara eksplisit di MIFX.",
-        "Pemicu dokumen tambahan (layar setelah pendaftaran): setelah terverifikasi, nasabah bisa deposit awal Rp500 ribu hingga Rp10 juta. Nasabah diminta melengkapi dokumen jika: sudah punya akun live MIFX, deposit awal lebih dari Rp10 juta, equity lebih dari Rp25 juta, memiliki posisi terbuka maksimal 1 lot (sesuai teks di aplikasi), atau teridentifikasi sebagai PEP.",
-        "Langkah lengkapi data: \"Lengkapi Data Anda\" (disebut untuk keamanan dan memenuhi regulasi), lalu upload foto NPWP atau Kartu Keluarga (KK) milik sendiri."
+    "id": "mifx",
+    "name": "MIFX",
+    "company": "PT Monex Investindo Futures",
+    "website": "https://mifx.com/",
+    "license": "BAPPEBTI 178/BAPPEBTI/SI/I/2003",
+    "appNotes": {
+      "checked": "14 Des 2026, MIFX iOS: menu akun demo + alur pendaftaran live (rekaman layar)",
+      "points": [
+        "Menu aplikasi: tidak ada menu Syarat & Ketentuan, Kebijakan Privasi, atau AML. Pusat Bantuan membuka Support Center web yang sama.",
+        "Alur daftar live: verifikasi email → Upload Dokumen → Isi Formulir → Perjanjian (11 halaman formulir CDD Sederhana PBK.CDDS.01–10).",
+        "Setelah daftar: deposit awal Rp500 ribu–Rp10 juta; di atas itu atau equity > Rp25 juta, akun kedua, atau PEP wajib upload NPWP/KK."
       ],
-      shots: [
-        ["mifx_app_lainnya.jpg", "Aplikasi MIFX: menu Lainnya (tanpa menu dokumen legal)"],
-        ["mifx_app_pengaturan.jpg", "Aplikasi MIFX: Pengaturan"],
-        ["mifx_app_profil.jpg", "Aplikasi MIFX: Profil (Data Identitas, Alamat, Pribadi, Kontak Darurat)"],
-        ["mifx_app_bantuan.jpg", "Aplikasi MIFX: Pusat Bantuan membuka Support Center web"],
-        ["mifx_app_cdds01.jpg", "Pendaftaran live: Formulir PBK.CDDS.01, profil perusahaan pialang"],
-        ["mifx_app_profil_pialang.jpg", "Pendaftaran live: profil, pengurus, dan pemegang saham MIFX"],
-        ["mifx_app_cdds02_simulasi.jpg", "PBK.CDDS.02: pernyataan telah melakukan simulasi transaksi"],
-        ["mifx_app_cdds04_rekening.jpg", "PBK.CDDS.04: aplikasi pembukaan rekening transaksi"],
-        ["mifx_app_cdds04_datapribadi.jpg", "PBK.CDDS.04: data pribadi, KTP, NPWP, nama ibu kandung, kontak"],
-        ["mifx_app_cdds04_pertanyaan.jpg", "PBK.CDDS.04: tujuan, pengalaman, keluarga di Bappebti/bursa/kliring, pailit"],
-        ["mifx_app_cdds04_kekayaan.jpg", "PBK.CDDS.04: pekerjaan dan daftar kekayaan / penghasilan"],
-        ["mifx_app_cdds04_bank.jpg", "PBK.CDDS.04: rekening bank nasabah untuk setor/tarik margin"],
-        ["mifx_app_dokumen_lampiran.jpg", "Daftar dokumen yang dilampirkan"],
-        ["mifx_app_risiko.jpg", "Dokumen Pemberitahuan Adanya Risiko (PBK.CDDS.05.2)"],
-        ["mifx_app_cdds09_full.jpg", "PBK.CDDS.09: pernyataan dana milik sendiri, bukan hasil kejahatan/pencucian uang"],
-        ["mifx_app_cdds10.jpg", "PBK.CDDS.10: verifikasi kelengkapan proses CDD Sederhana"],
-        ["mifx_app_pemicu_dokumen.jpg", "Setelah pendaftaran: kapan nasabah diminta melengkapi dokumen"],
-        ["mifx_app_lengkapi_data.jpg", "Lengkapi Data Anda"],
-        ["mifx_app_upload_npwp.jpg", "Upload foto NPWP atau Kartu Keluarga"]
+      "shots": [
+        [
+          "mifx_app_lainnya.jpg",
+          "Aplikasi MIFX: menu Lainnya (tanpa menu dokumen legal)"
+        ],
+        [
+          "mifx_app_pengaturan.jpg",
+          "Aplikasi MIFX: Pengaturan"
+        ],
+        [
+          "mifx_app_profil.jpg",
+          "Aplikasi MIFX: Profil (Data Identitas, Alamat, Pribadi, Kontak Darurat)"
+        ],
+        [
+          "mifx_app_bantuan.jpg",
+          "Aplikasi MIFX: Pusat Bantuan membuka Support Center web"
+        ],
+        [
+          "mifx_app_cdds01.jpg",
+          "Pendaftaran live: Formulir PBK.CDDS.01, profil perusahaan pialang"
+        ],
+        [
+          "mifx_app_profil_pialang.jpg",
+          "Pendaftaran live: profil, pengurus, dan pemegang saham MIFX"
+        ],
+        [
+          "mifx_app_cdds02_simulasi.jpg",
+          "PBK.CDDS.02: pernyataan telah melakukan simulasi transaksi"
+        ],
+        [
+          "mifx_app_cdds04_rekening.jpg",
+          "PBK.CDDS.04: aplikasi pembukaan rekening transaksi"
+        ],
+        [
+          "mifx_app_cdds04_datapribadi.jpg",
+          "PBK.CDDS.04: data pribadi, KTP, NPWP, nama ibu kandung, kontak"
+        ],
+        [
+          "mifx_app_cdds04_pertanyaan.jpg",
+          "PBK.CDDS.04: tujuan, pengalaman, keluarga di Bappebti/bursa/kliring, pailit"
+        ],
+        [
+          "mifx_app_cdds04_kekayaan.jpg",
+          "PBK.CDDS.04: pekerjaan dan daftar kekayaan / penghasilan"
+        ],
+        [
+          "mifx_app_cdds04_bank.jpg",
+          "PBK.CDDS.04: rekening bank nasabah untuk setor/tarik margin"
+        ],
+        [
+          "mifx_app_dokumen_lampiran.jpg",
+          "Daftar dokumen yang dilampirkan"
+        ],
+        [
+          "mifx_app_risiko.jpg",
+          "Dokumen Pemberitahuan Adanya Risiko (PBK.CDDS.05.2)"
+        ],
+        [
+          "mifx_app_cdds09_full.jpg",
+          "PBK.CDDS.09: pernyataan dana milik sendiri, bukan hasil kejahatan/pencucian uang"
+        ],
+        [
+          "mifx_app_cdds10.jpg",
+          "PBK.CDDS.10: verifikasi kelengkapan proses CDD Sederhana"
+        ],
+        [
+          "mifx_app_pemicu_dokumen.jpg",
+          "Setelah pendaftaran: kapan nasabah diminta melengkapi dokumen"
+        ],
+        [
+          "mifx_app_lengkapi_data.jpg",
+          "Lengkapi Data Anda"
+        ],
+        [
+          "mifx_app_upload_npwp.jpg",
+          "Upload foto NPWP atau Kartu Keluarga"
+        ]
       ],
-      related: [
-        { icon: "🔒", title: "Yang menyangkut Privacy Policy (bukan dokumen khusus)", items: [
-          ["Pengumpulan data pribadi lengkap di formulir PBK.CDDS.04: KTP, NPWP, tempat/tanggal lahir, alamat, nama ibu kandung, status perkawinan, HP, email, pekerjaan, penghasilan, kekayaan, kontak darurat, dan rekening bank. Ini data yang diatur di Kebijakan Privasi MIFX.", "mifx_app_cdds04_datapribadi.jpg"],
-          ["Upload dokumen identitas (foto terkini, KTP) dan dokumen tambahan (rekening koran, tagihan) tercatat di daftar dokumen yang dilampirkan.", "mifx_app_dokumen_lampiran.jpg"],
-          ["Kerahasiaan kode akses (PBK.CDDS.08): nasabah bertanggung jawab atas Personal Access Password dan dilarang menyerahkannya ke pihak lain, termasuk pegawai pialang.", ""],
-          ["Layar \"Lengkapi Data Anda\": proses disebut untuk menjaga keamanan platform, memenuhi regulasi, dan melindungi akun, dengan pesan \"MIFX akan menjaga data Anda agar tetap aman\".", "mifx_app_lengkapi_data.jpg"],
-          ["Label privasi App Store: data yang terhubung ke identitas pengguna (kontak, identifier, konten, penggunaan, diagnostik) dan link ke Kebijakan Privasi mifx.com/about-us/kebijakan-privasi.", ""]
-        ]},
-        { icon: "🛡️", title: "Yang menyangkut AML / KYC (bukan dokumen khusus)", items: [
-          ["Pernyataan sumber dana (PBK.CDDS.09): dana milik pribadi, bukan dana pihak lain, tidak berasal dari kejahatan atau pencucian uang, dan tidak untuk pencucian uang atau pendanaan terorisme.", "mifx_app_cdds09_full.jpg"],
-          ["Kuesioner profil (PBK.CDDS.04): tujuan pembukaan rekening, pengalaman investasi, apakah ada keluarga yang bekerja di Bappebti/bursa/kliring, dan status pailit.", "mifx_app_cdds04_pertanyaan.jpg"],
-          ["Profil sumber dana (PBK.CDDS.04): pekerjaan, penghasilan per tahun, dan daftar kekayaan (rumah, deposit bank).", "mifx_app_cdds04_kekayaan.jpg"],
-          ["Rekening atas nama sendiri: hanya rekening bank yang didaftarkan yang boleh dipakai untuk setor dan tarik margin.", "mifx_app_cdds04_bank.jpg"],
-          ["Pemicu dokumen tambahan: deposit awal > Rp10 juta, equity > Rp25 juta, sudah punya akun live, posisi terbuka maksimal 1 lot, atau teridentifikasi PEP.", "mifx_app_pemicu_dokumen.jpg"],
-          ["Upload NPWP atau Kartu Keluarga yang harus milik sendiri, bukan milik orang lain.", "mifx_app_upload_npwp.jpg"],
-          ["Verifikasi kelengkapan proses CDD Sederhana (PBK.CDDS.10) sebagai penutup alur pendaftaran.", "mifx_app_cdds10.jpg"]
-        ]}
+      "related": [
+        {
+          "icon": "🔒",
+          "title": "Terkait Privacy Policy",
+          "items": [
+            [
+              "Data pribadi lengkap dikumpulkan di PBK.CDDS.04 (KTP, NPWP, ibu kandung, kontak, penghasilan, rekening).",
+              "mifx_app_cdds04_datapribadi.jpg"
+            ],
+            [
+              "Upload KTP, foto terkini, dan dokumen tambahan.",
+              "mifx_app_dokumen_lampiran.jpg"
+            ],
+            [
+              "Kode akses transaksi wajib dirahasiakan, termasuk dari pegawai pialang (PBK.CDDS.08).",
+              ""
+            ],
+            [
+              "\"MIFX akan menjaga data Anda agar tetap aman\" di layar Lengkapi Data.",
+              "mifx_app_lengkapi_data.jpg"
+            ]
+          ]
+        },
+        {
+          "icon": "🛡️",
+          "title": "Terkait AML / KYC",
+          "items": [
+            [
+              "Pernyataan dana milik sendiri, bukan hasil kejahatan/pencucian uang, bukan untuk terorisme (PBK.CDDS.09).",
+              "mifx_app_cdds09_full.jpg"
+            ],
+            [
+              "Kuesioner: keluarga di Bappebti/bursa/kliring, status pailit, pengalaman investasi.",
+              "mifx_app_cdds04_pertanyaan.jpg"
+            ],
+            [
+              "Profil sumber dana: pekerjaan, penghasilan, kekayaan.",
+              "mifx_app_cdds04_kekayaan.jpg"
+            ],
+            [
+              "Setor/tarik hanya lewat rekening atas nama sendiri.",
+              "mifx_app_cdds04_bank.jpg"
+            ],
+            [
+              "Pemicu dokumen tambahan: > Rp10 juta, equity > Rp25 juta, akun kedua, PEP.",
+              "mifx_app_pemicu_dokumen.jpg"
+            ],
+            [
+              "NPWP/KK harus milik sendiri.",
+              "mifx_app_upload_npwp.jpg"
+            ]
+          ]
+        }
       ]
     },
-    docs: {
+    "docs": {
       "About Us": {
-        status: "ada",
-        appRef: { found: true, text: "Formulir PBK.CDDS.01 di alur pendaftaran aplikasi berisi profil perusahaan pialang: nama, alamat, kontak, direksi, komisaris, pemegang saham, dan nomor izin. Isinya cocok dengan halaman Tentang di website.",
-          shots: [["mifx_app_cdds01.jpg", "PBK.CDDS.01"], ["mifx_app_profil_pialang.jpg", "Profil & pengurus"]] },
-        location: "https://mifx.com/about-us",
-        points: [
-          "Didirikan tahun 2000, pialang berjangka forex & komoditi dengan klaim volume transaksi terbesar di Indonesia.",
-          "Keunggulan: aplikasi mobile, withdraw di hari yang sama, deposit online, buka akun < 24 jam, tanpa requote, CS 24 jam hari kerja, rekening terpisah, Relationship Manager.",
-          "Direksi: I Ketut Budiasa (Dirut), Levy Triskidesirya Fitri (Kepatuhan), Nadya Amalin (Operasional). Komisaris: Alex Sadeli, Amrit Haresh Melwani.",
-          "Penghargaan ICDX Broker Award 2019–2025 (Best Broker of The Year 2025). CSR Rp1.000 per transaksi untuk pendidikan anak.",
-          "Footer: OJK S-126/PM.02/2025, Bank Indonesia 28/127/DPPK/Srt/B, anggota ICDX & BBJ, kliring ICH & KBI."
+        "status": "ada",
+        "appRef": {
+          "found": true,
+          "text": "PBK.CDDS.01 berisi profil pialang (alamat, pengurus, pemegang saham, izin), sama dengan halaman Tentang.",
+          "shots": [
+            [
+              "mifx_app_cdds01.jpg",
+              "PBK.CDDS.01"
+            ],
+            [
+              "mifx_app_profil_pialang.jpg",
+              "Profil & pengurus"
+            ]
+          ]
+        },
+        "location": "https://mifx.com/about-us",
+        "points": [
+          "Berdiri 2000; klaim volume transaksi forex & komoditi terbesar di Indonesia.",
+          "Direksi: I Ketut Budiasa (Dirut), Levy Triskidesirya Fitri (Kepatuhan), Nadya Amalin (Operasional).",
+          "Izin lain di footer: OJK S-126/PM.02/2025, BI 28/127/DPPK/Srt/B, anggota ICDX & BBJ, kliring ICH & KBI.",
+          "Penghargaan ICDX Broker Award 2019–2025; CSR Rp1.000 per transaksi untuk pendidikan."
         ],
-        shots: [
-          ["mifx_about.jpg", "Halaman Tentang MIFX (bagian atas)"],
-          ["mifx_about_legal.jpg", "Bagian Legalitas: izin 178/BAPPEBTI/SI/I/2003"],
-          ["mifx_about_footer.jpg", "Footer: daftar izin regulator, bursa, dan kliring"]
+        "shots": [
+          [
+            "mifx_about.jpg",
+            "Halaman Tentang MIFX (bagian atas)"
+          ],
+          [
+            "mifx_about_legal.jpg",
+            "Bagian Legalitas: izin 178/BAPPEBTI/SI/I/2003"
+          ],
+          [
+            "mifx_about_footer.jpg",
+            "Footer: daftar izin regulator, bursa, dan kliring"
+          ]
         ]
       },
       "Terms of Service": {
-        status: "sebagian",
-        appRef: { found: true, text: "Langkah Perjanjian di aplikasi memuat Perjanjian Pemberian Amanat (margin, likuidasi, tanggung jawab, penyelesaian perselisihan) dan Trading Rules (jam trading, lot, margin, spesifikasi kontrak). Setara dengan pop-up Syarat dan Ketentuan di web, bahkan lebih lengkap.",
-          shots: [["mifx_app_risiko.jpg", "Pemberitahuan risiko"], ["mifx_app_cdds10.jpg", "Daftar formulir CDDS"]] },
-        location: "Pop-up \"Syarat dan Ketentuan\" di https://client.mifx.com/open-live-account",
-        popup: { label: "Pop-up \"Syarat dan Ketentuan\"", img: "mifx_terms.jpg" },
-        points: [
-          "Tidak ada halaman ToS di mifx.com (/terms-of-service, /syarat-dan-ketentuan memberi 404). Hanya pop-up \"Syarat dan Ketentuan Client Area MIFX\" saat buka akun.",
-          "Isi: definisi, margin & call margin, hak likuidasi posisi, pembatasan tanggung jawab, daftar rekening terpisah, force majeure, penyelesaian perselisihan, persetujuan data pribadi (VIDA), akun demo.",
-          "Tidak menyebut AML atau pencucian uang secara eksplisit."
+        "status": "sebagian",
+        "appRef": {
+          "found": true,
+          "text": "Langkah Perjanjian memuat Perjanjian Pemberian Amanat dan Trading Rules, lebih lengkap dari pop-up web.",
+          "shots": [
+            [
+              "mifx_app_risiko.jpg",
+              "Pemberitahuan risiko"
+            ],
+            [
+              "mifx_app_cdds10.jpg",
+              "Daftar formulir CDDS"
+            ]
+          ]
+        },
+        "location": "Pop-up \"Syarat dan Ketentuan\" di https://client.mifx.com/open-live-account",
+        "popup": {
+          "label": "Pop-up \"Syarat dan Ketentuan\"",
+          "img": "mifx_terms.jpg"
+        },
+        "points": [
+          "Tidak ada halaman ToS di mifx.com (URL umum 404).",
+          "Isi pop-up: margin & call margin, likuidasi, batas tanggung jawab, rekening terpisah, force majeure, sengketa, data pribadi (VIDA).",
+          "Tidak menyebut AML."
         ],
-        shots: [
-          ["mifx_terms.jpg", "Pop-up Syarat dan Ketentuan Client Area MIFX"]
+        "shots": [
+          [
+            "mifx_terms.jpg",
+            "Pop-up Syarat dan Ketentuan Client Area MIFX"
+          ]
         ]
       },
       "Privacy Policy": {
-        status: "ada",
-        appRef: { found: true, text: "Halaman aplikasi di App Store menautkan Privacy Policy ke mifx.com/about-us/kebijakan-privasi. Di dalam aplikasi sendiri tidak ada menu Kebijakan Privasi. Label privasi App Store: data yang terhubung ke identitas pengguna mencakup info kontak (email, nama, HP, alamat), identifier (device ID, user ID), konten pengguna, data penggunaan, dan diagnostik; data penggunaan juga dipakai untuk tracking." },
-        location: "https://mifx.com/about-us/kebijakan-privasi (tidak ditautkan di menu/footer website; ditemukan lewat link Privacy Policy di App Store) dan pop-up \"Kebijakan Privasi\" di https://client.mifx.com/open-live-account",
-        popup: { label: "pop-up \"Kebijakan Privasi\"", img: "mifx_privacy.jpg" },
-        points: [
-          "Halaman khusus: ada, di mifx.com/about-us/kebijakan-privasi (versi IN dan EN), isinya sama dengan pop-up di formulir Buka Akun Live. Halaman ini tidak muncul di menu maupun footer website, sehingga sulit ditemukan pengunjung.",
-          "Tujuan pemrosesan: kewajiban hukum (penerimaan nasabah, pelaporan ke Bappebti, OJK, BI), mendeteksi dan mencegah penipuan, penggelapan pajak dan kejahatan keuangan, keamanan layanan, dan pemasaran langsung.",
-          "Data dikumpulkan: nama, nomor identitas, alamat, TTL, kewarganegaraan, pekerjaan, HP, jenis kelamin, status perkawinan, nama ibu kandung, email, data biometrik (wajah, rekaman pembicaraan), dan data keuangan (penghasilan, NPWP). Juga dari lembaga pencegahan penipuan, pemeriksaan kredit, dan CCTV kantor cabang.",
-          "Data dipakai untuk prinsip KYC dan dapat diteruskan ke Bappebti, OJK, BI, KSEI (layanan administrasi prinsip mengenali nasabah), bursa (BKDI, BBJ), kliring (ICH, KBI), dan payment gateway.",
-          "Penyimpanan: sesuai persyaratan hukum; data yang dihapus dimusnahkan dengan protokol keamanan sehingga tidak bisa direkonstruksi."
+        "status": "ada",
+        "appRef": {
+          "found": true,
+          "text": "Tidak ada menu di aplikasi, tapi App Store menautkan ke halaman Kebijakan Privasi. Label App Store: kontak, identifier, penggunaan, dan diagnostik terhubung ke pengguna."
+        },
+        "location": "https://mifx.com/about-us/kebijakan-privasi (tidak ditautkan di website; dari link App Store) dan pop-up \"Kebijakan Privasi\" di https://client.mifx.com/open-live-account",
+        "popup": {
+          "label": "pop-up \"Kebijakan Privasi\"",
+          "img": "mifx_privacy.jpg"
+        },
+        "points": [
+          "Halaman khusus ada (IN/EN), isi sama dengan pop-up, tapi tidak muncul di menu/footer.",
+          "Tujuan: kewajiban hukum (pelaporan ke Bappebti, OJK, BI), cegah penipuan & kejahatan keuangan, pemasaran.",
+          "Data: identitas, nama ibu kandung, biometrik (wajah, suara), penghasilan, NPWP; juga dari lembaga anti-fraud dan CCTV.",
+          "Diteruskan ke: Bappebti, OJK, BI, KSEI, bursa (BKDI, BBJ), kliring (ICH, KBI), payment gateway."
         ],
-        shots: [
-          ["mifx_privacy_page.jpg", "Halaman Kebijakan Privasi MIFX (mifx.com/about-us/kebijakan-privasi)"],
-          ["mifx_privacy.jpg", "Pop-up Kebijakan Privasi MIFX di formulir Buka Akun Live"]
+        "shots": [
+          [
+            "mifx_privacy_page.jpg",
+            "Halaman Kebijakan Privasi MIFX (mifx.com/about-us/kebijakan-privasi)"
+          ],
+          [
+            "mifx_privacy.jpg",
+            "Pop-up Kebijakan Privasi MIFX di formulir Buka Akun Live"
+          ]
         ]
       },
       "AML Policy": {
-        status: "tidak",
-        appRef: { found: true, text: "Bukan dokumen kebijakan, tetapi ada bukti penerapan KYC/AML di aplikasi: pernyataan sumber dana PBK.CDDS.09 (menyebut pencucian uang dan pendanaan terorisme), kuesioner profil & kekayaan PBK.CDDS.04, dan layar pemicu dokumen tambahan (deposit > Rp10 juta, equity > Rp25 juta, PEP).",
-          shots: [["mifx_app_cdds09_full.jpg", "PBK.CDDS.09"], ["mifx_app_cdds04_kekayaan.jpg", "Daftar kekayaan"], ["mifx_app_pemicu_dokumen.jpg", "Pemicu dokumen"]] },
-        location: "Tidak ada halaman AML Policy. Terkait: Support Center > Pembukaan Akun https://support.mifx.com/hc/id/sections/360011592674-Pembukaan-Akun",
-        points: [
-          "Tidak ada halaman/dokumen AML atau APU-PPT di mifx.com, client area publik, maupun Support Center.",
-          "Bukti praktik KYC/CDD: Support Center bagian Pembukaan Akun (26 artikel) membahas PEP, persyaratan akun live, verifikasi video call, dan TIN.",
-          "PEP (Politically Exposed Person): nasabah yang memegang/pernah memegang jabatan publik (termasuk keluarga hingga derajat kedua) wajib memperbarui data dan dapat diminta dokumen tambahan; disebut untuk pemantauan dan pengelolaan risiko sesuai standar kepatuhan. Istilah APU-PPT tidak disebut. https://support.mifx.com/hc/id/articles/42024664953111-Apa-itu-PEP-Politically-Exposed-Person",
-          "Persyaratan akun live (Perka Bappebti 107/BAPPEBTI/PER/11/2013): syarat dibagi dua tingkat. Dokumen dasar (data pribadi, data pekerjaan, rekening atas nama sendiri, KTP + foto memegang KTP) cukup untuk akun dengan margin awal sampai Rp10 juta dan equity sampai Rp25 juta. Kalau ingin margin awal lebih dari Rp10 juta dan equity lebih dari Rp25 juta, wajib menambah data penghasilan, kontak darurat, dan dokumen bukti alamat (KK, NPWP, rekening koran, tagihan, dll). Jadi Rp10 juta bukan batas maksimal, melainkan batas sebelum diminta dokumen tambahan. https://support.mifx.com/hc/id/articles/1500010121941-Apa-Persyaratan-Membuka-Akun-Live-di-MIFX",
-          "Verifikasi video call: wajib untuk akun Pro/Pro Rebate, akun live kedua dan seterusnya, serta penambahan dokumen untuk equity hingga Rp25 juta.",
-          "TIN: nasabah WNA wajib menyerahkan nomor pajak negara asal.",
-          "Yang mendekati kebijakan AML: Kebijakan Privasi (KYC, pencegahan kejahatan keuangan) dan Direktur Kepatuhan di halaman Tentang."
-        ],
-        examples: {
-          title: "Contoh kasus MIFX: kapan nasabah wajib menambah dokumen",
-          depositHeader: "Margin awal (deposit)",
-          labels: { dasar: "Dokumen dasar", lengkap: "Dokumen tambahan", edd: "EDD (risiko tinggi)" },
-          same: "Mirip dengan Finex: kedua broker memakai batas yang sama dari aturan Bappebti, yaitu Rp10 juta (deposit/margin awal) dan Rp25 juta (equity). Di bawah batas cukup dokumen dasar; di atas batas wajib identitas lengkap. Di aplikasi MIFX pemicunya cukup salah satu (deposit awal > Rp10 juta, equity > Rp25 juta, sudah punya akun live, atau PEP), sama dengan Finex. Artikel Support Center MIFX masih menulis \"margin awal dan equity\". Jenis dokumen tambahannya sedikit berbeda.",
-          rule: "Menurut artikel persyaratan MIFX (Perka Bappebti 107/BAPPEBTI/PER/11/2013): dokumen dasar cukup untuk akun biasa. Dokumen tambahan diminta untuk akun dengan margin awal lebih dari Rp10 juta dan equity lebih dari Rp25 juta.",
-          cases: [
-            { name: "Kasus 1", deposit: "Rp5 juta", equity: "Rp5 juta", level: "dasar",
-              result: "Di bawah batas. Cukup data pribadi, data pekerjaan, rekening atas nama sendiri, KTP, dan foto memegang KTP. Sama seperti Kasus 1 Finex." },
-            { name: "Kasus 2", deposit: "Rp30 juta", equity: "Rp30 juta", level: "lengkap",
-              result: "Melewati batas. Wajib tambah data penghasilan, kontak darurat, dan satu dokumen bukti alamat yang sama dengan KTP (KK, NPWP, STNK, rekening koran, atau tagihan). Setara CDD Standar di Finex." },
-            { name: "Kasus 3", deposit: "Rp5 juta", equity: "Naik jadi lebih dari Rp25 juta (profit)", level: "lengkap",
-              result: "Wajib melengkapi dokumen, sama seperti Finex. Terkonfirmasi di aplikasi MIFX: layar setelah pendaftaran menyebut \"Equity lebih dari Rp25 juta\" sebagai pemicu (lihat Versi Aplikasi). Sejalan dengan Perba Bappebti 10/2021 Pasal 9." },
-            { name: "Kasus 4", deposit: "Berapa pun", equity: "Berapa pun", level: "edd",
-              result: "Nasabah berstatus PEP (pejabat publik atau keluarganya). MIFX meminta pengkinian data dan dokumen tambahan; akun bisa dibatasi sementara sampai selesai. Ini bentuk EDD (pemeriksaan lebih ketat untuk nasabah berisiko tinggi)." },
-            { name: "Kasus 5", deposit: "Berapa pun", equity: "Berapa pun", level: "lengkap",
-              result: "Membuka akun Pro / Pro Rebate atau akun live kedua: wajib verifikasi video call sebelum akun disetujui." }
-          ],
-          note: "Catatan istilah: batas Rp10 juta / Rp25 juta memicu CDD Standar (identitas lengkap), bukan EDD. EDD (Enhanced Due Diligence) adalah pemeriksaan ekstra untuk nasabah berisiko tinggi, misalnya PEP."
+        "status": "tidak",
+        "appRef": {
+          "found": true,
+          "text": "Bukan dokumen kebijakan, tapi ada pernyataan sumber dana (CDDS.09), kuesioner kekayaan (CDDS.04), dan layar pemicu dokumen.",
+          "shots": [
+            [
+              "mifx_app_cdds09_full.jpg",
+              "PBK.CDDS.09"
+            ],
+            [
+              "mifx_app_cdds04_kekayaan.jpg",
+              "Daftar kekayaan"
+            ],
+            [
+              "mifx_app_pemicu_dokumen.jpg",
+              "Pemicu dokumen"
+            ]
+          ]
         },
-        shots: [
-          ["mifx_aml_section.jpg", "Support Center MIFX > Pembukaan Akun (daftar artikel, termasuk PEP dan TIN)"],
-          ["mifx_aml_pep.jpg", "Artikel: Apa itu PEP (Politically Exposed Person)?"],
-          ["mifx_aml_requirements.jpg", "Artikel: Persyaratan akun live, mengacu Perka Bappebti 107/BAPPEBTI/PER/11/2013"]
+        "location": "Tidak ada. Terkait: Support Center > Pembukaan Akun https://support.mifx.com/hc/id/sections/360011592674-Pembukaan-Akun",
+        "points": [
+          "Tidak ada halaman AML/APU-PPT di web maupun Support Center.",
+          "PEP: wajib update data dan bisa diminta dokumen tambahan. https://support.mifx.com/hc/id/articles/42024664953111-Apa-itu-PEP-Politically-Exposed-Person",
+          "Persyaratan akun live (Perka Bappebti 107/2013): dokumen dasar cukup sampai margin Rp10 juta / equity Rp25 juta; di atasnya tambah penghasilan, kontak darurat, bukti alamat. https://support.mifx.com/hc/id/articles/1500010121941-Apa-Persyaratan-Membuka-Akun-Live-di-MIFX",
+          "Video call: wajib untuk akun Pro/Pro Rebate dan akun live kedua. WNA wajib TIN."
+        ],
+        "examples": {
+          "title": "Contoh kasus MIFX: kapan wajib tambah dokumen",
+          "depositHeader": "Margin awal (deposit)",
+          "labels": {
+            "dasar": "Dokumen dasar",
+            "lengkap": "Dokumen tambahan",
+            "edd": "EDD (risiko tinggi)"
+          },
+          "same": "Sama dengan Finex: batas Rp10 juta (deposit) dan Rp25 juta (equity), cukup salah satu (terkonfirmasi di aplikasi).",
+          "rule": "Artikel web menulis \"margin awal dan equity\", tapi aplikasi menulis pemicunya satu per satu.",
+          "cases": [
+            {
+              "name": "Kasus 1",
+              "deposit": "Rp5 juta",
+              "equity": "Rp5 juta",
+              "level": "dasar",
+              "result": "Di bawah batas. Cukup KTP, foto KTP, data diri, rekening sendiri."
+            },
+            {
+              "name": "Kasus 2",
+              "deposit": "Rp30 juta",
+              "equity": "Rp30 juta",
+              "level": "lengkap",
+              "result": "Lewat batas. Tambah penghasilan, kontak darurat, bukti alamat (KK, NPWP, rekening koran)."
+            },
+            {
+              "name": "Kasus 3",
+              "deposit": "Rp5 juta",
+              "equity": "> Rp25 juta (profit)",
+              "level": "lengkap",
+              "result": "Equity lewat batas. Wajib tambah dokumen (terkonfirmasi di aplikasi)."
+            },
+            {
+              "name": "Kasus 4",
+              "deposit": "Berapa pun",
+              "equity": "Berapa pun",
+              "level": "edd",
+              "result": "Nasabah PEP: update data + dokumen tambahan; akun bisa dibatasi sementara (EDD)."
+            },
+            {
+              "name": "Kasus 5",
+              "deposit": "Berapa pun",
+              "equity": "Berapa pun",
+              "level": "lengkap",
+              "result": "Akun Pro/Pro Rebate atau akun kedua: wajib video call."
+            }
+          ],
+          "note": "Batas Rp10 juta / Rp25 juta = CDD Standar. EDD = pemeriksaan ekstra untuk nasabah berisiko tinggi seperti PEP."
+        },
+        "shots": [
+          [
+            "mifx_aml_section.jpg",
+            "Support Center MIFX > Pembukaan Akun (daftar artikel, termasuk PEP dan TIN)"
+          ],
+          [
+            "mifx_aml_pep.jpg",
+            "Artikel: Apa itu PEP (Politically Exposed Person)?"
+          ],
+          [
+            "mifx_aml_requirements.jpg",
+            "Artikel: Persyaratan akun live, mengacu Perka Bappebti 107/BAPPEBTI/PER/11/2013"
+          ]
         ]
       }
     }
@@ -372,13 +649,11 @@ const BROKERS = [
 ];
 
 const FINDINGS = [
-  "Cakupan: versi web, plus aplikasi MIFX (menu akun demo dan alur pendaftaran akun live). Aplikasi Finex belum dicek.",
-  "Di alur pendaftaran aplikasi MIFX ada pernyataan sumber dana (PBK.CDDS.09) yang menyebut anti pencucian uang dan pendanaan terorisme secara eksplisit. Pemicu dokumen tambahan MIFX di aplikasi (deposit > Rp10 juta atau equity > Rp25 juta, akun kedua, PEP) praktis sama dengan Finex.",
-  "Kedua broker tidak punya halaman AML Policy khusus. Finex menyebut AML/CTF/KYC di Kebijakan Privasi (bagian 3 & 10) dan punya artikel CDD; MIFX menunjukkan praktik KYC/CDD di Support Center (PEP, persyaratan dokumen bertingkat, video call, TIN) tanpa menyebut APU-PPT.",
-  "Syarat & Ketentuan MIFX hanya ada sebagai pop-up di formulir Buka Akun Live. Kebijakan Privasi MIFX punya halaman khusus (mifx.com/about-us/kebijakan-privasi) tetapi tidak ditautkan di menu/footer website; ditemukan lewat link App Store.",
-  "Finex tidak punya halaman About Us dan ToS tersendiri; ToS berupa PDF Trading Rules.",
-  "Finex menerapkan CDD Standar jika deposit pertama lebih dari Rp10 juta atau equity lebih dari Rp25 juta (termasuk karena profit), sesuai Perba Bappebti 10/2021 Pasal 9 (dikonfirmasi CS Finex).",
-  "Keduanya berizin BAPPEBTI dan menyatakan dana nasabah disimpan di rekening terpisah yang diawasi lembaga kliring."
+  "Tidak ada broker yang punya halaman AML Policy. Finex menyebut AML/CTF/KYC di Kebijakan Privasi; MIFX menyebut anti pencucian uang di pernyataan sumber dana (aplikasi, PBK.CDDS.09).",
+  "Batas identitas lengkap sama di kedua broker: deposit > Rp10 juta atau equity > Rp25 juta (termasuk karena profit), sesuai Perba Bappebti 10/2021 Pasal 9.",
+  "Finex: About Us dan ToS tidak punya halaman khusus (ToS berupa PDF Trading Rules).",
+  "MIFX: ToS hanya pop-up di formulir Buka Akun Live; Kebijakan Privasi punya halaman khusus tapi tidak ditautkan di website (ditemukan lewat App Store).",
+  "Keduanya berizin BAPPEBTI dan menyimpan dana nasabah di rekening terpisah yang diawasi lembaga kliring."
 ];
 </script>
 
@@ -436,13 +711,13 @@ for (const b of BROKERS) {
     let loc = linkify(x.location);
     if (x.popup) loc = loc.replace(esc(x.popup.label),
       `<button type="button" class="popup-link" data-img="assets/${x.popup.img}" title="Klik untuk melihat pop-up">${esc(x.popup.label)} <span aria-hidden="true">⧉</span></button>`);
-    h += `<h3>${d} ${badge(x.status)}</h3><div class="loc">Lokasi: ${loc}</div>
+    h += `<div class="doc-head"><h3>${d} ${badge(x.status)}</h3><div class="loc">Lokasi: ${loc}</div>
       ${x.appRef ? `<div class="appref ${x.appRef.found ? "" : "nf"}"><span class="appref-tag">📱 ${x.appRef.found ? "Juga ada di aplikasi" : "Tidak ada di aplikasi"}</span>
         <span>${esc(x.appRef.text)}</span>
         ${(x.appRef.shots || []).length ? `<div class="appref-thumbs">${x.appRef.shots.map(([f, c]) =>
           `<button type="button" class="popup-link thumb" data-img="assets/${f}" title="${esc(c)}"><img src="assets/${f}" alt="${esc(c)}"><span>${esc(c)}</span></button>`).join("")}
           <a class="src-btn" href="#mifx-app">Lihat semua foto aplikasi ↓</a></div>` : ""}</div>` : ""}
-      <ul class="pts">${x.points.map(p => `<li>${boldLead(linkPoint(p))}</li>`).join("")}</ul>`;
+      <ul class="pts">${x.points.map(p => `<li>${boldLead(linkPoint(p))}</li>`).join("")}</ul></div>`;
     if (x.examples) {
       const E = x.examples;
       h += `<div class="example"><div class="ex-title">💡 ${esc(E.title)}</div>
