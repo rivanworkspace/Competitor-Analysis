@@ -58,6 +58,13 @@
   .popup-link:hover{background:#0B7A75;color:#fff;border-color:#0B7A75}
   nav a{border-bottom:2px solid transparent;padding-bottom:2px}
   nav a:hover{color:#0B7A75;border-bottom-color:#0B7A75}
+  .example{background:#EEF6FF;border:1px solid #BCD7F5;border-left:5px solid #1F5FAF;border-radius:10px;
+           padding:14px 16px;margin:12px 0 14px}
+  .ex-title{font-weight:700;color:#173F73;margin-bottom:10px}
+  .ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+  .ex-case{background:#fff;border:1px solid #D6E4F5;border-radius:8px;padding:10px 12px;font-size:14px}
+  .ex-case p{margin:6px 0 0;color:#3a4452}
+  .ex-note{margin:10px 0 0;font-size:13.5px;color:#173F73;font-weight:600}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 40px}
 </style>
 </head>
@@ -217,6 +224,15 @@ const BROKERS = [
           "Verifikasi video call wajib untuk akun Pro/Pro Rebate, akun live kedua dan seterusnya, serta penambahan dokumen untuk equity hingga Rp25 juta. Nasabah WNA wajib menyerahkan TIN (nomor pajak negara asal).",
           "Yang mendekati kebijakan AML: Kebijakan Privasi (KYC, pencegahan kejahatan keuangan) dan Direktur Kepatuhan di halaman Tentang."
         ],
+        examples: {
+          title: "Contoh kasus: syarat dokumen akun live MIFX",
+          cases: [
+            ["Kasus 1: deposit Rp5 juta", "Margin awal Rp5 juta dan equity Rp5 juta, masih di bawah batas Rp10 juta dan Rp25 juta. Cukup dokumen dasar: data pribadi, data pekerjaan, rekening atas nama sendiri, KTP, dan foto memegang KTP."],
+            ["Kasus 2: deposit Rp30 juta", "Margin awal Rp30 juta (lebih dari Rp10 juta) dan equity Rp30 juta (lebih dari Rp25 juta). Selain dokumen dasar, wajib menambah data penghasilan, kontak darurat, dan satu dokumen bukti alamat yang sama dengan KTP, misalnya KK, NPWP, atau rekening koran."],
+            ["Kasus 3: deposit Rp15 juta", "Margin awal sudah lebih dari Rp10 juta, tetapi equity Rp15 juta belum lebih dari Rp25 juta. Artikel MIFX menulis kedua syarat dengan kata \"dan\", jadi kasus seperti ini belum jelas apakah perlu dokumen tambahan. Sebaiknya ditanyakan langsung ke CS MIFX."]
+          ],
+          note: "Intinya: Rp10 juta dan Rp25 juta bukan batas maksimal deposit, melainkan batas sebelum MIFX meminta dokumen tambahan."
+        },
         shots: [
           ["mifx_aml_section.jpg", "Support Center MIFX > Pembukaan Akun (daftar artikel, termasuk PEP dan TIN)"],
           ["mifx_aml_pep.jpg", "Artikel: Apa itu PEP (Politically Exposed Person)?"],
@@ -289,6 +305,9 @@ for (const b of BROKERS) {
       `<button type="button" class="popup-link" data-img="assets/${x.popup.img}" title="Klik untuk melihat pop-up">${esc(x.popup.label)} <span aria-hidden="true">⧉</span></button>`);
     h += `<h3>${d} ${badge(x.status)}</h3><div class="loc">Lokasi: ${loc}</div>
       <ul>${x.points.map(p => `<li>${linkify(p)}</li>`).join("")}</ul>`;
+    if (x.examples) h += `<div class="example"><div class="ex-title">💡 ${esc(x.examples.title)}</div>
+      <div class="ex-grid">${x.examples.cases.map(([t, d]) => `<div class="ex-case"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join("")}</div>
+      <p class="ex-note">${esc(x.examples.note)}</p></div>`;
     if (x.shots.length) h += `<div class="shots">${x.shots.map(([f, c]) =>
       `<figure><img src="assets/${f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>`;
     else h += `<p class="note">Tidak ada halaman untuk difoto.</p>`;
