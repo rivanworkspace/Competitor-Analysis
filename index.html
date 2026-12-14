@@ -62,10 +62,20 @@
            padding:14px 16px;margin:12px 0 14px}
   .ex-title{font-weight:700;color:#173F73;margin-bottom:10px}
   .ex-rule{margin:0 0 10px;font-size:14px;color:#2b3442}
-  .ex-table{background:#fff;font-size:13.5px}
-  .ex-table th{background:#173F73}
-  .ex-table td:nth-child(1),.ex-table td:nth-child(4){white-space:nowrap}
-  @media (max-width:700px){.ex-table{display:block;overflow-x:auto}}
+  .ex-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .ex-card{background:#fff;border:1px solid #D6E4F5;border-top:4px solid #2E7D32;border-radius:10px;padding:12px 14px}
+  .ex-card.lengkap{border-top-color:#C62828}
+  .ex-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+  .ex-name{font-weight:700;font-size:15px}
+  .ex-stats{display:flex;gap:8px;margin-bottom:8px}
+  .ex-stats span{flex:1;background:#F3F6FA;border-radius:6px;padding:6px 8px;font-weight:600;font-size:14px}
+  .ex-stats small{display:block;font-weight:400;color:#5b6573;font-size:11.5px}
+  .ex-card p{margin:0;font-size:14px;color:#3a4452;line-height:1.5}
+  .pts li{margin:7px 0;line-height:1.6}
+  .src-btn{display:inline-block;font-size:12px;font-weight:600;text-decoration:none;color:#1F5FAF;
+           background:#EAF2FC;border:1px solid #C7DBF3;border-radius:5px;padding:0 6px;margin-left:2px;white-space:nowrap}
+  .src-btn:hover{background:#1F5FAF;color:#fff}
+  .src{word-break:break-all}
   .ex-note{margin:10px 0 0;font-size:13.5px;color:#173F73;font-weight:600}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 40px}
 </style>
@@ -156,13 +166,15 @@ const BROKERS = [
           "Kebijakan Privasi bagian 3 menyebut pencegahan pencucian uang (AML), pendanaan terorisme (CTF), dan KYC sebagai dasar hukum pemrosesan data.",
           "Bagian 10: data transaksi dan verifikasi identitas disimpan sesuai jangka waktu peraturan pencegahan pencucian uang.",
           "Penerapan terlihat di Help Center: verifikasi akun, verifikasi wajah, dan verifikasi tambahan Customer Due Diligence (CDD) Standar.",
-          "Dasar aturan (dikonfirmasi CS Finex lewat live chat): Peraturan Bappebti No. 10 Tahun 2021 tentang Penerimaan Nasabah secara Elektronik Online dengan Mekanisme CDD Sederhana, Pasal 9 ayat (1): jika equity nasabah bertambah menjadi lebih dari Rp25.000.000, pialang wajib melakukan CDD Standar.",
-          "CDD Standar dipicu salah satu dari: deposit pertama lebih dari Rp10.000.000, equity lebih dari Rp25.000.000 (termasuk karena profit), atau membuat profil kedua dengan email berbeda tetapi KTP sama.",
+          "Dasar aturan (dikonfirmasi CS Finex): Peraturan Bappebti No. 10 Tahun 2021 tentang Penerimaan Nasabah secara Elektronik Online dengan Mekanisme CDD Sederhana, Pasal 9 ayat (1): jika equity nasabah bertambah menjadi lebih dari Rp25.000.000, pialang wajib melakukan CDD Standar.",
+          "Pemicu CDD Standar (cukup salah satu): deposit pertama lebih dari Rp10.000.000, equity lebih dari Rp25.000.000 (termasuk karena profit), atau membuat profil kedua dengan email berbeda tetapi KTP sama.",
           "Dokumen CDD Standar: NPWP, pilihan penyelesaian sengketa (BAKTI atau PN Jakarta Selatan), video selfie membaca pernyataan pemahaman risiko, dan satu dokumen pendukung atas nama sendiri (mutasi bank 3 bulan PDF, billing kartu kredit 1 bulan terakhir PDF, atau BPKB bagian I–III).",
-          "Selama CDD Standar belum disetujui: tidak bisa buka posisi baru dan tidak bisa tarik dana; posisi lama tetap bisa ditutup dan deposit tetap bisa. Setelah CDD Standar, deposit hanya lewat transfer dari rekening terverifikasi (tidak lewat QRIS, VA, e-wallet, setor tunai)."
+          "Selama belum disetujui: tidak bisa buka posisi baru dan tidak bisa tarik dana; posisi lama tetap bisa ditutup dan deposit tetap bisa. Setelah CDD Standar, deposit hanya lewat transfer dari rekening terverifikasi (tidak lewat QRIS, VA, e-wallet, setor tunai)."
         ],
         examples: {
-          title: "Contoh kasus: kapan nasabah Finex wajib CDD Standar (identitas lengkap)",
+          title: "Contoh kasus FINEX: kapan nasabah wajib CDD Standar (identitas lengkap)",
+          depositHeader: "Deposit pertama",
+          labels: { dasar: "CDD Sederhana", lengkap: "CDD Standar" },
           rule: "Batasnya: deposit pertama Rp10 juta dan equity Rp25 juta. Cukup salah satu terlewati, termasuk equity yang naik karena profit, nasabah wajib melengkapi CDD Standar.",
           cases: [
             { name: "Kasus 1", deposit: "Rp5 juta", equity: "Rp5 juta", level: "dasar",
@@ -241,12 +253,28 @@ const BROKERS = [
         location: "Tidak ada halaman AML Policy. Terkait: Support Center > Pembukaan Akun https://support.mifx.com/hc/id/sections/360011592674-Pembukaan-Akun",
         points: [
           "Tidak ada halaman/dokumen AML atau APU-PPT di mifx.com, client area publik, maupun Support Center.",
-          "Praktik KYC/CDD terlihat di Support Center bagian Pembukaan Akun (26 artikel): PEP, persyaratan akun live, verifikasi video call, dan TIN.",
+          "Bukti praktik KYC/CDD: Support Center bagian Pembukaan Akun (26 artikel) membahas PEP, persyaratan akun live, verifikasi video call, dan TIN.",
           "PEP (Politically Exposed Person): nasabah yang memegang/pernah memegang jabatan publik (termasuk keluarga hingga derajat kedua) wajib memperbarui data dan dapat diminta dokumen tambahan; disebut untuk pemantauan dan pengelolaan risiko sesuai standar kepatuhan. Istilah APU-PPT tidak disebut. https://support.mifx.com/hc/id/articles/42024664953111-Apa-itu-PEP-Politically-Exposed-Person",
-          "Persyaratan akun live mengacu ke Peraturan Kepala Bappebti No. 107/BAPPEBTI/PER/11/2013: syarat dibagi dua tingkat. Dokumen dasar (data pribadi, data pekerjaan, rekening atas nama sendiri, KTP + foto memegang KTP) cukup untuk akun dengan margin awal sampai Rp10 juta dan equity sampai Rp25 juta. Kalau ingin margin awal lebih dari Rp10 juta dan equity lebih dari Rp25 juta, wajib menambah data penghasilan, kontak darurat, dan dokumen bukti alamat (KK, NPWP, rekening koran, tagihan, dll). Jadi Rp10 juta bukan batas maksimal, melainkan batas sebelum diminta dokumen tambahan. https://support.mifx.com/hc/id/articles/1500010121941-Apa-Persyaratan-Membuka-Akun-Live-di-MIFX",
-          "Verifikasi video call wajib untuk akun Pro/Pro Rebate, akun live kedua dan seterusnya, serta penambahan dokumen untuk equity hingga Rp25 juta. Nasabah WNA wajib menyerahkan TIN (nomor pajak negara asal).",
+          "Persyaratan akun live (Perka Bappebti 107/BAPPEBTI/PER/11/2013): syarat dibagi dua tingkat. Dokumen dasar (data pribadi, data pekerjaan, rekening atas nama sendiri, KTP + foto memegang KTP) cukup untuk akun dengan margin awal sampai Rp10 juta dan equity sampai Rp25 juta. Kalau ingin margin awal lebih dari Rp10 juta dan equity lebih dari Rp25 juta, wajib menambah data penghasilan, kontak darurat, dan dokumen bukti alamat (KK, NPWP, rekening koran, tagihan, dll). Jadi Rp10 juta bukan batas maksimal, melainkan batas sebelum diminta dokumen tambahan. https://support.mifx.com/hc/id/articles/1500010121941-Apa-Persyaratan-Membuka-Akun-Live-di-MIFX",
+          "Verifikasi video call: wajib untuk akun Pro/Pro Rebate, akun live kedua dan seterusnya, serta penambahan dokumen untuk equity hingga Rp25 juta.",
+          "TIN: nasabah WNA wajib menyerahkan nomor pajak negara asal.",
           "Yang mendekati kebijakan AML: Kebijakan Privasi (KYC, pencegahan kejahatan keuangan) dan Direktur Kepatuhan di halaman Tentang."
         ],
+        examples: {
+          title: "Contoh kasus MIFX: kapan nasabah wajib menambah dokumen",
+          depositHeader: "Margin awal (deposit)",
+          labels: { dasar: "Dokumen dasar", lengkap: "Dokumen tambahan" },
+          rule: "Menurut artikel persyaratan MIFX (Perka Bappebti 107/BAPPEBTI/PER/11/2013): dokumen dasar cukup untuk akun biasa. Dokumen tambahan diminta untuk akun dengan margin awal lebih dari Rp10 juta dan equity lebih dari Rp25 juta.",
+          cases: [
+            { name: "Kasus 1", deposit: "Rp5 juta", equity: "Rp5 juta", level: "dasar",
+              result: "Di bawah batas. Cukup data pribadi, data pekerjaan, rekening atas nama sendiri, KTP, dan foto memegang KTP." },
+            { name: "Kasus 2", deposit: "Rp30 juta", equity: "Rp30 juta", level: "lengkap",
+              result: "Margin awal lebih dari Rp10 juta dan equity lebih dari Rp25 juta. Wajib tambah data penghasilan, kontak darurat, dan satu dokumen bukti alamat yang sama dengan KTP (KK, NPWP, STNK, rekening koran, tagihan listrik/telepon, atau tagihan kartu kredit)." },
+            { name: "Kasus 3", deposit: "Berapa pun", equity: "Berapa pun", level: "lengkap",
+              result: "Membuka akun Pro / Pro Rebate atau akun live kedua: wajib verifikasi video call sebelum akun disetujui (artikel Ketentuan Verifikasi Video Call MIFX)." }
+          ],
+          note: "Bedanya dengan Finex: MIFX menulis syarat margin awal DAN equity bersamaan, sedangkan Finex cukup salah satu (deposit pertama atau equity)."
+        },
         shots: [
           ["mifx_aml_section.jpg", "Support Center MIFX > Pembukaan Akun (daftar artikel, termasuk PEP dan TIN)"],
           ["mifx_aml_pep.jpg", "Artikel: Apa itu PEP (Politically Exposed Person)?"],
@@ -295,7 +323,10 @@ const FINDINGS = [
 
 <script>
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const linkify = s => esc(s).replace(/(https?:\/\/[^\s)]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+const shortUrl = u => { const x = u.replace(/^https?:\/\/(www\.)?/, ""); return x.length > 42 ? x.slice(0, 40) + "…" : x; };
+const linkify = s => esc(s).replace(/(https?:\/\/[^\s)]+)/g, (m, u) => `<a class="src" href="${u}" target="_blank" rel="noopener" title="${u}">${shortUrl(u)} ↗</a>`);
+const linkPoint = s => esc(s).replace(/\s*(https?:\/\/[^\s)]+)/g, (m, u) => ` <a class="src-btn" href="${u}" target="_blank" rel="noopener" title="${u}">Sumber ↗</a>`);
+const boldLead = h => { const i = h.indexOf(": "); return (i > 0 && i < 70 && !h.slice(0, i).includes("<")) ? `<b>${h.slice(0, i)}:</b>${h.slice(i + 1)}` : h; };
 const badge = k => `<span class="badge ${STATUS[k][0]}">${STATUS[k][1]}</span>`;
 
 document.getElementById("lastUpdate").textContent = "Last update: " + LAST_UPDATE;
@@ -319,15 +350,17 @@ for (const b of BROKERS) {
     if (x.popup) loc = loc.replace(esc(x.popup.label),
       `<button type="button" class="popup-link" data-img="assets/${x.popup.img}" title="Klik untuk melihat pop-up">${esc(x.popup.label)} <span aria-hidden="true">⧉</span></button>`);
     h += `<h3>${d} ${badge(x.status)}</h3><div class="loc">Lokasi: ${loc}</div>
-      <ul>${x.points.map(p => `<li>${linkify(p)}</li>`).join("")}</ul>`;
+      <ul class="pts">${x.points.map(p => `<li>${boldLead(linkPoint(p))}</li>`).join("")}</ul>`;
     if (x.examples) {
-      const E = x.examples, tagLv = l => l === "dasar"
-        ? '<span class="badge ok">CDD Sederhana</span>' : '<span class="badge no">CDD Standar</span>';
+      const E = x.examples;
       h += `<div class="example"><div class="ex-title">💡 ${esc(E.title)}</div>
         <p class="ex-rule">${esc(E.rule)}</p>
-        <table class="ex-table"><tr><th>Kasus</th><th>Deposit pertama</th><th>Equity</th><th>Dokumen</th><th>Keterangan</th></tr>
-        ${E.cases.map(c => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.deposit)}</td><td>${esc(c.equity)}</td>
-          <td>${tagLv(c.level)}</td><td>${esc(c.result)}</td></tr>`).join("")}</table>
+        <div class="ex-cards">${E.cases.map(c => `<div class="ex-card ${c.level}">
+          <div class="ex-head"><span class="ex-name">${esc(c.name)}</span>
+            <span class="badge ${c.level === "dasar" ? "ok" : "no"}">${esc(E.labels[c.level])}</span></div>
+          <div class="ex-stats"><span><small>${esc(E.depositHeader)}</small>${esc(c.deposit)}</span>
+            <span><small>Equity</small>${esc(c.equity)}</span></div>
+          <p>${esc(c.result)}</p></div>`).join("")}</div>
         <p class="ex-note">${esc(E.note)}</p></div>`;
     }
     if (x.shots.length) h += `<div class="shots">${x.shots.map(([f, c]) =>
