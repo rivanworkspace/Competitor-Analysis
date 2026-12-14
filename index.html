@@ -95,6 +95,20 @@
   .rel-title{font-weight:700;margin-bottom:6px;color:#1d2430}
   .related ul{margin:0;padding-left:20px} .related li{margin:6px 0;line-height:1.55;font-size:14.5px}
   .popup-link.rel-img{font-size:12px;padding:0 6px;margin-left:4px;white-space:nowrap}
+  .steps{margin-top:22px}
+  .legend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 12px}
+  .leg-note{font-size:12.5px;color:var(--muted);margin-left:4px}
+  .cat{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px;margin:0 3px 0 0;white-space:nowrap}
+  .c-about{background:#E8EEF8;color:#1F3A5F}.c-tos{background:#FFF4E0;color:#9A5B00}
+  .c-priv{background:#E0F5F3;color:#0B7A75}.c-aml{background:#FDECEA;color:#C62828}
+  .step{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;background:#fcfdfe}
+  .step-head{font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .step-no{background:var(--navy);color:#fff;border-radius:5px;padding:1px 7px;font-size:12px;font-weight:700}
+  .step-desc{margin:4px 0 8px;font-size:13.5px;color:#3a4452}
+  .step-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+  .step-grid figure img{aspect-ratio:9/19.5;object-fit:cover;object-position:top}
+  .step-grid figcaption{padding:4px 5px;font-size:10.5px;display:flex;flex-wrap:wrap;gap:2px;align-items:center}
+  .fno{font-weight:700;color:#5b6573;margin-right:3px}
   @media print {
     @page{size:A4;margin:12mm 11mm}
     body{background:#fff;font-size:11.5px}
@@ -121,6 +135,13 @@
     .rel-img{display:none}
     a{color:#1F5FAF}
     footer{padding:8px 0 0}
+    .steps{break-before:page}
+    .step.small{break-inside:avoid}
+    .step.big{break-before:page}
+    .step-grid{display:flex;flex-wrap:wrap;gap:5px}
+    .step-grid figure{width:calc((100% - 30px)/7)}
+    .step-grid figure{break-inside:avoid}
+    .cat{font-size:8.5px;padding:0 3px}
   }
   footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 40px}
 </style>
@@ -337,74 +358,6 @@ const BROKERS = [
         [
           "mifx_app_bantuan.jpg",
           "Aplikasi MIFX: Pusat Bantuan membuka Support Center web"
-        ],
-        [
-          "mifx_app_cdds01.jpg",
-          "Pendaftaran live: Formulir PBK.CDDS.01, profil perusahaan pialang"
-        ],
-        [
-          "mifx_app_profil_pialang.jpg",
-          "Pendaftaran live: profil, pengurus, dan pemegang saham MIFX"
-        ],
-        [
-          "mifx_app_cdds02_simulasi.jpg",
-          "PBK.CDDS.02: pernyataan telah melakukan simulasi transaksi"
-        ],
-        [
-          "mifx_app_cdds03_disclosure.jpg",
-          "PBK.CDDS.03: Disclosure Statement, poin 1–6"
-        ],
-        [
-          "mifx_app_cdds03_setuju.jpg",
-          "PBK.CDDS.03: poin 7 dan pernyataan menerima"
-        ],
-        [
-          "mifx_app_cdds04_rekening.jpg",
-          "PBK.CDDS.04: aplikasi pembukaan rekening transaksi"
-        ],
-        [
-          "mifx_app_cdds04_datapribadi.jpg",
-          "PBK.CDDS.04: data pribadi, KTP, NPWP, nama ibu kandung, kontak"
-        ],
-        [
-          "mifx_app_cdds04_pertanyaan.jpg",
-          "PBK.CDDS.04: tujuan, pengalaman, keluarga di Bappebti/bursa/kliring, pailit"
-        ],
-        [
-          "mifx_app_cdds04_kekayaan.jpg",
-          "PBK.CDDS.04: pekerjaan dan daftar kekayaan / penghasilan"
-        ],
-        [
-          "mifx_app_cdds04_bank.jpg",
-          "PBK.CDDS.04: rekening bank nasabah untuk setor/tarik margin"
-        ],
-        [
-          "mifx_app_dokumen_lampiran.jpg",
-          "Daftar dokumen yang dilampirkan"
-        ],
-        [
-          "mifx_app_risiko.jpg",
-          "Dokumen Pemberitahuan Adanya Risiko (PBK.CDDS.05.2)"
-        ],
-        [
-          "mifx_app_cdds09_full.jpg",
-          "PBK.CDDS.09: pernyataan dana milik sendiri, bukan hasil kejahatan/pencucian uang"
-        ],
-        [
-          "mifx_app_cdds10.jpg",
-          "PBK.CDDS.10: verifikasi kelengkapan proses CDD Sederhana"
-        ],
-        [
-          "mifx_app_pemicu_dokumen.jpg",
-          "Setelah pendaftaran: kapan nasabah diminta melengkapi dokumen"
-        ],
-        [
-          "mifx_app_lengkapi_data.jpg",
-          "Lengkapi Data Anda"
-        ],
-        [
-          "mifx_app_upload_npwp.jpg",
-          "Upload foto NPWP atau Kartu Keluarga"
         ]
       ],
       "related": [
@@ -458,6 +411,872 @@ const BROKERS = [
               "NPWP/KK harus milik sendiri.",
               "mifx_app_upload_npwp.jpg"
             ]
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "form": "PBK.CDDS.01",
+          "title": "Profil perusahaan pialang",
+          "cats": [
+            "About Us"
+          ],
+          "desc": "Nama, alamat, kontak, pengurus, pemegang saham, izin, wakil pialang, rekening terpisah MIFX.",
+          "frames": [
+            {
+              "img": "steps/s000.jpg",
+              "no": 1,
+              "cats": [
+                "About Us"
+              ]
+            },
+            {
+              "img": "steps/s001.jpg",
+              "no": 2,
+              "cats": [
+                "About Us"
+              ]
+            },
+            {
+              "img": "steps/s002.jpg",
+              "no": 3,
+              "cats": [
+                "About Us"
+              ]
+            },
+            {
+              "img": "steps/s003.jpg",
+              "no": 4,
+              "cats": [
+                "About Us"
+              ]
+            },
+            {
+              "img": "steps/s004.jpg",
+              "no": 5,
+              "cats": [
+                "About Us"
+              ]
+            },
+            {
+              "img": "steps/s005.jpg",
+              "no": 6,
+              "cats": [
+                "About Us"
+              ]
+            }
+          ]
+        },
+        {
+          "form": "PBK.CDDS.02",
+          "title": "Pernyataan simulasi / pengalaman transaksi",
+          "cats": [
+            "AML/KYC"
+          ],
+          "desc": "Nasabah menyatakan sudah simulasi atau berpengalaman trading (profil kelayakan nasabah).",
+          "frames": [
+            {
+              "img": "steps/s006.jpg",
+              "no": 7,
+              "cats": [
+                "AML/KYC"
+              ]
+            },
+            {
+              "img": "steps/s007.jpg",
+              "no": 8,
+              "cats": [
+                "AML/KYC"
+              ]
+            },
+            {
+              "img": "steps/s008.jpg",
+              "no": 9,
+              "cats": [
+                "AML/KYC"
+              ]
+            }
+          ]
+        },
+        {
+          "form": "PBK.CDDS.03",
+          "title": "Pernyataan Pengungkapan (Disclosure Statement)",
+          "cats": [
+            "ToS",
+            "Privacy"
+          ],
+          "desc": "Risiko sangat tinggi, rugi bisa melebihi setoran, user id & password rahasia, laporan 2x24 jam.",
+          "frames": [
+            {
+              "img": "steps/s009.jpg",
+              "no": 10,
+              "cats": [
+                "ToS",
+                "Privacy"
+              ]
+            },
+            {
+              "img": "steps/s010.jpg",
+              "no": 11,
+              "cats": [
+                "ToS",
+                "Privacy"
+              ]
+            },
+            {
+              "img": "steps/s011.jpg",
+              "no": 12,
+              "cats": [
+                "ToS",
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "form": "PBK.CDDS.04",
+          "title": "Aplikasi pembukaan rekening",
+          "cats": [
+            "AML/KYC",
+            "Privacy"
+          ],
+          "desc": "Data pribadi, kuesioner, kontak darurat, pekerjaan, kekayaan, rekening bank, dokumen terlampir.",
+          "frames": [
+            {
+              "img": "steps/s012.jpg",
+              "no": 13,
+              "cats": [
+                "AML/KYC",
+                "Privacy"
+              ]
+            },
+            {
+              "img": "steps/s013.jpg",
+              "no": 14,
+              "cats": [
+                "AML/KYC",
+                "Privacy"
+              ]
+            },
+            {
+              "img": "steps/s014.jpg",
+              "no": 15,
+              "cats": [
+                "AML/KYC",
+                "Privacy"
+              ]
+            },
+            {
+              "img": "steps/s015.jpg",
+              "no": 16,
+              "cats": [
+                "AML/KYC",
+                "Privacy"
+              ]
+            },
+            {
+              "img": "steps/s016.jpg",
+              "no": 17,
+              "cats": [
+                "AML/KYC",
+                "Privacy"
+              ]
+            },
+            {
+              "img": "steps/s017.jpg",
+              "no": 18,
+              "cats": [
+                "AML/KYC",
+                "Privacy"
+              ]
+            },
+            {
+              "img": "steps/s018.jpg",
+              "no": 19,
+              "cats": [
+                "AML/KYC",
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "form": "PBK.CDDS.05",
+          "title": "Dokumen pemberitahuan adanya risiko",
+          "cats": [
+            "ToS"
+          ],
+          "desc": "13 poin risiko perdagangan kontrak derivatif (leverage, likuidasi, gangguan sistem, dll).",
+          "frames": [
+            {
+              "img": "steps/s019.jpg",
+              "no": 20,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s020.jpg",
+              "no": 21,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s021.jpg",
+              "no": 22,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s022.jpg",
+              "no": 23,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s023.jpg",
+              "no": 24,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s024.jpg",
+              "no": 25,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s025.jpg",
+              "no": 26,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s026.jpg",
+              "no": 27,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s027.jpg",
+              "no": 28,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s028.jpg",
+              "no": 29,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s029.jpg",
+              "no": 30,
+              "cats": [
+                "ToS"
+              ]
+            }
+          ]
+        },
+        {
+          "form": "PBK.CDDS.06",
+          "title": "Perjanjian pemberian amanat",
+          "cats": [
+            "ToS"
+          ],
+          "desc": "Kontrak hukum nasabah–pialang: margin, pelaksanaan amanat, likuidasi, tanggung jawab, sengketa (BAKTI/pengadilan).",
+          "frames": [
+            {
+              "img": "steps/s030.jpg",
+              "no": 31,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s031.jpg",
+              "no": 32,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s032.jpg",
+              "no": 33,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s033.jpg",
+              "no": 34,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s034.jpg",
+              "no": 35,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s035.jpg",
+              "no": 36,
+              "cats": [
+                "ToS",
+                "Privacy"
+              ]
+            },
+            {
+              "img": "steps/s036.jpg",
+              "no": 37,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s037.jpg",
+              "no": 38,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s038.jpg",
+              "no": 39,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s039.jpg",
+              "no": 40,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s040.jpg",
+              "no": 41,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s041.jpg",
+              "no": 42,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s042.jpg",
+              "no": 43,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s043.jpg",
+              "no": 44,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s044.jpg",
+              "no": 45,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s045.jpg",
+              "no": 46,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s046.jpg",
+              "no": 47,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s047.jpg",
+              "no": 48,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s048.jpg",
+              "no": 49,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s049.jpg",
+              "no": 50,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s050.jpg",
+              "no": 51,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s051.jpg",
+              "no": 52,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s052.jpg",
+              "no": 53,
+              "cats": [
+                "ToS"
+              ]
+            }
+          ]
+        },
+        {
+          "form": "PBK.CDDS.07",
+          "title": "Trading rules & daftar kontrak",
+          "cats": [
+            "ToS"
+          ],
+          "desc": "Jam trading, margin, lot, jenis order, swap, likuidasi (auto cut 20%), phone trading, trading fact per produk.",
+          "frames": [
+            {
+              "img": "steps/s053.jpg",
+              "no": 54,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s054.jpg",
+              "no": 55,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s055.jpg",
+              "no": 56,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s056.jpg",
+              "no": 57,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s057.jpg",
+              "no": 58,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s058.jpg",
+              "no": 59,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s059.jpg",
+              "no": 60,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s060.jpg",
+              "no": 61,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s061.jpg",
+              "no": 62,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s062.jpg",
+              "no": 63,
+              "cats": [
+                "ToS",
+                "AML/KYC"
+              ]
+            },
+            {
+              "img": "steps/s063.jpg",
+              "no": 64,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s064.jpg",
+              "no": 65,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s065.jpg",
+              "no": 66,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s066.jpg",
+              "no": 67,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s067.jpg",
+              "no": 68,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s068.jpg",
+              "no": 69,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s069.jpg",
+              "no": 70,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s070.jpg",
+              "no": 71,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s071.jpg",
+              "no": 72,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s072.jpg",
+              "no": 73,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s073.jpg",
+              "no": 74,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s074.jpg",
+              "no": 75,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s075.jpg",
+              "no": 76,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s076.jpg",
+              "no": 77,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s077.jpg",
+              "no": 78,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s078.jpg",
+              "no": 79,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s079.jpg",
+              "no": 80,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s080.jpg",
+              "no": 81,
+              "cats": [
+                "ToS",
+                "Privacy"
+              ]
+            },
+            {
+              "img": "steps/s081.jpg",
+              "no": 82,
+              "cats": [
+                "ToS",
+                "Privacy"
+              ]
+            },
+            {
+              "img": "steps/s082.jpg",
+              "no": 83,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s083.jpg",
+              "no": 84,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s084.jpg",
+              "no": 85,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s085.jpg",
+              "no": 86,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s086.jpg",
+              "no": 87,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s087.jpg",
+              "no": 88,
+              "cats": [
+                "ToS"
+              ]
+            },
+            {
+              "img": "steps/s088.jpg",
+              "no": 89,
+              "cats": [
+                "ToS"
+              ]
+            }
+          ]
+        },
+        {
+          "form": "PBK.CDDS.08",
+          "title": "Tanggung jawab kode akses transaksi",
+          "cats": [
+            "Privacy"
+          ],
+          "desc": "Personal Access Password menjadi tanggung jawab nasabah; pialang dilarang menerima kode akses.",
+          "frames": [
+            {
+              "img": "steps/s089.jpg",
+              "no": 90,
+              "cats": [
+                "Privacy"
+              ]
+            },
+            {
+              "img": "steps/s090.jpg",
+              "no": 91,
+              "cats": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "form": "PBK.CDDS.09",
+          "title": "Pernyataan dana milik sendiri",
+          "cats": [
+            "AML/KYC"
+          ],
+          "desc": "Dana bukan milik pihak lain, bukan hasil kejahatan/pencucian uang, tidak untuk pendanaan terorisme.",
+          "frames": [
+            {
+              "img": "steps/s091.jpg",
+              "no": 92,
+              "cats": [
+                "AML/KYC"
+              ]
+            },
+            {
+              "img": "steps/s092.jpg",
+              "no": 93,
+              "cats": [
+                "AML/KYC"
+              ]
+            }
+          ]
+        },
+        {
+          "form": "PBK.CDDS.10",
+          "title": "Verifikasi kelengkapan proses CDD Sederhana",
+          "cats": [
+            "AML/KYC"
+          ],
+          "desc": "Checklist semua formulir CDDS.01–09 yang sudah disetujui.",
+          "frames": [
+            {
+              "img": "steps/s093.jpg",
+              "no": 94,
+              "cats": [
+                "AML/KYC"
+              ]
+            },
+            {
+              "img": "steps/s094.jpg",
+              "no": 95,
+              "cats": [
+                "AML/KYC"
+              ]
+            },
+            {
+              "img": "steps/s095.jpg",
+              "no": 96,
+              "cats": [
+                "AML/KYC"
+              ]
+            },
+            {
+              "img": "steps/s096.jpg",
+              "no": 97,
+              "cats": [
+                "AML/KYC",
+                "Privacy"
+              ]
+            },
+            {
+              "img": "steps/s097.jpg",
+              "no": 98,
+              "cats": [
+                "AML/KYC",
+                "Privacy"
+              ]
+            },
+            {
+              "img": "steps/s098.jpg",
+              "no": 99,
+              "cats": [
+                "AML/KYC"
+              ]
+            }
+          ]
+        },
+        {
+          "form": "Setelah daftar",
+          "title": "Pendaftaran diproses & pemicu dokumen",
+          "cats": [
+            "AML/KYC"
+          ],
+          "desc": "Deposit awal Rp500 ribu–Rp10 juta; dokumen tambahan jika > Rp10 juta, equity > Rp25 juta, akun kedua, PEP.",
+          "frames": [
+            {
+              "img": "steps/s099.jpg",
+              "no": 100,
+              "cats": [
+                "AML/KYC"
+              ]
+            }
+          ]
+        },
+        {
+          "form": "Lengkapi data",
+          "title": "Lengkapi Data Anda",
+          "cats": [
+            "AML/KYC",
+            "Privacy"
+          ],
+          "desc": "Untuk keamanan & regulasi; \"MIFX akan menjaga data Anda agar tetap aman\".",
+          "frames": [
+            {
+              "img": "steps/s100.jpg",
+              "no": 101,
+              "cats": [
+                "AML/KYC",
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "form": "Upload dokumen",
+          "title": "Upload NPWP atau Kartu Keluarga",
+          "cats": [
+            "AML/KYC"
+          ],
+          "desc": "NPWP/KK harus jelas dan milik sendiri.",
+          "frames": [
+            {
+              "img": "steps/s101.jpg",
+              "no": 102,
+              "cats": [
+                "AML/KYC"
+              ]
+            }
           ]
         }
       ]
@@ -702,6 +1521,7 @@ const shortUrl = u => { const x = u.replace(/^https?:\/\/(www\.)?/, ""); return 
 const linkify = s => esc(s).replace(/(https?:\/\/[^\s)]+)/g, (m, u) => `<a class="src" href="${u}" target="_blank" rel="noopener" title="${u}">${shortUrl(u)} ↗</a>`);
 const linkPoint = s => esc(s).replace(/\s*(https?:\/\/[^\s)]+)/g, (m, u) => ` <a class="src-btn" href="${u}" target="_blank" rel="noopener" title="${u}">Sumber ↗</a>`);
 const boldLead = h => { const i = h.indexOf(": "); return (i > 0 && i < 70 && !h.slice(0, i).includes("<")) ? `<b>${h.slice(0, i)}:</b>${h.slice(i + 1)}` : h; };
+const CAT = { "About Us": "c-about", "ToS": "c-tos", "Privacy": "c-priv", "AML/KYC": "c-aml" };
 const badge = k => `<span class="badge ${STATUS[k][0]}">${STATUS[k][1]}</span>`;
 
 document.getElementById("lastUpdate").textContent = "Last update: " + LAST_UPDATE;
@@ -756,6 +1576,14 @@ for (const b of BROKERS) {
         <ul>${R.items.map(([t, img]) => `<li><span>${esc(t)}</span>${img ? ` <button type="button" class="popup-link rel-img" data-img="assets/${img}">Lihat foto ⧉</button>` : ""}</li>`).join("")}</ul></div>`).join("")}
       <div class="shots app">${A.shots.map(([f, c]) =>
         `<figure><img src="assets/${f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>
+      ${A.steps ? `<div class="steps" id="${b.id}-steps"><h3>📸 Semua halaman pendaftaran akun live (step by step)</h3>
+        <div class="legend">${Object.entries(CAT).map(([c, v]) => `<span class="cat ${v}">${esc(c)}</span>`).join("")}<span class="leg-note">Badge = klasifikasi isi tiap foto</span></div>
+        ${A.steps.map((st, si) => `<div class="step ${st.frames.length > 14 ? "big" : "small"}"><div class="step-head"><span class="step-no">Step ${si + 1}</span>
+          <b>${esc(st.form)}</b> · ${esc(st.title)} ${st.cats.map(c => `<span class="cat ${CAT[c]}">${esc(c)}</span>`).join("")}</div>
+          <p class="step-desc">${esc(st.desc)}</p>
+          <div class="step-grid">${st.frames.map(f => `<figure><img src="assets/${f.img}" alt="${esc(st.form)} foto ${f.no}" loading="lazy">
+            <figcaption><span class="fno">#${f.no}</span>${f.cats.map(c => `<span class="cat ${CAT[c]}">${esc(c)}</span>`).join("")}</figcaption></figure>`).join("")}</div></div>`).join("")}
+      </div>` : ""}
       ${A.note ? `<p class="note">🔒 ${esc(A.note)}</p>` : ""}</div>`;
   }
   main.insertAdjacentHTML("beforeend", h + "</section>");
