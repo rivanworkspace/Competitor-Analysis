@@ -289,18 +289,20 @@ const BROKERS = [
         ]
       },
       "Privacy Policy": {
-        status: "sebagian",
-        appRef: { found: false, text: "Tidak ditemukan halaman Kebijakan Privasi di aplikasi, baik di menu akun maupun di alur pendaftaran akun live. Kebijakan Privasi MIFX hanya ada di pop-up formulir web." },
-        location: "Pop-up \"Kebijakan Privasi\" di https://client.mifx.com/open-live-account",
-        popup: { label: "Pop-up \"Kebijakan Privasi\"", img: "mifx_privacy.jpg" },
+        status: "ada",
+        appRef: { found: true, text: "Halaman aplikasi di App Store menautkan Privacy Policy ke mifx.com/about-us/kebijakan-privasi. Di dalam aplikasi sendiri tidak ada menu Kebijakan Privasi. Label privasi App Store: data yang terhubung ke identitas pengguna mencakup info kontak (email, nama, HP, alamat), identifier (device ID, user ID), konten pengguna, data penggunaan, dan diagnostik; data penggunaan juga dipakai untuk tracking." },
+        location: "https://mifx.com/about-us/kebijakan-privasi (tidak ditautkan di menu/footer website; ditemukan lewat link Privacy Policy di App Store) dan pop-up \"Kebijakan Privasi\" di https://client.mifx.com/open-live-account",
+        popup: { label: "pop-up \"Kebijakan Privasi\"", img: "mifx_privacy.jpg" },
         points: [
-          "Tidak ada halaman Kebijakan Privasi di mifx.com, hanya pop-up di formulir Buka Akun Live.",
-          "Tujuan: kewajiban hukum (pelaporan ke Bappebti, OJK, BI), pencegahan penipuan & kejahatan keuangan, keamanan, pemasaran langsung.",
-          "Data: nama, nomor identitas, alamat, TTL, kewarganegaraan, pekerjaan, HP, status perkawinan, nama ibu kandung, email — untuk prinsip KYC.",
-          "Data dapat diungkapkan ke Bappebti, OJK, BI, bursa (BKDI, BBJ) dan kliring (ICH, KBI)."
+          "Halaman khusus: ada, di mifx.com/about-us/kebijakan-privasi (versi IN dan EN), isinya sama dengan pop-up di formulir Buka Akun Live. Halaman ini tidak muncul di menu maupun footer website, sehingga sulit ditemukan pengunjung.",
+          "Tujuan pemrosesan: kewajiban hukum (penerimaan nasabah, pelaporan ke Bappebti, OJK, BI), mendeteksi dan mencegah penipuan, penggelapan pajak dan kejahatan keuangan, keamanan layanan, dan pemasaran langsung.",
+          "Data dikumpulkan: nama, nomor identitas, alamat, TTL, kewarganegaraan, pekerjaan, HP, jenis kelamin, status perkawinan, nama ibu kandung, email, data biometrik (wajah, rekaman pembicaraan), dan data keuangan (penghasilan, NPWP). Juga dari lembaga pencegahan penipuan, pemeriksaan kredit, dan CCTV kantor cabang.",
+          "Data dipakai untuk prinsip KYC dan dapat diteruskan ke Bappebti, OJK, BI, KSEI (layanan administrasi prinsip mengenali nasabah), bursa (BKDI, BBJ), kliring (ICH, KBI), dan payment gateway.",
+          "Penyimpanan: sesuai persyaratan hukum; data yang dihapus dimusnahkan dengan protokol keamanan sehingga tidak bisa direkonstruksi."
         ],
         shots: [
-          ["mifx_privacy.jpg", "Pop-up Kebijakan Privasi MIFX"]
+          ["mifx_privacy_page.jpg", "Halaman Kebijakan Privasi MIFX (mifx.com/about-us/kebijakan-privasi)"],
+          ["mifx_privacy.jpg", "Pop-up Kebijakan Privasi MIFX di formulir Buka Akun Live"]
         ]
       },
       "AML Policy": {
@@ -351,7 +353,7 @@ const FINDINGS = [
   "Cakupan: versi web, plus aplikasi MIFX (menu akun demo dan alur pendaftaran akun live). Aplikasi Finex belum dicek.",
   "Di alur pendaftaran aplikasi MIFX ada pernyataan sumber dana (PBK.CDDS.09) yang menyebut anti pencucian uang dan pendanaan terorisme secara eksplisit. Pemicu dokumen tambahan MIFX di aplikasi (deposit > Rp10 juta atau equity > Rp25 juta, akun kedua, PEP) praktis sama dengan Finex.",
   "Kedua broker tidak punya halaman AML Policy khusus. Finex menyebut AML/CTF/KYC di Kebijakan Privasi (bagian 3 & 10) dan punya artikel CDD; MIFX menunjukkan praktik KYC/CDD di Support Center (PEP, persyaratan dokumen bertingkat, video call, TIN) tanpa menyebut APU-PPT.",
-  "Dokumen legal MIFX (Syarat & Ketentuan, Kebijakan Privasi) hanya ada sebagai pop-up di formulir Buka Akun Live, tidak di footer website utama.",
+  "Syarat & Ketentuan MIFX hanya ada sebagai pop-up di formulir Buka Akun Live. Kebijakan Privasi MIFX punya halaman khusus (mifx.com/about-us/kebijakan-privasi) tetapi tidak ditautkan di menu/footer website; ditemukan lewat link App Store.",
   "Finex tidak punya halaman About Us dan ToS tersendiri; ToS berupa PDF Trading Rules.",
   "Finex menerapkan CDD Standar jika deposit pertama lebih dari Rp10 juta atau equity lebih dari Rp25 juta (termasuk karena profit), sesuai Perba Bappebti 10/2021 Pasal 9 (dikonfirmasi CS Finex).",
   "Keduanya berizin BAPPEBTI dan menyatakan dana nasabah disimpan di rekening terpisah yang diawasi lembaga kliring."
