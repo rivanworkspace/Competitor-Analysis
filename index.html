@@ -43,6 +43,11 @@
   #lightbox{position:fixed;inset:0;background:rgba(10,15,25,.88);display:none;align-items:center;
             justify-content:center;z-index:20;padding:20px;cursor:zoom-out}
   #lightbox img{max-width:100%;max-height:100%;border-radius:6px}
+  .scope{background:#fff8e1;border:1px solid #f3d27a;border-left:5px solid #e0a800;border-radius:10px;
+         padding:12px 16px;margin:22px 0 0;font-size:14px;color:#5a4500}
+  .scope b{color:#3d2f00}
+  .tag{display:inline-block;margin:14px 0 0 8px;background:#e0a800;color:#1d1600;border-radius:999px;
+       padding:5px 12px;font-size:13px;font-weight:600}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 40px}
 </style>
 </head>
@@ -52,14 +57,18 @@
   ================================================================
   CARA UPDATE
   1. Ubah LAST_UPDATE di bawah ke tanggal pengecekan terbaru.
-  2. Ubah isi BROKERS (status, poin, link, foto).
+  2. Ubah SCOPE_NOTE kalau cakupan berubah (misalnya versi app sudah dicek).
+  3. Ubah isi BROKERS (status, poin, link, foto).
      Status yang bisa dipakai: "ada", "sebagian", "tidak".
-  3. Taruh screenshot baru di folder assets/ lalu tulis nama filenya di "shots".
-  4. Commit & push. Halaman otomatis memakai data baru.
+  4. Taruh screenshot baru di folder assets/ lalu tulis nama filenya di "shots".
+  5. Commit & push. Halaman otomatis memakai data baru.
   ================================================================
 -->
 <script>
 const LAST_UPDATE = "14 Desember 2026";
+
+// Cakupan pengecekan. Ubah teks ini kalau versi aplikasi (app) sudah dicek.
+const SCOPE_NOTE = "Analisis ini baru mencakup versi WEB (website resmi yang dibuka di browser desktop). Versi aplikasi mobile (Aplikasi Finex dan Aplikasi MIFX di Android/iOS) belum dicek, jadi dokumen yang mungkin hanya muncul di dalam aplikasi, misalnya saat registrasi atau di menu pengaturan, belum termasuk.";
 
 const STATUS = {
   ada:      ["ok",   "Ada (halaman khusus)"],
@@ -199,6 +208,7 @@ const BROKERS = [
 ];
 
 const FINDINGS = [
+  "Cakupan baru versi web. Kedua broker punya aplikasi mobile (Aplikasi Finex dan Aplikasi MIFX) yang belum dicek; dokumen legal di dalam aplikasi bisa berbeda atau lebih lengkap.",
   "Kedua broker tidak punya halaman AML Policy khusus. Finex menyebut AML/CTF/KYC di Kebijakan Privasi (bagian 3 & 10); MIFX hanya menyebut KYC dan pencegahan kejahatan keuangan.",
   "Dokumen legal MIFX (Syarat & Ketentuan, Kebijakan Privasi) hanya ada sebagai pop-up di formulir Buka Akun Live, tidak di footer website utama.",
   "Finex tidak punya halaman About Us dan ToS tersendiri; ToS berupa PDF Trading Rules.",
@@ -210,12 +220,13 @@ const FINDINGS = [
   <div class="wrap">
     <h1>Competitor Analysis</h1>
     <p class="sub">Dokumen legal website broker: About Us, Terms of Service, Privacy Policy, AML Policy</p>
-    <span class="update" id="lastUpdate"></span>
+    <span class="update" id="lastUpdate"></span><span class="tag">Versi Web</span>
   </div>
 </header>
 <nav><div class="wrap" id="nav"><a href="#ringkasan">Ringkasan</a></div></nav>
 
 <main class="wrap" id="main">
+  <div class="scope"><b>Cakupan:</b> <span id="scopeNote"></span></div>
   <section id="ringkasan">
     <h2>Ringkasan</h2>
     <div id="summary"></div>
@@ -224,7 +235,7 @@ const FINDINGS = [
   </section>
 </main>
 
-<footer class="wrap">Sumber: website resmi masing-masing broker. Last update: <span id="lastUpdate2"></span></footer>
+<footer class="wrap">Sumber: website resmi masing-masing broker (versi web, belum versi aplikasi). Last update: <span id="lastUpdate2"></span></footer>
 <div id="lightbox"><img alt=""></div>
 
 <script>
@@ -234,6 +245,7 @@ const badge = k => `<span class="badge ${STATUS[k][0]}">${STATUS[k][1]}</span>`;
 
 document.getElementById("lastUpdate").textContent = "Last update: " + LAST_UPDATE;
 document.getElementById("lastUpdate2").textContent = LAST_UPDATE;
+document.getElementById("scopeNote").textContent = SCOPE_NOTE;
 
 let t = `<table><tr><th>Dokumen</th>${BROKERS.map(b => `<th>${esc(b.name)}</th>`).join("")}</tr>`;
 for (const d of DOCS) t += `<tr><td>${d}</td>${BROKERS.map(b => `<td>${badge(b.docs[d].status)}</td>`).join("")}</tr>`;

@@ -2,6 +2,8 @@
 
 Analisis dokumen legal website broker kompetitor (About Us, Terms of Service, Privacy Policy, AML Policy).
 
+> Cakupan: baru versi web (website di browser). Versi aplikasi mobile belum dicek. Ubah `SCOPE_NOTE` di `index.html` kalau versi app sudah ditambahkan.
+
 Link: https://rivanworkspace.github.io/Competitor-Analysis/ (GitHub Pages, branch main, folder root). Setiap push ke main otomatis memperbarui halaman dalam 1–2 menit.
 
 ## Cara update
