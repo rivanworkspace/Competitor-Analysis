@@ -61,9 +61,11 @@
   .example{background:#EEF6FF;border:1px solid #BCD7F5;border-left:5px solid #1F5FAF;border-radius:10px;
            padding:14px 16px;margin:12px 0 14px}
   .ex-title{font-weight:700;color:#173F73;margin-bottom:10px}
-  .ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
-  .ex-case{background:#fff;border:1px solid #D6E4F5;border-radius:8px;padding:10px 12px;font-size:14px}
-  .ex-case p{margin:6px 0 0;color:#3a4452}
+  .ex-rule{margin:0 0 10px;font-size:14px;color:#2b3442}
+  .ex-table{background:#fff;font-size:13.5px}
+  .ex-table th{background:#173F73}
+  .ex-table td:nth-child(1),.ex-table td:nth-child(4){white-space:nowrap}
+  @media (max-width:700px){.ex-table{display:block;overflow-x:auto}}
   .ex-note{margin:10px 0 0;font-size:13.5px;color:#173F73;font-weight:600}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 40px}
 </style>
@@ -225,13 +227,17 @@ const BROKERS = [
           "Yang mendekati kebijakan AML: Kebijakan Privasi (KYC, pencegahan kejahatan keuangan) dan Direktur Kepatuhan di halaman Tentang."
         ],
         examples: {
-          title: "Contoh kasus: syarat dokumen akun live MIFX",
+          title: "Contoh kasus: kapan nasabah MIFX wajib melengkapi identitas",
+          rule: "Batasnya: margin awal Rp10 juta dan equity Rp25 juta. Selama keduanya masih di bawah batas, dokumen dasar sudah cukup. Begitu salah satu sampai batas (termasuk equity yang naik karena profit), nasabah wajib konfirmasi identitas lengkap.",
           cases: [
-            ["Kasus 1: deposit Rp5 juta", "Margin awal Rp5 juta dan equity Rp5 juta, masih di bawah batas Rp10 juta dan Rp25 juta. Cukup dokumen dasar: data pribadi, data pekerjaan, rekening atas nama sendiri, KTP, dan foto memegang KTP."],
-            ["Kasus 2: deposit Rp30 juta", "Margin awal Rp30 juta (lebih dari Rp10 juta) dan equity Rp30 juta (lebih dari Rp25 juta). Selain dokumen dasar, wajib menambah data penghasilan, kontak darurat, dan satu dokumen bukti alamat yang sama dengan KTP, misalnya KK, NPWP, atau rekening koran."],
-            ["Kasus 3: deposit Rp15 juta", "Margin awal sudah lebih dari Rp10 juta, tetapi equity Rp15 juta belum lebih dari Rp25 juta. Artikel MIFX menulis kedua syarat dengan kata \"dan\", jadi kasus seperti ini belum jelas apakah perlu dokumen tambahan. Sebaiknya ditanyakan langsung ke CS MIFX."]
+            { name: "Kasus 1", deposit: "Rp5 juta", equity: "Rp5 juta", level: "dasar",
+              result: "Cukup dokumen dasar: data pribadi, data pekerjaan, rekening atas nama sendiri, KTP, dan foto memegang KTP." },
+            { name: "Kasus 2", deposit: "Rp5 juta", equity: "Naik ke Rp25 juta (profit)", level: "lengkap",
+              result: "Deposit masih di bawah batas, tapi equity sudah sampai batas. Wajib konfirmasi identitas lengkap: data penghasilan, kontak darurat, dokumen bukti alamat, dan verifikasi video call." },
+            { name: "Kasus 3", deposit: "Rp30 juta", equity: "Rp30 juta", level: "lengkap",
+              result: "Melewati kedua batas sejak awal. Langsung wajib konfirmasi identitas lengkap saat buka akun." }
           ],
-          note: "Intinya: Rp10 juta dan Rp25 juta bukan batas maksimal deposit, melainkan batas sebelum MIFX meminta dokumen tambahan."
+          note: "Rp10 juta dan Rp25 juta bukan batas maksimal deposit, melainkan batas sebelum MIFX meminta dokumen identitas lengkap."
         },
         shots: [
           ["mifx_aml_section.jpg", "Support Center MIFX > Pembukaan Akun (daftar artikel, termasuk PEP dan TIN)"],
@@ -305,9 +311,16 @@ for (const b of BROKERS) {
       `<button type="button" class="popup-link" data-img="assets/${x.popup.img}" title="Klik untuk melihat pop-up">${esc(x.popup.label)} <span aria-hidden="true">⧉</span></button>`);
     h += `<h3>${d} ${badge(x.status)}</h3><div class="loc">Lokasi: ${loc}</div>
       <ul>${x.points.map(p => `<li>${linkify(p)}</li>`).join("")}</ul>`;
-    if (x.examples) h += `<div class="example"><div class="ex-title">💡 ${esc(x.examples.title)}</div>
-      <div class="ex-grid">${x.examples.cases.map(([t, d]) => `<div class="ex-case"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join("")}</div>
-      <p class="ex-note">${esc(x.examples.note)}</p></div>`;
+    if (x.examples) {
+      const E = x.examples, tagLv = l => l === "dasar"
+        ? '<span class="badge ok">Dokumen dasar</span>' : '<span class="badge no">Identitas lengkap</span>';
+      h += `<div class="example"><div class="ex-title">💡 ${esc(E.title)}</div>
+        <p class="ex-rule">${esc(E.rule)}</p>
+        <table class="ex-table"><tr><th>Kasus</th><th>Deposit (margin awal)</th><th>Equity</th><th>Dokumen</th><th>Keterangan</th></tr>
+        ${E.cases.map(c => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.deposit)}</td><td>${esc(c.equity)}</td>
+          <td>${tagLv(c.level)}</td><td>${esc(c.result)}</td></tr>`).join("")}</table>
+        <p class="ex-note">${esc(E.note)}</p></div>`;
+    }
     if (x.shots.length) h += `<div class="shots">${x.shots.map(([f, c]) =>
       `<figure><img src="assets/${f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>`;
     else h += `<p class="note">Tidak ada halaman untuk difoto.</p>`;
