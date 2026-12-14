@@ -81,6 +81,15 @@
   .ex-note{margin:10px 0 0;font-size:13.5px;color:#173F73;font-weight:600}
   .appbox{margin-top:26px;border-top:2px dashed var(--line);padding-top:6px}
   .shots.app{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+  .appref{background:#F0FAF8;border:1px solid #9ED9D3;border-radius:10px;padding:10px 12px;margin:4px 0 10px;font-size:14px;color:#24433F}
+  .appref.nf{background:#F6F7F9;border-color:#D5DAE1;color:#4a5563}
+  .appref-tag{display:inline-block;font-weight:700;color:#0B7A75;margin-right:6px}
+  .appref.nf .appref-tag{color:#5b6573}
+  .appref-thumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+  .popup-link.thumb{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;text-decoration:none;
+       background:#fff;border:1px solid #9ED9D3;font-size:11.5px;width:96px}
+  .popup-link.thumb img{width:86px;height:120px;object-fit:cover;object-position:top;border-radius:4px}
+  .popup-link.thumb:hover{background:#E0F5F3;color:#0B7A75}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 40px}
 </style>
 </head>
@@ -248,6 +257,8 @@ const BROKERS = [
     docs: {
       "About Us": {
         status: "ada",
+        appRef: { found: true, text: "Formulir PBK.CDDS.01 di alur pendaftaran aplikasi berisi profil perusahaan pialang: nama, alamat, kontak, direksi, komisaris, pemegang saham, dan nomor izin. Isinya cocok dengan halaman Tentang di website.",
+          shots: [["mifx_app_cdds01.jpg", "PBK.CDDS.01"], ["mifx_app_profil_pialang.jpg", "Profil & pengurus"]] },
         location: "https://mifx.com/about-us",
         points: [
           "Didirikan tahun 2000, pialang berjangka forex & komoditi dengan klaim volume transaksi terbesar di Indonesia.",
@@ -264,6 +275,8 @@ const BROKERS = [
       },
       "Terms of Service": {
         status: "sebagian",
+        appRef: { found: true, text: "Langkah Perjanjian di aplikasi memuat Perjanjian Pemberian Amanat (margin, likuidasi, tanggung jawab, penyelesaian perselisihan) dan Trading Rules (jam trading, lot, margin, spesifikasi kontrak). Setara dengan pop-up Syarat dan Ketentuan di web, bahkan lebih lengkap.",
+          shots: [["mifx_app_risiko.jpg", "Pemberitahuan risiko"], ["mifx_app_cdds10.jpg", "Daftar formulir CDDS"]] },
         location: "Pop-up \"Syarat dan Ketentuan\" di https://client.mifx.com/open-live-account",
         popup: { label: "Pop-up \"Syarat dan Ketentuan\"", img: "mifx_terms.jpg" },
         points: [
@@ -277,6 +290,7 @@ const BROKERS = [
       },
       "Privacy Policy": {
         status: "sebagian",
+        appRef: { found: false, text: "Tidak ditemukan halaman Kebijakan Privasi di aplikasi, baik di menu akun maupun di alur pendaftaran akun live. Kebijakan Privasi MIFX hanya ada di pop-up formulir web." },
         location: "Pop-up \"Kebijakan Privasi\" di https://client.mifx.com/open-live-account",
         popup: { label: "Pop-up \"Kebijakan Privasi\"", img: "mifx_privacy.jpg" },
         points: [
@@ -291,6 +305,8 @@ const BROKERS = [
       },
       "AML Policy": {
         status: "tidak",
+        appRef: { found: true, text: "Bukan dokumen kebijakan, tetapi ada bukti penerapan KYC/AML di aplikasi: pernyataan sumber dana PBK.CDDS.09 (menyebut pencucian uang dan pendanaan terorisme), kuesioner profil & kekayaan PBK.CDDS.04, dan layar pemicu dokumen tambahan (deposit > Rp10 juta, equity > Rp25 juta, PEP).",
+          shots: [["mifx_app_cdds09_full.jpg", "PBK.CDDS.09"], ["mifx_app_cdds04_kekayaan.jpg", "Daftar kekayaan"], ["mifx_app_pemicu_dokumen.jpg", "Pemicu dokumen"]] },
         location: "Tidak ada halaman AML Policy. Terkait: Support Center > Pembukaan Akun https://support.mifx.com/hc/id/sections/360011592674-Pembukaan-Akun",
         points: [
           "Tidak ada halaman/dokumen AML atau APU-PPT di mifx.com, client area publik, maupun Support Center.",
@@ -397,6 +413,11 @@ for (const b of BROKERS) {
     if (x.popup) loc = loc.replace(esc(x.popup.label),
       `<button type="button" class="popup-link" data-img="assets/${x.popup.img}" title="Klik untuk melihat pop-up">${esc(x.popup.label)} <span aria-hidden="true">⧉</span></button>`);
     h += `<h3>${d} ${badge(x.status)}</h3><div class="loc">Lokasi: ${loc}</div>
+      ${x.appRef ? `<div class="appref ${x.appRef.found ? "" : "nf"}"><span class="appref-tag">📱 ${x.appRef.found ? "Juga ada di aplikasi" : "Tidak ada di aplikasi"}</span>
+        <span>${esc(x.appRef.text)}</span>
+        ${(x.appRef.shots || []).length ? `<div class="appref-thumbs">${x.appRef.shots.map(([f, c]) =>
+          `<button type="button" class="popup-link thumb" data-img="assets/${f}" title="${esc(c)}"><img src="assets/${f}" alt="${esc(c)}"><span>${esc(c)}</span></button>`).join("")}
+          <a class="src-btn" href="#mifx-app">Lihat semua foto aplikasi ↓</a></div>` : ""}</div>` : ""}
       <ul class="pts">${x.points.map(p => `<li>${boldLead(linkPoint(p))}</li>`).join("")}</ul>`;
     if (x.examples) {
       const E = x.examples;
@@ -416,7 +437,7 @@ for (const b of BROKERS) {
   }
   if (b.appNotes) {
     const A = b.appNotes;
-    h += `<div class="appbox"><h3>📱 Versi Aplikasi <span class="badge ok">Sudah dicek</span></h3>
+    h += `<div class="appbox" id="${b.id}-app"><h3>📱 Versi Aplikasi <span class="badge ok">Sudah dicek</span></h3>
       <div class="loc">Dicek: ${esc(A.checked)}</div>
       <ul class="pts">${A.points.map(p => `<li>${boldLead(linkPoint(p))}</li>`).join("")}</ul>
       <div class="shots app">${A.shots.map(([f, c]) =>
