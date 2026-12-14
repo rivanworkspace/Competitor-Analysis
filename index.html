@@ -208,12 +208,20 @@ const BROKERS = [
       },
       "AML Policy": {
         status: "tidak",
-        location: "Tidak ditemukan",
+        location: "Tidak ada halaman AML Policy. Terkait: Support Center > Pembukaan Akun https://support.mifx.com/hc/id/sections/360011592674-Pembukaan-Akun",
         points: [
           "Tidak ada halaman/dokumen AML atau APU-PPT di mifx.com, client area publik, maupun Support Center.",
-          "Yang mendekati: Kebijakan Privasi (KYC, pencegahan kejahatan keuangan) dan Direktur Kepatuhan di halaman Tentang."
+          "Praktik KYC/CDD terlihat di Support Center bagian Pembukaan Akun (26 artikel): PEP, persyaratan akun live, verifikasi video call, dan TIN.",
+          "PEP (Politically Exposed Person): nasabah yang memegang/pernah memegang jabatan publik (termasuk keluarga hingga derajat kedua) wajib memperbarui data dan dapat diminta dokumen tambahan; disebut untuk pemantauan dan pengelolaan risiko sesuai standar kepatuhan. Istilah APU-PPT tidak disebut. https://support.mifx.com/hc/id/articles/42024664953111-Apa-itu-PEP-Politically-Exposed-Person",
+          "Persyaratan akun live mengacu ke Peraturan Kepala Bappebti No. 107/BAPPEBTI/PER/11/2013: KTP + foto memegang KTP dan rekening atas nama sendiri; untuk margin awal > Rp10 juta dan equity > Rp25 juta ditambah data penghasilan dan dokumen bukti alamat (KK, NPWP, rekening koran, tagihan, dll). https://support.mifx.com/hc/id/articles/1500010121941-Apa-Persyaratan-Membuka-Akun-Live-di-MIFX",
+          "Verifikasi video call wajib untuk akun Pro/Pro Rebate, akun live kedua dan seterusnya, serta penambahan dokumen untuk equity hingga Rp25 juta. Nasabah WNA wajib menyerahkan TIN (nomor pajak negara asal).",
+          "Yang mendekati kebijakan AML: Kebijakan Privasi (KYC, pencegahan kejahatan keuangan) dan Direktur Kepatuhan di halaman Tentang."
         ],
-        shots: []
+        shots: [
+          ["mifx_aml_section.jpg", "Support Center MIFX > Pembukaan Akun (daftar artikel, termasuk PEP dan TIN)"],
+          ["mifx_aml_pep.jpg", "Artikel: Apa itu PEP (Politically Exposed Person)?"],
+          ["mifx_aml_requirements.jpg", "Artikel: Persyaratan akun live, mengacu Perka Bappebti 107/BAPPEBTI/PER/11/2013"]
+        ]
       }
     }
   }
@@ -221,7 +229,7 @@ const BROKERS = [
 
 const FINDINGS = [
   "Cakupan baru versi web. Kedua broker punya aplikasi mobile (Aplikasi Finex dan Aplikasi MIFX) yang belum dicek; dokumen legal di dalam aplikasi bisa berbeda atau lebih lengkap.",
-  "Kedua broker tidak punya halaman AML Policy khusus. Finex menyebut AML/CTF/KYC di Kebijakan Privasi (bagian 3 & 10); MIFX hanya menyebut KYC dan pencegahan kejahatan keuangan.",
+  "Kedua broker tidak punya halaman AML Policy khusus. Finex menyebut AML/CTF/KYC di Kebijakan Privasi (bagian 3 & 10) dan punya artikel CDD; MIFX menunjukkan praktik KYC/CDD di Support Center (PEP, persyaratan dokumen bertingkat, video call, TIN) tanpa menyebut APU-PPT.",
   "Dokumen legal MIFX (Syarat & Ketentuan, Kebijakan Privasi) hanya ada sebagai pop-up di formulir Buka Akun Live, tidak di footer website utama.",
   "Finex tidak punya halaman About Us dan ToS tersendiri; ToS berupa PDF Trading Rules.",
   "Keduanya berizin BAPPEBTI dan menyatakan dana nasabah disimpan di rekening terpisah yang diawasi lembaga kliring."
