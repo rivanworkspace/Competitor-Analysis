@@ -65,6 +65,8 @@
   .ex-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
   .ex-card{background:#fff;border:1px solid #D6E4F5;border-top:4px solid #2E7D32;border-radius:10px;padding:12px 14px}
   .ex-card.lengkap{border-top-color:#C62828}
+  .ex-card.edd{border-top-color:#B26A00}
+  .ex-same{background:#fff;border:1px dashed #1F5FAF;border-radius:8px;padding:9px 12px;margin:0 0 10px;font-size:14px;color:#173F73}
   .ex-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
   .ex-name{font-weight:700;font-size:15px}
   .ex-stats{display:flex;gap:8px;margin-bottom:8px}
@@ -263,17 +265,22 @@ const BROKERS = [
         examples: {
           title: "Contoh kasus MIFX: kapan nasabah wajib menambah dokumen",
           depositHeader: "Margin awal (deposit)",
-          labels: { dasar: "Dokumen dasar", lengkap: "Dokumen tambahan" },
+          labels: { dasar: "Dokumen dasar", lengkap: "Dokumen tambahan", edd: "EDD (risiko tinggi)" },
+          same: "Mirip dengan Finex: kedua broker memakai batas yang sama dari aturan Bappebti, yaitu Rp10 juta (deposit/margin awal) dan Rp25 juta (equity). Di bawah batas cukup dokumen dasar; di atas batas wajib identitas lengkap. Bedanya: MIFX menulis \"margin awal DAN equity\", Finex cukup salah satu; jenis dokumen tambahannya juga sedikit berbeda.",
           rule: "Menurut artikel persyaratan MIFX (Perka Bappebti 107/BAPPEBTI/PER/11/2013): dokumen dasar cukup untuk akun biasa. Dokumen tambahan diminta untuk akun dengan margin awal lebih dari Rp10 juta dan equity lebih dari Rp25 juta.",
           cases: [
             { name: "Kasus 1", deposit: "Rp5 juta", equity: "Rp5 juta", level: "dasar",
-              result: "Di bawah batas. Cukup data pribadi, data pekerjaan, rekening atas nama sendiri, KTP, dan foto memegang KTP." },
+              result: "Di bawah batas. Cukup data pribadi, data pekerjaan, rekening atas nama sendiri, KTP, dan foto memegang KTP. Sama seperti Kasus 1 Finex." },
             { name: "Kasus 2", deposit: "Rp30 juta", equity: "Rp30 juta", level: "lengkap",
-              result: "Margin awal lebih dari Rp10 juta dan equity lebih dari Rp25 juta. Wajib tambah data penghasilan, kontak darurat, dan satu dokumen bukti alamat yang sama dengan KTP (KK, NPWP, STNK, rekening koran, tagihan listrik/telepon, atau tagihan kartu kredit)." },
-            { name: "Kasus 3", deposit: "Berapa pun", equity: "Berapa pun", level: "lengkap",
-              result: "Membuka akun Pro / Pro Rebate atau akun live kedua: wajib verifikasi video call sebelum akun disetujui (artikel Ketentuan Verifikasi Video Call MIFX)." }
+              result: "Melewati kedua batas. Wajib tambah data penghasilan, kontak darurat, dan satu dokumen bukti alamat yang sama dengan KTP (KK, NPWP, STNK, rekening koran, atau tagihan). Setara CDD Standar di Finex." },
+            { name: "Kasus 3", deposit: "Rp5 juta", equity: "Naik jadi lebih dari Rp25 juta (profit)", level: "lengkap",
+              result: "Kemungkinan besar wajib dokumen tambahan, sama seperti Finex, karena Perba Bappebti 10/2021 Pasal 9 berlaku untuk semua pialang yang menerima nasabah online. Artikel MIFX tidak menulisnya secara eksplisit, jadi perlu dikonfirmasi ke CS MIFX." },
+            { name: "Kasus 4", deposit: "Berapa pun", equity: "Berapa pun", level: "edd",
+              result: "Nasabah berstatus PEP (pejabat publik atau keluarganya). MIFX meminta pengkinian data dan dokumen tambahan; akun bisa dibatasi sementara sampai selesai. Ini bentuk EDD (pemeriksaan lebih ketat untuk nasabah berisiko tinggi)." },
+            { name: "Kasus 5", deposit: "Berapa pun", equity: "Berapa pun", level: "lengkap",
+              result: "Membuka akun Pro / Pro Rebate atau akun live kedua: wajib verifikasi video call sebelum akun disetujui." }
           ],
-          note: "Bedanya dengan Finex: MIFX menulis syarat margin awal DAN equity bersamaan, sedangkan Finex cukup salah satu (deposit pertama atau equity)."
+          note: "Catatan istilah: batas Rp10 juta / Rp25 juta memicu CDD Standar (identitas lengkap), bukan EDD. EDD (Enhanced Due Diligence) adalah pemeriksaan ekstra untuk nasabah berisiko tinggi, misalnya PEP."
         },
         shots: [
           ["mifx_aml_section.jpg", "Support Center MIFX > Pembukaan Akun (daftar artikel, termasuk PEP dan TIN)"],
@@ -354,10 +361,10 @@ for (const b of BROKERS) {
     if (x.examples) {
       const E = x.examples;
       h += `<div class="example"><div class="ex-title">💡 ${esc(E.title)}</div>
-        <p class="ex-rule">${esc(E.rule)}</p>
+        ${E.same ? `<div class="ex-same">🔁 ${esc(E.same)}</div>` : ""}<p class="ex-rule">${esc(E.rule)}</p>
         <div class="ex-cards">${E.cases.map(c => `<div class="ex-card ${c.level}">
           <div class="ex-head"><span class="ex-name">${esc(c.name)}</span>
-            <span class="badge ${c.level === "dasar" ? "ok" : "no"}">${esc(E.labels[c.level])}</span></div>
+            <span class="badge ${({dasar:"ok",lengkap:"no",edd:"part"})[c.level]}">${esc(E.labels[c.level])}</span></div>
           <div class="ex-stats"><span><small>${esc(E.depositHeader)}</small>${esc(c.deposit)}</span>
             <span><small>Equity</small>${esc(c.equity)}</span></div>
           <p>${esc(c.result)}</p></div>`).join("")}</div>
