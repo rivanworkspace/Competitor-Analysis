@@ -2,7 +2,7 @@
 
 Analisis dokumen legal website broker kompetitor (About Us, Terms of Service, Privacy Policy, AML Policy).
 
-Buka `index.html` di browser, atau aktifkan GitHub Pages (Settings > Pages > Branch: main, folder: / (root)).
+Link: https://rivanworkspace.github.io/Competitor-Analysis/ (GitHub Pages, branch main, folder root). Setiap push ke main otomatis memperbarui halaman dalam 1–2 menit.
 
 ## Cara update
 
