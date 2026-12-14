@@ -318,6 +318,7 @@ const BROKERS = [
       "points": [
         "Menu aplikasi: tidak ada menu Syarat & Ketentuan, Kebijakan Privasi, atau AML. Pusat Bantuan membuka Support Center web yang sama.",
         "Alur daftar live: verifikasi email → Upload Dokumen → Isi Formulir → Perjanjian (11 halaman formulir CDD Sederhana PBK.CDDS.01–10).",
+        "PBK.CDDS.03 Disclosure Statement: risiko sangat tinggi, rugi bisa melebihi setoran, tidak ada pendapatan tetap, user id & password rahasia, laporan transaksi 2x24 jam.",
         "Setelah daftar: deposit awal Rp500 ribu–Rp10 juta; di atas itu atau equity > Rp25 juta, akun kedua, atau PEP wajib upload NPWP/KK."
       ],
       "shots": [
@@ -348,6 +349,14 @@ const BROKERS = [
         [
           "mifx_app_cdds02_simulasi.jpg",
           "PBK.CDDS.02: pernyataan telah melakukan simulasi transaksi"
+        ],
+        [
+          "mifx_app_cdds03_disclosure.jpg",
+          "PBK.CDDS.03: Disclosure Statement, poin 1–6"
+        ],
+        [
+          "mifx_app_cdds03_setuju.jpg",
+          "PBK.CDDS.03: poin 7 dan pernyataan menerima"
         ],
         [
           "mifx_app_cdds04_rekening.jpg",
@@ -412,8 +421,8 @@ const BROKERS = [
               "mifx_app_dokumen_lampiran.jpg"
             ],
             [
-              "Kode akses transaksi wajib dirahasiakan, termasuk dari pegawai pialang (PBK.CDDS.08).",
-              ""
+              "User id & password pribadi dan rahasia (PBK.CDDS.03); kode akses tidak boleh diserahkan, termasuk ke pegawai pialang (PBK.CDDS.08).",
+              "mifx_app_cdds03_disclosure.jpg"
             ],
             [
               "\"MIFX akan menjaga data Anda agar tetap aman\" di layar Lengkapi Data.",
@@ -496,8 +505,12 @@ const BROKERS = [
         "status": "sebagian",
         "appRef": {
           "found": true,
-          "text": "Langkah Perjanjian memuat Perjanjian Pemberian Amanat dan Trading Rules, lebih lengkap dari pop-up web.",
+          "text": "Langkah Perjanjian memuat Disclosure Statement (CDDS.03), Perjanjian Pemberian Amanat, dan Trading Rules, lebih lengkap dari pop-up web.",
           "shots": [
+            [
+              "mifx_app_cdds03_disclosure.jpg",
+              "Disclosure (CDDS.03)"
+            ],
             [
               "mifx_app_risiko.jpg",
               "Pemberitahuan risiko"
