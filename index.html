@@ -52,6 +52,12 @@
   .btn{display:inline-block;background:#fff;color:var(--navy);text-decoration:none;font-weight:600;
        font-size:14px;border-radius:8px;padding:8px 14px}
   .btn:hover{background:#e8eef6}
+  .popup-link{font:inherit;font-size:13.5px;font-weight:600;color:#0B7A75;background:#E0F5F3;
+       border:1px solid #9ED9D3;border-radius:6px;padding:1px 8px;cursor:pointer;text-decoration:underline;
+       text-underline-offset:2px}
+  .popup-link:hover{background:#0B7A75;color:#fff;border-color:#0B7A75}
+  nav a{border-bottom:2px solid transparent;padding-bottom:2px}
+  nav a:hover{color:#0B7A75;border-bottom-color:#0B7A75}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 40px}
 </style>
 </head>
@@ -176,6 +182,7 @@ const BROKERS = [
       "Terms of Service": {
         status: "sebagian",
         location: "Pop-up \"Syarat dan Ketentuan\" di https://client.mifx.com/open-live-account",
+        popup: { label: "Pop-up \"Syarat dan Ketentuan\"", img: "mifx_terms.jpg" },
         points: [
           "Tidak ada halaman ToS di mifx.com (/terms-of-service, /syarat-dan-ketentuan memberi 404). Hanya pop-up \"Syarat dan Ketentuan Client Area MIFX\" saat buka akun.",
           "Isi: definisi, margin & call margin, hak likuidasi posisi, pembatasan tanggung jawab, daftar rekening terpisah, force majeure, penyelesaian perselisihan, persetujuan data pribadi (VIDA), akun demo.",
@@ -188,6 +195,7 @@ const BROKERS = [
       "Privacy Policy": {
         status: "sebagian",
         location: "Pop-up \"Kebijakan Privasi\" di https://client.mifx.com/open-live-account",
+        popup: { label: "Pop-up \"Kebijakan Privasi\"", img: "mifx_privacy.jpg" },
         points: [
           "Tidak ada halaman Kebijakan Privasi di mifx.com, hanya pop-up di formulir Buka Akun Live.",
           "Tujuan: kewajiban hukum (pelaporan ke Bappebti, OJK, BI), pencegahan penipuan & kejahatan keuangan, keamanan, pemasaran langsung.",
@@ -268,7 +276,10 @@ for (const b of BROKERS) {
     <span>Izin: <b>${esc(b.license)}</b></span></div>`;
   for (const d of DOCS) {
     const x = b.docs[d];
-    h += `<h3>${d} ${badge(x.status)}</h3><div class="loc">Lokasi: ${linkify(x.location)}</div>
+    let loc = linkify(x.location);
+    if (x.popup) loc = loc.replace(esc(x.popup.label),
+      `<button type="button" class="popup-link" data-img="assets/${x.popup.img}" title="Klik untuk melihat pop-up">${esc(x.popup.label)} <span aria-hidden="true">⧉</span></button>`);
+    h += `<h3>${d} ${badge(x.status)}</h3><div class="loc">Lokasi: ${loc}</div>
       <ul>${x.points.map(p => `<li>${linkify(p)}</li>`).join("")}</ul>`;
     if (x.shots.length) h += `<div class="shots">${x.shots.map(([f, c]) =>
       `<figure><img src="assets/${f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>`;
@@ -279,6 +290,8 @@ for (const b of BROKERS) {
 
 const lb = document.getElementById("lightbox");
 document.addEventListener("click", e => {
+  const pl = e.target.closest(".popup-link");
+  if (pl) { lb.querySelector("img").src = pl.dataset.img; lb.style.display = "flex"; return; }
   if (e.target.matches("figure img")) { lb.querySelector("img").src = e.target.src; lb.style.display = "flex"; }
   else if (lb.contains(e.target)) lb.style.display = "none";
 });
