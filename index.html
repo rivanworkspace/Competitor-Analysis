@@ -90,6 +90,11 @@
        background:#fff;border:1px solid #9ED9D3;font-size:11.5px;width:96px}
   .popup-link.thumb img{width:86px;height:120px;object-fit:cover;object-position:top;border-radius:4px}
   .popup-link.thumb:hover{background:#E0F5F3;color:#0B7A75}
+  .related{background:#fff;border:1px solid var(--line);border-left:5px solid #0B7A75;border-radius:10px;padding:12px 14px;margin:12px 0}
+  .related:nth-of-type(odd){border-left-color:#1F5FAF}
+  .rel-title{font-weight:700;margin-bottom:6px;color:#1d2430}
+  .related ul{margin:0;padding-left:20px} .related li{margin:6px 0;line-height:1.55;font-size:14.5px}
+  .popup-link.rel-img{font-size:12px;padding:0 6px;margin-left:4px;white-space:nowrap}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 40px}
 </style>
 </head>
@@ -251,6 +256,24 @@ const BROKERS = [
         ["mifx_app_pemicu_dokumen.jpg", "Setelah pendaftaran: kapan nasabah diminta melengkapi dokumen"],
         ["mifx_app_lengkapi_data.jpg", "Lengkapi Data Anda"],
         ["mifx_app_upload_npwp.jpg", "Upload foto NPWP atau Kartu Keluarga"]
+      ],
+      related: [
+        { icon: "🔒", title: "Yang menyangkut Privacy Policy (bukan dokumen khusus)", items: [
+          ["Pengumpulan data pribadi lengkap di formulir PBK.CDDS.04: KTP, NPWP, tempat/tanggal lahir, alamat, nama ibu kandung, status perkawinan, HP, email, pekerjaan, penghasilan, kekayaan, kontak darurat, dan rekening bank. Ini data yang diatur di Kebijakan Privasi MIFX.", "mifx_app_cdds04_datapribadi.jpg"],
+          ["Upload dokumen identitas (foto terkini, KTP) dan dokumen tambahan (rekening koran, tagihan) tercatat di daftar dokumen yang dilampirkan.", "mifx_app_dokumen_lampiran.jpg"],
+          ["Kerahasiaan kode akses (PBK.CDDS.08): nasabah bertanggung jawab atas Personal Access Password dan dilarang menyerahkannya ke pihak lain, termasuk pegawai pialang.", ""],
+          ["Layar \"Lengkapi Data Anda\": proses disebut untuk menjaga keamanan platform, memenuhi regulasi, dan melindungi akun, dengan pesan \"MIFX akan menjaga data Anda agar tetap aman\".", "mifx_app_lengkapi_data.jpg"],
+          ["Label privasi App Store: data yang terhubung ke identitas pengguna (kontak, identifier, konten, penggunaan, diagnostik) dan link ke Kebijakan Privasi mifx.com/about-us/kebijakan-privasi.", ""]
+        ]},
+        { icon: "🛡️", title: "Yang menyangkut AML / KYC (bukan dokumen khusus)", items: [
+          ["Pernyataan sumber dana (PBK.CDDS.09): dana milik pribadi, bukan dana pihak lain, tidak berasal dari kejahatan atau pencucian uang, dan tidak untuk pencucian uang atau pendanaan terorisme.", "mifx_app_cdds09_full.jpg"],
+          ["Kuesioner profil (PBK.CDDS.04): tujuan pembukaan rekening, pengalaman investasi, apakah ada keluarga yang bekerja di Bappebti/bursa/kliring, dan status pailit.", "mifx_app_cdds04_pertanyaan.jpg"],
+          ["Profil sumber dana (PBK.CDDS.04): pekerjaan, penghasilan per tahun, dan daftar kekayaan (rumah, deposit bank).", "mifx_app_cdds04_kekayaan.jpg"],
+          ["Rekening atas nama sendiri: hanya rekening bank yang didaftarkan yang boleh dipakai untuk setor dan tarik margin.", "mifx_app_cdds04_bank.jpg"],
+          ["Pemicu dokumen tambahan: deposit awal > Rp10 juta, equity > Rp25 juta, sudah punya akun live, posisi terbuka maksimal 1 lot, atau teridentifikasi PEP.", "mifx_app_pemicu_dokumen.jpg"],
+          ["Upload NPWP atau Kartu Keluarga yang harus milik sendiri, bukan milik orang lain.", "mifx_app_upload_npwp.jpg"],
+          ["Verifikasi kelengkapan proses CDD Sederhana (PBK.CDDS.10) sebagai penutup alur pendaftaran.", "mifx_app_cdds10.jpg"]
+        ]}
       ],
       note: "Foto dari rekaman layar pendaftaran yang dilakukan sendiri. Semua data pribadi (nama, tanggal lahir, alamat, KTP, NPWP, kontak, rekening, penghasilan, dan jawaban kuesioner) sudah diblur."
     },
@@ -442,6 +465,8 @@ for (const b of BROKERS) {
     h += `<div class="appbox" id="${b.id}-app"><h3>📱 Versi Aplikasi <span class="badge ok">Sudah dicek</span></h3>
       <div class="loc">Dicek: ${esc(A.checked)}</div>
       <ul class="pts">${A.points.map(p => `<li>${boldLead(linkPoint(p))}</li>`).join("")}</ul>
+      ${(A.related || []).map(R => `<div class="related"><div class="rel-title">${R.icon} ${esc(R.title)}</div>
+        <ul>${R.items.map(([t, img]) => `<li><span>${esc(t)}</span>${img ? ` <button type="button" class="popup-link rel-img" data-img="assets/${img}">Lihat foto ⧉</button>` : ""}</li>`).join("")}</ul></div>`).join("")}
       <div class="shots app">${A.shots.map(([f, c]) =>
         `<figure><img src="assets/${f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>
       ${A.note ? `<p class="note">🔒 ${esc(A.note)}</p>` : ""}</div>`;
