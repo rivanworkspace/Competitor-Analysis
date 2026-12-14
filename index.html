@@ -79,6 +79,8 @@
   .src-btn:hover{background:#1F5FAF;color:#fff}
   .src{word-break:break-all}
   .ex-note{margin:10px 0 0;font-size:13.5px;color:#173F73;font-weight:600}
+  .appbox{margin-top:26px;border-top:2px dashed var(--line);padding-top:6px}
+  .shots.app{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 40px}
 </style>
 </head>
@@ -99,7 +101,7 @@
 const LAST_UPDATE = "14 Desember 2026";
 
 // Cakupan pengecekan. Ubah teks ini kalau versi aplikasi (app) sudah dicek.
-const SCOPE_NOTE = "Analisis ini baru mencakup versi WEB (website resmi yang dibuka di browser desktop). Versi aplikasi mobile (Aplikasi Finex dan Aplikasi MIFX di Android/iOS) belum dicek, jadi dokumen yang mungkin hanya muncul di dalam aplikasi, misalnya saat registrasi atau di menu pengaturan, belum termasuk.";
+const SCOPE_NOTE = "Analisis ini utamanya versi WEB (website resmi di browser). Aplikasi MIFX (iOS, akun demo) sudah dicek sebagian: tidak ada dokumen legal/AML tambahan di dalam aplikasi, lihat bagian Versi Aplikasi di MIFX. Aplikasi Finex belum dicek.";
 
 const STATUS = {
   ada:      ["ok",   "Ada (halaman khusus)"],
@@ -206,6 +208,22 @@ const BROKERS = [
     company: "PT Monex Investindo Futures",
     website: "https://mifx.com/",
     license: "BAPPEBTI 178/BAPPEBTI/SI/I/2003",
+    appNotes: {
+      checked: "14 Desember 2026, aplikasi MIFX iOS (akun demo) lewat iPhone Mirroring",
+      points: [
+        "Tidak ada menu Syarat & Ketentuan, Kebijakan Privasi, atau AML di dalam aplikasi. Menu Lainnya hanya berisi Program (MIFX Rewards, Referral), Akun (Profil, Akun Saya, Informasi Bank, Pengaturan), Bantuan, media sosial, dan kontak MIRA.",
+        "Pengaturan: notifikasi, keamanan akun (kata sandi, PIN, biometrik), tampilan, Daily & Monthly Statement, dan download log aktivitas akun. Tidak ada dokumen legal.",
+        "Profil berisi Data Identitas, Data Alamat, Data Pribadi, dan Kontak Darurat, sesuai daftar dokumen di artikel persyaratan akun live (kontak darurat termasuk syarat tingkat atas).",
+        "Pusat Bantuan di aplikasi membuka Support Center web yang sama (support.mifx.com), termasuk bagian Pembukaan Akun. Jadi informasi KYC/CDD di aplikasi sama dengan versi web.",
+        "Buka Akun Live dari aplikasi diawali verifikasi email, sehingga syarat & ketentuan di alur pendaftaran live belum terlihat dari akun demo."
+      ],
+      shots: [
+        ["mifx_app_lainnya.jpg", "Aplikasi MIFX: menu Lainnya (tanpa menu dokumen legal)"],
+        ["mifx_app_pengaturan.jpg", "Aplikasi MIFX: Pengaturan"],
+        ["mifx_app_profil.jpg", "Aplikasi MIFX: Profil (Data Identitas, Alamat, Pribadi, Kontak Darurat)"],
+        ["mifx_app_bantuan.jpg", "Aplikasi MIFX: Pusat Bantuan membuka Support Center web"]
+      ]
+    },
     docs: {
       "About Us": {
         status: "ada",
@@ -293,7 +311,7 @@ const BROKERS = [
 ];
 
 const FINDINGS = [
-  "Cakupan baru versi web. Kedua broker punya aplikasi mobile (Aplikasi Finex dan Aplikasi MIFX) yang belum dicek; dokumen legal di dalam aplikasi bisa berbeda atau lebih lengkap.",
+  "Cakupan: versi web, plus aplikasi MIFX (dicek sebagian, akun demo) yang tidak memuat dokumen legal/AML tambahan; Pusat Bantuan di aplikasi membuka Support Center web yang sama. Aplikasi Finex belum dicek.",
   "Kedua broker tidak punya halaman AML Policy khusus. Finex menyebut AML/CTF/KYC di Kebijakan Privasi (bagian 3 & 10) dan punya artikel CDD; MIFX menunjukkan praktik KYC/CDD di Support Center (PEP, persyaratan dokumen bertingkat, video call, TIN) tanpa menyebut APU-PPT.",
   "Dokumen legal MIFX (Syarat & Ketentuan, Kebijakan Privasi) hanya ada sebagai pop-up di formulir Buka Akun Live, tidak di footer website utama.",
   "Finex tidak punya halaman About Us dan ToS tersendiri; ToS berupa PDF Trading Rules.",
@@ -373,6 +391,14 @@ for (const b of BROKERS) {
     if (x.shots.length) h += `<div class="shots">${x.shots.map(([f, c]) =>
       `<figure><img src="assets/${f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>`;
     else h += `<p class="note">Tidak ada halaman untuk difoto.</p>`;
+  }
+  if (b.appNotes) {
+    const A = b.appNotes;
+    h += `<div class="appbox"><h3>📱 Versi Aplikasi <span class="badge part">Sudah dicek sebagian</span></h3>
+      <div class="loc">Dicek: ${esc(A.checked)}</div>
+      <ul class="pts">${A.points.map(p => `<li>${boldLead(linkPoint(p))}</li>`).join("")}</ul>
+      <div class="shots app">${A.shots.map(([f, c]) =>
+        `<figure><img src="assets/${f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div></div>`;
   }
   main.insertAdjacentHTML("beforeend", h + "</section>");
 }
