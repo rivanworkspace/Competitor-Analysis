@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competitor Analysis</title>
+<style>
+  :root{--navy:#1F3A5F;--ink:#1d2430;--muted:#5b6573;--line:#dde3ea;--bg:#f5f7fa;
+        --ok:#2E7D32;--okbg:#e8f5e9;--part:#9a5b00;--partbg:#fff4e0;--no:#C62828;--nobg:#fdecea}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.55;font-size:15px}
+  header{background:var(--navy);color:#fff;padding:32px 20px 26px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header .wrap{padding:0}
+  h1{margin:0 0 6px;font-size:30px;letter-spacing:.2px}
+  .sub{opacity:.85;margin:0}
+  .update{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);border-radius:999px;
+          padding:5px 14px;font-size:13px}
+  nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:18px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+  nav a{color:var(--navy);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+  section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:22px 0}
+  h2{color:var(--navy);margin:0 0 12px;font-size:22px}
+  h3{margin:26px 0 6px;font-size:17px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--navy);color:#fff;font-weight:600}
+  tr:nth-child(even) td{background:#fafbfd}
+  .badge{display:inline-block;font-size:12.5px;font-weight:600;border-radius:6px;padding:2px 9px}
+  .ok{color:var(--ok);background:var(--okbg)} .part{color:var(--part);background:var(--partbg)}
+  .no{color:var(--no);background:var(--nobg)}
+  .loc{font-size:13.5px;color:var(--muted);margin:4px 0 8px;word-break:break-word}
+  a{color:#1F5FAF}
+  ul{margin:6px 0 10px;padding-left:20px} li{margin:3px 0}
+  .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:10px}
+  figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+  figure img{width:100%;display:block;cursor:zoom-in}
+  figcaption{font-size:12.5px;color:var(--muted);padding:7px 10px;border-top:1px solid var(--line)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--muted);margin-bottom:6px}
+  .meta b{color:var(--ink)}
+  .note{font-size:13.5px;color:var(--muted)}
+  #lightbox{position:fixed;inset:0;background:rgba(10,15,25,.88);display:none;align-items:center;
+            justify-content:center;z-index:20;padding:20px;cursor:zoom-out}
+  #lightbox img{max-width:100%;max-height:100%;border-radius:6px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 40px}
+</style>
+</head>
+<body>
+
+<!--
+  ================================================================
+  CARA UPDATE
+  1. Ubah LAST_UPDATE di bawah ke tanggal pengecekan terbaru.
+  2. Ubah isi BROKERS (status, poin, link, foto).
+     Status yang bisa dipakai: "ada", "sebagian", "tidak".
+  3. Taruh screenshot baru di folder assets/ lalu tulis nama filenya di "shots".
+  4. Commit & push. Halaman otomatis memakai data baru.
+  ================================================================
+-->
+<script>
+const LAST_UPDATE = "14 Desember 2026";
+
+const STATUS = {
+  ada:      ["ok",   "Ada (halaman khusus)"],
+  sebagian: ["part", "Ada, tidak sebagai halaman khusus"],
+  tidak:    ["no",   "Tidak ditemukan"]
+};
+
+const DOCS = ["About Us", "Terms of Service", "Privacy Policy", "AML Policy"];
+
+const BROKERS = [
+  {
+    id: "finex",
+    name: "Finex",
+    company: "PT Finex Bisnis Solusi Futures",
+    website: "https://www.finex.co.id/",
+    license: "BAPPEBTI 47/BAPPEBTI/SI/04/2013",
+    docs: {
+      "About Us": {
+        status: "sebagian",
+        location: "Beranda https://www.finex.co.id/ (tidak ada halaman /about)",
+        points: [
+          "Tidak ada halaman About Us khusus (/about, /about-us, /about/company memberi 404). Profil perusahaan tersebar di beranda.",
+          "Berizin dan diawasi BAPPEBTI, mencantumkan Bank Indonesia dan OJK, serta tombol cek ke situs resmi regulator.",
+          "Keamanan dana: 70% dana nasabah di PT Kliring Berjangka Indonesia (KBI), 30% di rekening terpisah bank terdaftar.",
+          "Kantor: SOHO Pancoran, Splendor Tower Lt. 30 Unit 3005, Jakarta Selatan. Telepon +62 21-5010-1569, email customer@finex.co.id.",
+          "Produk: lot minimum 0,01, spread mulai 0,5 pip, deposit pertama $10, 78 instrumen, MetaTrader 5 dan Aplikasi Finex."
+        ],
+        shots: [
+          ["finex_about.jpg", "Beranda Finex (bagian atas)"],
+          ["finex_about_license.jpg", "Berizin dan diawasi BAPPEBTI, BI, OJK; anggota bursa & kliring"],
+          ["finex_about_office.jpg", "Kantor Jakarta, kontak, dan tautan Dokumen di footer"]
+        ]
+      },
+      "Terms of Service": {
+        status: "sebagian",
+        location: "Footer > Dokumen > \"Aturan trading untuk akun reguler\" — https://www.finex.co.id/docs/trading-rules-finex.pdf",
+        points: [
+          "Tidak ada halaman Syarat & Ketentuan tersendiri. Dokumen setara ToS adalah PDF Trading Rules (Peraturan Transaksi), 16 halaman.",
+          "Isi awal: risk disclosure, perjanjian pemberian amanat, daftar rekening segregated, dan syarat rekening efektif (good fund).",
+          "Kebijakan Privasi merujuk ke \"Syarat dan Ketentuan\", tetapi halaman dengan nama itu tidak dipublikasikan di website."
+        ],
+        shots: [
+          ["finex_terms_p1.jpg", "PDF Trading Rules, halaman sampul"],
+          ["finex_terms_p2.jpg", "PDF Trading Rules, halaman 2"]
+        ]
+      },
+      "Privacy Policy": {
+        status: "ada",
+        location: "https://www.finex.co.id/about/privacy-policy (diperbarui April 2026)",
+        points: [
+          "Pengendali data: PT FINEX Bisnis Solusi Futures (support@finex.co.id).",
+          "Data dikumpulkan: identitas, kontak, biometrik (selfie/video vs KTP), data keuangan & sumber dana, transaksi, NPWP, perangkat, IP, cookie, Trustpilot.",
+          "Dasar hukum: kontrak, kewajiban hukum (AML/CTF/KYC, pelaporan), dan kepentingan sah.",
+          "Data dapat dibagikan ke afiliasi, bank, auditor, penyedia IT, Meta/Google, mitra pembayaran & iklan; transfer ke luar negeri dengan SCC.",
+          "Hak nasabah lengkap (akses, koreksi, hapus, portabilitas, dll). Kebocoran data diberitahukan maks. 3 x 24 jam."
+        ],
+        shots: [
+          ["finex_privacy.jpg", "Kebijakan Privasi Finex (bagian atas)"]
+        ]
+      },
+      "AML Policy": {
+        status: "tidak",
+        location: "Terkait: Kebijakan Privasi bagian 3 & 10, dan Help Center https://www.finex.co.id/help-center/verifikasi-akun/verifikasi-tambahan-untuk-cdd-standar",
+        points: [
+          "Tidak ada halaman AML Policy di website, sitemap, maupun footer.",
+          "Kebijakan Privasi bagian 3 menyebut pencegahan pencucian uang (AML), pendanaan terorisme (CTF), dan KYC sebagai dasar hukum pemrosesan data.",
+          "Bagian 10: data transaksi dan verifikasi identitas disimpan sesuai jangka waktu peraturan pencegahan pencucian uang.",
+          "Penerapan terlihat di Help Center: verifikasi akun, verifikasi wajah, dan verifikasi tambahan Customer Due Diligence (CDD)."
+        ],
+        shots: [
+          ["finex_privacy_aml.jpg", "Kebijakan Privasi bagian 3: AML, CTF, KYC"],
+          ["finex_privacy_retention.jpg", "Kebijakan Privasi bagian 10: penyimpanan data"],
+          ["finex_aml.jpg", "Help Center: verifikasi tambahan untuk CDD Standar"]
+        ]
+      }
+    }
+  },
+  {
+    id: "mifx",
+    name: "MIFX",
+    company: "PT Monex Investindo Futures",
+    website: "https://mifx.com/",
+    license: "BAPPEBTI 178/BAPPEBTI/SI/I/2003",
+    docs: {
+      "About Us": {
+        status: "ada",
+        location: "https://mifx.com/about-us",
+        points: [
+          "Didirikan tahun 2000, pialang berjangka forex & komoditi dengan klaim volume transaksi terbesar di Indonesia.",
+          "Keunggulan: aplikasi mobile, withdraw di hari yang sama, deposit online, buka akun < 24 jam, tanpa requote, CS 24 jam hari kerja, rekening terpisah, Relationship Manager.",
+          "Direksi: I Ketut Budiasa (Dirut), Levy Triskidesirya Fitri (Kepatuhan), Nadya Amalin (Operasional). Komisaris: Alex Sadeli, Amrit Haresh Melwani.",
+          "Penghargaan ICDX Broker Award 2019–2025 (Best Broker of The Year 2025). CSR Rp1.000 per transaksi untuk pendidikan anak.",
+          "Footer: OJK S-126/PM.02/2025, Bank Indonesia 28/127/DPPK/Srt/B, anggota ICDX & BBJ, kliring ICH & KBI."
+        ],
+        shots: [
+          ["mifx_about.jpg", "Halaman Tentang MIFX (bagian atas)"],
+          ["mifx_about_legal.jpg", "Bagian Legalitas: izin 178/BAPPEBTI/SI/I/2003"],
+          ["mifx_about_footer.jpg", "Footer: daftar izin regulator, bursa, dan kliring"]
+        ]
+      },
+      "Terms of Service": {
+        status: "sebagian",
+        location: "Pop-up \"Syarat dan Ketentuan\" di https://client.mifx.com/open-live-account",
+        points: [
+          "Tidak ada halaman ToS di mifx.com (/terms-of-service, /syarat-dan-ketentuan memberi 404). Hanya pop-up \"Syarat dan Ketentuan Client Area MIFX\" saat buka akun.",
+          "Isi: definisi, margin & call margin, hak likuidasi posisi, pembatasan tanggung jawab, daftar rekening terpisah, force majeure, penyelesaian perselisihan, persetujuan data pribadi (VIDA), akun demo.",
+          "Tidak menyebut AML atau pencucian uang secara eksplisit."
+        ],
+        shots: [
+          ["mifx_terms.jpg", "Pop-up Syarat dan Ketentuan Client Area MIFX"]
+        ]
+      },
+      "Privacy Policy": {
+        status: "sebagian",
+        location: "Pop-up \"Kebijakan Privasi\" di https://client.mifx.com/open-live-account",
+        points: [
+          "Tidak ada halaman Kebijakan Privasi di mifx.com, hanya pop-up di formulir Buka Akun Live.",
+          "Tujuan: kewajiban hukum (pelaporan ke Bappebti, OJK, BI), pencegahan penipuan & kejahatan keuangan, keamanan, pemasaran langsung.",
+          "Data: nama, nomor identitas, alamat, TTL, kewarganegaraan, pekerjaan, HP, status perkawinan, nama ibu kandung, email — untuk prinsip KYC.",
+          "Data dapat diungkapkan ke Bappebti, OJK, BI, bursa (BKDI, BBJ) dan kliring (ICH, KBI)."
+        ],
+        shots: [
+          ["mifx_privacy.jpg", "Pop-up Kebijakan Privasi MIFX"]
+        ]
+      },
+      "AML Policy": {
+        status: "tidak",
+        location: "Tidak ditemukan",
+        points: [
+          "Tidak ada halaman/dokumen AML atau APU-PPT di mifx.com, client area publik, maupun Support Center.",
+          "Yang mendekati: Kebijakan Privasi (KYC, pencegahan kejahatan keuangan) dan Direktur Kepatuhan di halaman Tentang."
+        ],
+        shots: []
+      }
+    }
+  }
+];
+
+const FINDINGS = [
+  "Kedua broker tidak punya halaman AML Policy khusus. Finex menyebut AML/CTF/KYC di Kebijakan Privasi (bagian 3 & 10); MIFX hanya menyebut KYC dan pencegahan kejahatan keuangan.",
+  "Dokumen legal MIFX (Syarat & Ketentuan, Kebijakan Privasi) hanya ada sebagai pop-up di formulir Buka Akun Live, tidak di footer website utama.",
+  "Finex tidak punya halaman About Us dan ToS tersendiri; ToS berupa PDF Trading Rules.",
+  "Keduanya berizin BAPPEBTI dan menyatakan dana nasabah disimpan di rekening terpisah yang diawasi lembaga kliring."
+];
+</script>
+
+<header>
+  <div class="wrap">
+    <h1>Competitor Analysis</h1>
+    <p class="sub">Dokumen legal website broker: About Us, Terms of Service, Privacy Policy, AML Policy</p>
+    <span class="update" id="lastUpdate"></span>
+  </div>
+</header>
+<nav><div class="wrap" id="nav"><a href="#ringkasan">Ringkasan</a></div></nav>
+
+<main class="wrap" id="main">
+  <section id="ringkasan">
+    <h2>Ringkasan</h2>
+    <div id="summary"></div>
+    <h3>Temuan utama</h3>
+    <ul id="findings"></ul>
+  </section>
+</main>
+
+<footer class="wrap">Sumber: website resmi masing-masing broker. Last update: <span id="lastUpdate2"></span></footer>
+<div id="lightbox"><img alt=""></div>
+
+<script>
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const linkify = s => esc(s).replace(/(https?:\/\/[^\s)]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+const badge = k => `<span class="badge ${STATUS[k][0]}">${STATUS[k][1]}</span>`;
+
+document.getElementById("lastUpdate").textContent = "Last update: " + LAST_UPDATE;
+document.getElementById("lastUpdate2").textContent = LAST_UPDATE;
+
+let t = `<table><tr><th>Dokumen</th>${BROKERS.map(b => `<th>${esc(b.name)}</th>`).join("")}</tr>`;
+for (const d of DOCS) t += `<tr><td>${d}</td>${BROKERS.map(b => `<td>${badge(b.docs[d].status)}</td>`).join("")}</tr>`;
+document.getElementById("summary").innerHTML = t + "</table>";
+document.getElementById("findings").innerHTML = FINDINGS.map(f => `<li>${esc(f)}</li>`).join("");
+
+const main = document.getElementById("main"), nav = document.getElementById("nav");
+for (const b of BROKERS) {
+  nav.insertAdjacentHTML("beforeend", `<a href="#${b.id}">${esc(b.name)}</a>`);
+  let h = `<section id="${b.id}"><h2>${esc(b.name)} — ${esc(b.company)}</h2>
+    <div class="meta"><span>Website: <a href="${b.website}" target="_blank" rel="noopener">${esc(b.website)}</a></span>
+    <span>Izin: <b>${esc(b.license)}</b></span></div>`;
+  for (const d of DOCS) {
+    const x = b.docs[d];
+    h += `<h3>${d} ${badge(x.status)}</h3><div class="loc">Lokasi: ${linkify(x.location)}</div>
+      <ul>${x.points.map(p => `<li>${linkify(p)}</li>`).join("")}</ul>`;
+    if (x.shots.length) h += `<div class="shots">${x.shots.map(([f, c]) =>
+      `<figure><img src="assets/${f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>`;
+    else h += `<p class="note">Tidak ada halaman untuk difoto.</p>`;
+  }
+  main.insertAdjacentHTML("beforeend", h + "</section>");
+}
+
+const lb = document.getElementById("lightbox");
+document.addEventListener("click", e => {
+  if (e.target.matches("figure img")) { lb.querySelector("img").src = e.target.src; lb.style.display = "flex"; }
+  else if (lb.contains(e.target)) lb.style.display = "none";
+});
+</script>
+</body>
+</html>
