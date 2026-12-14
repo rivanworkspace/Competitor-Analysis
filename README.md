@@ -6,6 +6,13 @@ Analisis dokumen legal website broker kompetitor (About Us, Terms of Service, Pr
 
 Link: https://rivanworkspace.github.io/Competitor-Analysis/ (GitHub Pages, branch main, folder root). Setiap push ke main otomatis memperbarui halaman dalam 1–2 menit.
 
+## File download
+
+- `downloads/Competitor-Analysis.pdf` — versi PDF untuk dibagikan/dicetak.
+- `downloads/Competitor-Analysis.docx` — versi Word yang bisa langsung diedit.
+
+Keduanya bisa diunduh lewat tombol di bagian atas halaman. Kalau isi `index.html` diupdate, ganti juga kedua file ini supaya isinya sama.
+
 ## Cara update
 
 1. Buka `index.html`, cari blok `<script>` paling atas.

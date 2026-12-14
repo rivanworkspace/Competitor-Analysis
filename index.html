@@ -48,6 +48,10 @@
   .scope b{color:#3d2f00}
   .tag{display:inline-block;margin:14px 0 0 8px;background:#e0a800;color:#1d1600;border-radius:999px;
        padding:5px 12px;font-size:13px;font-weight:600}
+  .dl{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;background:#fff;color:var(--navy);text-decoration:none;font-weight:600;
+       font-size:14px;border-radius:8px;padding:8px 14px}
+  .btn:hover{background:#e8eef6}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 40px}
 </style>
 </head>
@@ -221,6 +225,10 @@ const FINDINGS = [
     <h1>Competitor Analysis</h1>
     <p class="sub">Dokumen legal website broker: About Us, Terms of Service, Privacy Policy, AML Policy</p>
     <span class="update" id="lastUpdate"></span><span class="tag">Versi Web</span>
+    <div class="dl">
+      <a class="btn" href="downloads/Competitor-Analysis.pdf" download>⬇ Download PDF</a>
+      <a class="btn" href="downloads/Competitor-Analysis.docx" download>⬇ Download Word (bisa diedit)</a>
+    </div>
   </div>
 </header>
 <nav><div class="wrap" id="nav"><a href="#ringkasan">Ringkasan</a></div></nav>
