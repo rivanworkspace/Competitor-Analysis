@@ -2685,7 +2685,7 @@ for (const b of BROKERS) {
   const cellH = c => `<td class="${CL[c[0]]}"><span class="ic">${IC[c[0]]}</span>${esc(c[1])}</td>`;
   const legend = `<div class="pn-legend"><span class="pc pc-blue">✎ Perlu diganti</span><span class="pc pc-yellow">! Placeholder</span><span class="pc pc-ok">✓ Sudah baik</span><span class="pc pc-no">✗ Tidak ada</span><span class="pc pc-na">– Tidak tercatat</span></div>`;
   const matrix = rows => {
-    let cur = "", t = `<table class="cmp"><tr><th class="th-asp">Aspek</th><th><div class="thc"><span class="thlogo"><img src="assets/logos/panen.png" alt="Panen"></span><span class="thsub">Sekarang</span></div></th><th><div class="thc"><span class="thlogo"><img src="assets/logos/panen.png" alt="Panen"></span><span class="thsub">Revisi</span></div></th><th><div class="thc"><span class="thlogo"><img src="assets/logos/finex.png" alt="Finex"></span><span class="thsub">Kompetitor</span></div></th><th><div class="thc"><span class="thlogo"><img src="assets/logos/mifx.png" alt="MIFX"></span><span class="thsub">Kompetitor</span></div></th></tr>`;
+    let cur = "", t = `<table class="cmp"><tr><th class="th-asp">Aspek</th><th><div class="thc"><span class="thlogo"><img src="assets/logos/panen.png?v=20261215172942" alt="Panen"></span><span class="thsub">Sekarang</span></div></th><th><div class="thc"><span class="thlogo"><img src="assets/logos/panen.png?v=20261215172942" alt="Panen"></span><span class="thsub">Revisi</span></div></th><th><div class="thc"><span class="thlogo"><img src="assets/logos/finex.png" alt="Finex"></span><span class="thsub">Kompetitor</span></div></th><th><div class="thc"><span class="thlogo"><img src="assets/logos/mifx.png" alt="MIFX"></span><span class="thsub">Kompetitor</span></div></th></tr>`;
     for (const r of rows) {
       if (r[0] !== cur) { cur = r[0]; t += `<tr class="grp"><td colspan="5">${esc(cur)}</td></tr>`; }
       t += `<tr><td class="asp">${esc(r[1])}</td>${r.slice(2).map(cellH).join("")}</tr>`;
@@ -2700,7 +2700,7 @@ for (const b of BROKERS) {
       <ul>${x.points.slice(0, 3).map(p => `<li>${linkPoint(p.replace(/^[^:]{1,40}: /, ""))}</li>`).join("")}</ul>
       <div class="acts">${acts((x.actions || []).filter(a => !a.h.startsWith("#")).slice(0, 3))}</div></div>`; };
   const tabs = Object.keys(DOCMAP);
-  let c = `<div class="pn-head"><h2>Panen vs Finex vs MIFX</h2><div class="logos"><span class="thlogo"><img src="assets/logos/panen.png" alt="Panen"></span><span class="thlogo"><img src="assets/logos/finex.png" alt="Finex"></span><span class="thlogo"><img src="assets/logos/mifx.png" alt="MIFX"></span></div></div>
+  let c = `<div class="pn-head"><h2>Panen vs Finex vs MIFX</h2><div class="logos"><span class="thlogo"><img src="assets/logos/panen.png?v=20261215172942" alt="Panen"></span><span class="thlogo"><img src="assets/logos/finex.png" alt="Finex"></span><span class="thlogo"><img src="assets/logos/mifx.png" alt="MIFX"></span></div></div>
     <div class="meta"><span>${esc(Pn.company)}</span><span>Izin <b>${esc(Pn.license)}</b></span></div>
     <div class="docbar"><span class="docbar-l">Pilih dokumen</span><div class="tabs" role="tablist">${[["Semua", "📋", Pn.matrix]].concat(tabs.map(d => [DOCMAP[d], { "About Us": "🏢", "Terms of Service": "📄", "Privacy Policy": "🔒", "AML Policy": "🛡️" }[d], Pn.matrix.filter(r => r[0] === DOCMAP[d])])).map(([l, ic, rows], i) => {
       const n = rows.filter(r => /blue|yellow/.test(r[2][0] + r[3][0])).length;
@@ -2710,8 +2710,8 @@ for (const b of BROKERS) {
     const P0 = Pn.docs[d];
     c += `<div class="tabpane" data-pane="${i}" hidden>${legend}${matrix(Pn.matrix.filter(r => r[0] === DOCMAP[d]))}
       <div class="cgrid">
-        <div class="cc cc-panen"><div class="cc-h"><span class="thlogo"><img src="assets/logos/panen.png" alt="Panen"></span><span class="thsub">Sekarang</span></div><ul>${P0.now.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${P0.link ? `<div class="acts"><a class="act act-link" href="${P0.link}" target="_blank" rel="noopener">🔗 Dokumen resmi</a></div>` : ""}</div>
-        <div class="cc cc-rev"><div class="cc-h"><span class="thlogo"><img src="assets/logos/panen.png" alt="Panen"></span><span class="thsub">Revisi</span></div><ul>${P0.rev.map(t => `<li>${esc(t)}</li>`).join("")}</ul><div class="acts">${acts(Pn.downloads.filter(a => a.t === "word" && a.l.startsWith({ "About Us": "Kebijakan Privasi", "Terms of Service": "S&K", "Privacy Policy": "Kebijakan Privasi", "AML Policy": "Kebijakan AML" }[d])))}</div></div>
+        <div class="cc cc-panen"><div class="cc-h"><span class="thlogo"><img src="assets/logos/panen.png?v=20261215172942" alt="Panen"></span><span class="thsub">Sekarang</span></div><ul>${P0.now.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${P0.link ? `<div class="acts"><a class="act act-link" href="${P0.link}" target="_blank" rel="noopener">🔗 Dokumen resmi</a></div>` : ""}</div>
+        <div class="cc cc-rev"><div class="cc-h"><span class="thlogo"><img src="assets/logos/panen.png?v=20261215172942" alt="Panen"></span><span class="thsub">Revisi</span></div><ul>${P0.rev.map(t => `<li>${esc(t)}</li>`).join("")}</ul><div class="acts">${acts(Pn.downloads.filter(a => a.t === "word" && a.l.startsWith({ "About Us": "Kebijakan Privasi", "Terms of Service": "S&K", "Privacy Policy": "Kebijakan Privasi", "AML Policy": "Kebijakan AML" }[d])))}</div></div>
         ${[F, M].map(sb(d, i)).join("")}
       </div></div>`;
   });
@@ -2873,7 +2873,7 @@ document.addEventListener("click", e => {
   else if (lb.contains(e.target)) lb.style.display = "none";
 });
 </script>
-<script src="data/sbs.js?v=20261215153431"></script>
-<script src="app-extra.js?v=20261215153431"></script>
+<script src="data/sbs.js?v=20261215172942"></script>
+<script src="app-extra.js?v=20261215172942"></script>
 </body>
 </html>
