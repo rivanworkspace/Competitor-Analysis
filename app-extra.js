@@ -11,7 +11,7 @@
   // ================= TINDAK LANJUT =================
   const REPO = "rivanworkspace/Competitor-Analysis", FILE = "data/todo.json";
   const K_DRAFT = "ca_todo_draft_v2", K_TOKEN = "ca_gh_token";
-  const STL = { belum: ["Belum", "st-no"], proses: ["Proses", "st-part"], selesai: ["Selesai", "st-ok"] };
+  const STL = { belum: ["Belum", "st-no"], proses: ["Proses", "st-part"], selesai: ["Selesai", "st-ok"], batal: ["Batal", "st-cancel"] };
   const DOCS = ["About Us", "S&K", "Privasi", "AML", "Lainnya"], PRIO = ["Tinggi", "Sedang", "Rendah"];
   let serverItems = JSON.parse(JSON.stringify(TODO)), dirty = false, lastSaved = "";
   const root = document.getElementById("todo");
@@ -22,9 +22,9 @@
 
   function render() {
     const tok = store.get(K_TOKEN);
-    const pct = TODO.length ? Math.round(cnt("selesai") / TODO.length * 100) : 0;
+    const act = TODO.length - cnt("batal"), pct = act ? Math.round(cnt("selesai") / act * 100) : 0;
     root.innerHTML = `<h2>Tindak lanjut Panen</h2>
-      <div class="todo-sum"><span class="pill st-no">Belum ${cnt("belum")}</span><span class="pill st-part">Proses ${cnt("proses")}</span><span class="pill st-ok">Selesai ${cnt("selesai")}</span>
+      <div class="todo-sum"><span class="pill st-no">Belum ${cnt("belum")}</span><span class="pill st-part">Proses ${cnt("proses")}</span><span class="pill st-ok">Selesai ${cnt("selesai")}</span>${cnt("batal") ? `<span class="pill st-cancel">Batal ${cnt("batal")}</span>` : ""}
       <div class="bar big"><i style="width:${pct}%"></i></div></div>
       <div class="te-bar">
         <button type="button" class="act act-link te-add">＋ Tambah baris</button>
@@ -32,16 +32,16 @@
         <button type="button" class="act act-word xls-btn">⬇ Export Excel</button>
         <span class="sp"></span><span class="te-st"></span>
       </div>
-      <div class="te-legend"><span class="tl tl-tinggi">● Tinggi</span><span class="tl tl-sedang">● Sedang</span><span class="tl tl-rendah">● Rendah</span><span class="tl tl-done">Selesai = abu-abu</span></div>
-      <div class="tscroll"><table class="todo"><tr><th>#</th><th>Tindak lanjut</th><th>Dokumen</th><th>Prioritas</th><th>PIC</th><th>Tenggat</th><th>Status</th><th></th></tr>
-      ${TODO.map((t, i) => `<tr data-i="${i}" class="s-${t.status}"><td class="pb pb-${(t.prio || "").toLowerCase()}">${i + 1}</td>
+      <div class="te-legend"><span class="tl tl-tinggi">● Tinggi</span><span class="tl tl-sedang">● Sedang</span><span class="tl tl-rendah">● Rendah</span><span class="tl tl-done">Selesai / Batal = abu-abu</span><span class="tl tl-done">🗑 = hapus baris (bisa diurungkan)</span></div>
+      <div class="tscroll"><table class="todo"><tr><th>#</th><th>Tindak lanjut</th><th>Dokumen</th><th>Prioritas</th><th>PIC</th><th>Tenggat</th><th>Status</th></tr>
+      ${TODO.map((t, i) => `<tr data-i="${i}" class="s-${t.status}"><td class="pb pb-${(t.prio || "").toLowerCase()}"><div class="rn">${i + 1}</div><button type="button" class="del" title="Hapus baris ${i + 1}" aria-label="Hapus baris ${i + 1}">🗑</button></td>
         <td><div contenteditable="true" data-f="item">${ES(t.item)}</div></td>
         <td><select data-f="doc">${DOCS.map(d => `<option${d === t.doc ? " selected" : ""}>${ES(d)}</option>`).join("")}</select></td>
         <td><select data-f="prio" class="prio prio-${(t.prio || "").toLowerCase()}">${PRIO.map(d => `<option${d === t.prio ? " selected" : ""}>${d}</option>`).join("")}</select></td>
         <td><input type="text" data-f="pic" value="${ES(t.pic)}" placeholder="nama"></td>
         <td><input type="date" data-f="due" value="${ES(t.due)}"></td>
         <td><select data-f="status" class="stsel st-${t.status}">${Object.entries(STL).map(([k, v]) => `<option value="${k}"${k === t.status ? " selected" : ""}>${v[0]}</option>`).join("")}</select></td>
-        <td><button type="button" class="del" title="Hapus baris" aria-label="Hapus baris">✕</button></td></tr>`).join("")}</table></div>
+</tr>`).join("")}</table></div>
       <div class="gh-box">
         <b>Simpan untuk semua orang (GitHub).</b> Perubahan otomatis tersimpan di browser ini. Klik <b>Simpan</b> untuk menyimpan ke GitHub agar tim melihat versi yang sama.
         ${tok ? `<div style="margin-top:6px">Token GitHub tersimpan di browser ini. <button type="button" class="act act-link te-tok-del">Hapus token</button></div>`
@@ -65,8 +65,8 @@
   function summary() {
     const s = root.querySelector(".todo-sum");
     if (!s) return;
-    const pct = TODO.length ? Math.round(cnt("selesai") / TODO.length * 100) : 0;
-    s.innerHTML = `<span class="pill st-no">Belum ${cnt("belum")}</span><span class="pill st-part">Proses ${cnt("proses")}</span><span class="pill st-ok">Selesai ${cnt("selesai")}</span><div class="bar big"><i style="width:${pct}%"></i></div>`;
+    const act = TODO.length - cnt("batal"), pct = act ? Math.round(cnt("selesai") / act * 100) : 0;
+    s.innerHTML = `<span class="pill st-no">Belum ${cnt("belum")}</span><span class="pill st-part">Proses ${cnt("proses")}</span><span class="pill st-ok">Selesai ${cnt("selesai")}</span>${cnt("batal") ? `<span class="pill st-cancel">Batal ${cnt("batal")}</span>` : ""}<div class="bar big"><i style="width:${pct}%"></i></div>`;
   }
   root.addEventListener("input", e => {
     const f = e.target.dataset.f, tr = e.target.closest("tr[data-i]"); if (!f || !tr) return;
@@ -89,8 +89,8 @@
       el.focus(); document.getSelection().selectAllChildren(el);
     } else if (e.target.closest(".del")) {
       const i = +e.target.closest("tr").dataset.i;
-      if (!confirm(`Hapus baris ${i + 1}?`)) return;
-      TODO.splice(i, 1); saveDraft(); render();
+      const [gone] = TODO.splice(i, 1); saveDraft(); render();
+      toast(`Baris ${i + 1} dihapus: “${gone.item.slice(0, 60)}${gone.item.length > 60 ? "…" : ""}”`, () => { TODO.splice(i, 0, gone); saveDraft(); render(); });
     } else if (e.target.closest(".te-tok-set")) {
       const v = $(".te-tok", root).value.trim(); if (!v) return;
       store.set(K_TOKEN, v); render();
@@ -101,6 +101,13 @@
     }
   });
 
+  function toast(msg, undo) {
+    document.querySelector(".te-toast")?.remove();
+    const d = document.createElement("div"); d.className = "te-toast"; d.setAttribute("role", "status");
+    d.innerHTML = `<span>${ES(msg)}</span><button type="button">Urungkan</button>`;
+    d.querySelector("button").onclick = () => { undo(); d.remove(); };
+    document.body.appendChild(d); setTimeout(() => d.remove(), 8000);
+  }
   async function gh(method, body) {
     const tok = store.get(K_TOKEN);
     const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}`, {
