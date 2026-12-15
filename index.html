@@ -172,11 +172,62 @@
   .ccl{height:28px;width:auto;border-radius:4px;vertical-align:middle;margin-right:8px}
   .cc-h{display:flex;align-items:center;min-height:32px}
 
-  .dl-wrap{overflow-x:auto} table.dl{width:100%!important;table-layout:fixed;border-collapse:collapse;min-width:720px}
-  table.dl th{background:#1E2A3A;color:#fff;text-align:left;padding:10px;font-size:13px}
-  table.dl td{border-bottom:1px solid #E3E7ED;padding:10px;vertical-align:top}
-  table.dl .dl-doc{font-weight:700} table.dl th:first-child{width:170px} table.dl .acts{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+  .dl-wrap{overflow-x:auto} table.dltab{width:100%!important;table-layout:fixed;border-collapse:collapse;min-width:720px}
+  table.dltab th{background:#1E2A3A;color:#fff;text-align:left;padding:10px;font-size:13px}
+  table.dltab td{border-bottom:1px solid #E3E7ED;padding:10px;vertical-align:top}
+  table.dltab .dl-doc{font-weight:700} table.dltab th:first-child{width:170px} table.dltab .acts{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
   #download{break-before:page}
+
+  /* logo center */
+  table.cmp th{vertical-align:middle!important}
+  table.cmp th:not(:first-child),table.dltab th:not(:first-child){text-align:center}
+  .thl{margin:0 auto 3px!important}
+  table.cmp th span{display:block;text-align:center}
+  .cc-h{justify-content:center;gap:6px;text-align:center}
+  .ccl{margin-right:0!important}
+  .cc-st{justify-content:center}
+  /* tindak lanjut editor */
+  .te-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+  .te-bar .sp{flex:1}
+  .te-st{font-size:12.5px;color:#5A6472} .te-st.dirty{color:#9E2A1C;font-weight:700} .te-st.ok{color:#1F7A3A;font-weight:700}
+  table.todo td{vertical-align:top} table.todo [contenteditable]{min-height:22px;outline:none;border-radius:6px;padding:3px 5px;border:1px dashed transparent}
+  table.todo [contenteditable]:hover{border-color:#C9CFD8} table.todo [contenteditable]:focus{border-color:#1A4C9C;background:#F4F8FF}
+  table.todo input,table.todo select{font:inherit;font-size:13px;border:1px solid #D5DAE1;border-radius:6px;padding:4px 6px;background:#fff;max-width:100%}
+  table.todo input[type=text]{width:120px} table.todo .del{border:0;background:none;color:#9E2A1C;cursor:pointer;font-size:16px}
+  table.todo tr.s-selesai td [contenteditable]{text-decoration:line-through;color:#7A8492}
+  .gh-box{border:1px solid #D5DAE1;border-radius:10px;padding:10px 12px;background:#F7F9FC;margin:8px 0;font-size:13px}
+  .gh-box input{font:inherit;width:min(420px,100%);padding:5px 8px;border:1px solid #C9CFD8;border-radius:6px}
+  /* side by side */
+  .sbs-bar{position:sticky;top:96px;z-index:5;background:#fff;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #E3E7ED}
+  .sbs-bar .grp{display:flex;flex-wrap:wrap;gap:4px;align-items:center;max-width:100%}
+  .sbs-bar button{font:inherit;font-size:13px;border:1px solid #C9CFD8;background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer}
+  .sbs-bar button.on{background:#1E2A3A;color:#fff;border-color:#1E2A3A}
+  .sbs-bar label{font-size:13px;display:flex;gap:4px;align-items:center;cursor:pointer}
+  .sbs-zv{min-width:46px;text-align:center;font-size:13px;font-weight:700}
+  .sbs-wrap{overflow-x:auto;margin-top:10px;cursor:grab;padding-bottom:6px} .sbs-wrap.drag{cursor:grabbing;user-select:none}
+  .sbs-grid{display:flex;gap:10px;width:max-content;min-width:100%}
+  .sbs-col{flex:0 0 var(--cw,360px);border:1px solid #D5DAE1;border-radius:10px;display:flex;flex-direction:column;background:#fff;overflow:hidden}
+  .sbs-h{background:#1E2A3A;color:#fff;padding:8px 10px;display:flex;align-items:center;justify-content:center;gap:8px;position:relative;cursor:default}
+  .sbs-h img{height:26px;background:#fff;border-radius:4px;padding:2px 4px} .sbs-h b{font-size:13px}
+  .sbs-h .mv{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:5px;width:22px;height:22px;cursor:pointer}
+  .sbs-h .mv.l{left:6px} .sbs-h .mv.r{right:6px}
+  .sbs-cnt{font-size:11.5px;text-align:center;padding:4px;background:#F2F4F7;border-bottom:1px solid #E3E7ED;color:#3A4452}
+  .sbs-body{height:calc(100vh - 290px);min-height:360px;overflow-y:auto;padding:10px 12px;font-size:calc(13.5px * var(--z,1));line-height:1.55;cursor:auto}
+  .sbs-body h1{font-size:1.25em;margin:.2em 0 .5em} .sbs-body h2{font-size:1.05em;margin:1em 0 .35em}
+  .sbs-body p,.sbs-body li{margin:0 0 .5em} .sbs-body ul{margin:0 0 .5em;padding-left:1.2em}
+  .sbs-body table{border-collapse:collapse;width:100%;font-size:.92em;margin:.4em 0 .8em} .sbs-body td{border:1px solid #D5DAE1;padding:3px 5px;vertical-align:top}
+  .sbs-body .mk{border-left:4px solid transparent;padding:4px 6px 4px 8px;border-radius:0 6px 6px 0;margin-left:-4px}
+  .sbs-body .mk.blue{border-left-color:#2F6FD6;background:#EEF4FF} .sbs-body .mk.yellow{border-left-color:#E0A800;background:#FFF8DD}
+  .sbs-body .nt{display:block;font-size:.85em;font-style:italic;color:#1A4C9C;margin-top:3px} .sbs-body .mk.yellow .nt{color:#7A5A00}
+  .sbs-body mark.blue{background:#CFE0FF} .sbs-body mark.yellow{background:#FFE58A}
+  .sbs-body.only-mk > :not(.mk):not(h1):not(h2){opacity:.28}
+  .sbs-body .mk.sbs-flash{outline:3px solid #FF8A00}
+  main.wide{max-width:none!important} #sbs{min-width:0} .sbs-bar{top:var(--navh,60px)}
+  table.todo td:nth-child(2){min-width:300px;width:45%}
+  @media print{.dl-wrap{overflow:visible!important} table.dltab{min-width:0!important} table.dltab tr{break-inside:avoid}
+    #sbs,.te-bar,.gh-box,table.todo .del,table.todo th:last-child{display:none!important}
+    table.todo input,table.todo select{border:0!important;appearance:none;-webkit-appearance:none;padding:0;background:none}
+    table.todo input::placeholder{color:transparent}}
   .cc-st{display:flex;flex-direction:column;gap:4px;font-size:12px;margin:2px 0 4px} .cc-st small{display:inline-block;width:30px;color:#5b6573;font-weight:700}
 
 
@@ -271,7 +322,7 @@
 -->
 <script>
 // Tindak lanjut Panen: isi pic (nama), due (tanggal), status: "belum" | "proses" | "selesai"
-const TODO = [
+let TODO = [
  {
   "item": "Ganti teks template di halaman Kebijakan Privasi website (/privacy-policy) dengan Kebijakan Privasi revisi",
   "doc": "Privasi",
@@ -2428,6 +2479,7 @@ const FINDINGS = [
     <div id="changelog"></div>
   </section>
   <section id="todo" data-v="todo"></section>
+  <section id="sbs" data-v="sbs"></section>
   <section id="download" data-v="download"></section>
   <section id="compare" data-v="compare"></section>
 </main>
@@ -2578,13 +2630,13 @@ for (const b of BROKERS) {
   const cols = [["panen", "Panen (klien)", panenRows]].concat(BROKERS.map(b => [b.id, b.name, bRows(b)]));
   let t = `<h2>Download dokumen</h2><p class="sub2">Semua Word bisa diedit. "Versi edit" dan "ringkasan" ditulis ulang dari dokumen resmi, bukan salinan; "revisi" adalah usulan dokumen untuk Panen.</p>
     <div class="acts" style="margin:6px 0 18px"><a class="act act-pdf" href="downloads/Competitor-Analysis.pdf" download>📄 Laporan lengkap (PDF)</a><a class="act act-word" href="downloads/Competitor-Analysis.docx" download>⬇ Laporan lengkap (Word)</a></div>
-    <div class="dl-wrap"><table class="dl"><tr><th>Dokumen</th>${cols.map(([id, n]) => `<th><img class="thl" src="assets/logos/${id}.png" alt="${esc(n)}"></th>`).join("")}</tr>`;
+    <div class="dl-wrap"><table class="dltab"><tr><th>Dokumen</th>${cols.map(([id, n]) => `<th><img class="thl" src="assets/logos/${id}.png" alt="${esc(n)}"></th>`).join("")}</tr>`;
   Object.keys(DN).forEach(d => {
     t += `<tr><td class="dl-doc">${esc(DN[d])}</td>${cols.map(([, , r]) => `<td><div class="acts">${acts(r[d].filter(a => a.h))}</div></td>`).join("")}</tr>`;
   });
   document.getElementById("download").innerHTML = t + `</table></div>`;
 }
-const VIEWS = [["home", "Ringkasan"], ["compare", "Panen vs Kompetitor"], ["todo", "Tindak lanjut"], ["download", "Download"], ["finex-web", "Finex Web"], ["finex-app", "Finex App"], ["mifx-web", "MIFX Web"], ["mifx-app", "MIFX App"]];
+const VIEWS = [["home", "Ringkasan"], ["compare", "Panen vs Kompetitor"], ["todo", "Tindak lanjut"], ["sbs", "Berdampingan"], ["download", "Download"], ["finex-web", "Finex Web"], ["finex-app", "Finex App"], ["mifx-web", "MIFX Web"], ["mifx-app", "MIFX App"]];
 nav.innerHTML = VIEWS.map(([v, l]) => `<a href="#${v}" data-view="${v}">${esc(l)}</a>`).join("");
 document.body.insertAdjacentHTML("beforeend", `<div id="fab"><div id="fab-menu" hidden>${VIEWS.map(([v, l]) => `<a href="#${v}" data-view="${v}">${esc(l)}</a>`).join("")}</div>
   <button type="button" id="fab-btn" aria-label="Pindah halaman">☰ <span>Halaman</span></button></div>`);
@@ -2633,14 +2685,6 @@ addEventListener("hashchange", route); route();
   // checklist page
   const ST = { belum: ["Belum", "st-no"], proses: ["Proses", "st-part"], selesai: ["Selesai", "st-ok"] };
   const cnt = k => TODO.filter(t => t.status === k).length;
-  document.getElementById("todo").innerHTML = `<h2>Tindak lanjut Panen</h2>
-    <div class="todo-sum"><span class="pill st-no">Belum ${cnt("belum")}</span><span class="pill st-part">Proses ${cnt("proses")}</span><span class="pill st-ok">Selesai ${cnt("selesai")}</span>
-    <div class="bar big"><i style="width:${Math.round(cnt("selesai") / TODO.length * 100)}%"></i></div></div>
-    <div class="tools"><button type="button" class="act act-word xls-btn">⬇ Export Excel</button></div>
-    <div class="tscroll"><table class="todo"><tr><th>#</th><th>Tindak lanjut</th><th>Dokumen</th><th>Prioritas</th><th>PIC</th><th>Tenggat</th><th>Status</th></tr>
-    ${TODO.map((t, i) => `<tr><td>${i + 1}</td><td>${esc(t.item)}</td><td>${esc(t.doc)}</td><td><span class="pr pr-${t.prio.toLowerCase()}">${esc(t.prio)}</span></td>
-      <td>${t.pic ? esc(t.pic) : '<span class="ph">isi</span>'}</td><td>${t.due ? esc(t.due) : '<span class="ph">isi</span>'}</td><td><span class="pill ${ST[t.status][1]}">${ST[t.status][0]}</span></td></tr>`).join("")}</table></div>
-    <p class="note">Cara update: buka index.html di GitHub, cari <b>const TODO</b>, isi pic, due, dan status ("belum", "proses", "selesai"), lalu Commit. Halaman ikut berubah dalam 1–2 menit.</p>`;
   // changelog
   document.getElementById("changelog").innerHTML = `<table class="log">${CHANGELOG.map(([d, b, c, u]) => `<tr><td class="d">${esc(d)}</td><td><b>${esc(b)}</b></td><td>${esc(c)} <a class="src" href="${u}" target="_blank" rel="noopener">↗</a></td></tr>`).join("")}</table>`;
   // export Excel (SheetJS dimuat saat tombol diklik)
@@ -2704,5 +2748,7 @@ document.addEventListener("click", e => {
   else if (lb.contains(e.target)) lb.style.display = "none";
 });
 </script>
+<script src="data/sbs.js"></script>
+<script src="app-extra.js"></script>
 </body>
 </html>

@@ -1,0 +1,101 @@
+{
+ "savedAt": "2026-12-15T12:00:00+07:00",
+ "items": [
+  {
+   "item": "Ganti teks template di halaman Kebijakan Privasi website (/privacy-policy) dengan Kebijakan Privasi revisi",
+   "doc": "Privasi",
+   "prio": "Tinggi",
+   "pic": "",
+   "due": "",
+   "status": "belum"
+  },
+  {
+   "item": "Ganti teks template di halaman S&K website (/terms-and-conditions) atau arahkan ke S&K resmi",
+   "doc": "S&K",
+   "prio": "Tinggi",
+   "pic": "",
+   "due": "",
+   "status": "belum"
+  },
+  {
+   "item": "S&K bagian 27: hapus \"ganti link…\", ganti VIDA menjadi Privy, isi tautan daftar mitra",
+   "doc": "S&K",
+   "prio": "Tinggi",
+   "pic": "",
+   "due": "",
+   "status": "belum"
+  },
+  {
+   "item": "Samakan nomor rekening Panin USD (S&K 1006.007.386 vs Legalitas 1006001386)",
+   "doc": "S&K",
+   "prio": "Tinggi",
+   "pic": "",
+   "due": "",
+   "status": "belum"
+  },
+  {
+   "item": "Terbitkan Kebijakan Privasi revisi (hak nasabah, kebocoran 3x24 jam, masa simpan, kontak, tanggal)",
+   "doc": "Privasi",
+   "prio": "Tinggi",
+   "pic": "",
+   "due": "",
+   "status": "belum"
+  },
+  {
+   "item": "Terbitkan Kebijakan AML revisi",
+   "doc": "AML",
+   "prio": "Sedang",
+   "pic": "",
+   "due": "",
+   "status": "belum"
+  },
+  {
+   "item": "Buat Panduan CDD Standar (batas Rp10 juta / Rp25 juta)",
+   "doc": "AML",
+   "prio": "Sedang",
+   "pic": "",
+   "due": "",
+   "status": "belum"
+  },
+  {
+   "item": "Isi nama Direktur Kepatuhan dan cantumkan susunan direksi",
+   "doc": "About Us",
+   "prio": "Sedang",
+   "pic": "",
+   "due": "",
+   "status": "belum"
+  },
+  {
+   "item": "Tentukan email Petugas Pelindungan Data Pribadi (pengganti cso@ sementara)",
+   "doc": "Privasi",
+   "prio": "Sedang",
+   "pic": "",
+   "due": "",
+   "status": "belum"
+  },
+  {
+   "item": "Isi tanggal berlaku semua dokumen",
+   "doc": "Semua",
+   "prio": "Sedang",
+   "pic": "",
+   "due": "",
+   "status": "belum"
+  },
+  {
+   "item": "Buat halaman daftar mitra (PSrE, bank, payment gateway)",
+   "doc": "S&K",
+   "prio": "Rendah",
+   "pic": "",
+   "due": "",
+   "status": "belum"
+  },
+  {
+   "item": "Perbaiki error PHP di halaman kontak (/page/kontak)",
+   "doc": "Lainnya",
+   "prio": "Rendah",
+   "pic": "",
+   "due": "",
+   "status": "belum"
+  }
+ ]
+}

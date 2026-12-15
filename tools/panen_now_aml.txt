@@ -1,0 +1,4 @@
+# KEBIJAKAN AML
+!B Panen belum memiliki dokumen Kebijakan AML (APU-PPT) di website, Client Area, maupun aplikasi. || Terbitkan kebijakan AML (lihat kolom Panen revisi).
+!B Kebijakan Privasi dan S&K tidak menyebut AML, KYC/CDD, PEP, EDD, atau pelaporan ke PPATK. || Tambahkan rujukan di kedua dokumen.
+!B Tidak ada panduan CDD Standar (batas deposit Rp10 juta / equity Rp25 juta). || Tambahkan panduan dan halaman bantuan.

@@ -28,9 +28,12 @@ Keduanya bisa diunduh lewat tombol di bagian atas halaman. Kalau isi `index.html
 6. Commit dan push.
 
 ## Update tindak lanjut Panen & riwayat
-- Buka `index.html` di GitHub, klik ikon pensil, cari `const TODO`.
-- Isi `pic` (nama), `due` (tenggat) dan `status` (`"belum"`, `"proses"`, atau `"selesai"`), lalu Commit. Halaman Tindak lanjut, skor, dan export Excel ikut berubah dalam 1–2 menit.
+- Edit langsung di halaman `#todo` (teks, dokumen, prioritas, PIC, tenggat, status; tambah/hapus baris). Perubahan otomatis tersimpan di browser.
+- Klik **Simpan** untuk menyimpan ke GitHub (`data/todo.json`). Perlu fine-grained token sekali saja: Settings → Developer settings → Fine-grained tokens, Repository access hanya `Competitor-Analysis`, permission **Contents: Read and write**. Token hanya disimpan di browser Anda.
 - Riwayat perubahan ada di `const CHANGELOG` (format: tanggal, broker, perubahan, sumber).
 
 ## Halaman Download
 Halaman `#download` berisi semua Word per dokumen (Panen, Finex, MIFX). File "ringkasan" ada di `downloads/<broker>/…-ringkasan.docx`, ditulis ulang dari dokumen resmi (bukan salinan).
+
+## Halaman Berdampingan
+Halaman `#sbs` menampilkan Panen sekarang, Panen revisi, Finex, dan MIFX berdampingan per dokumen (zoom, lebar kolom, scroll bareng, geser kolom). Data dari `data/sbs.js`, dibangun ulang dengan `build_sbs.py` dari teks Panen + file Word di `downloads/`.
