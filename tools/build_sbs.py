@@ -117,6 +117,29 @@ def docx_blocks(path):
     return out
 
 
+import re as _re
+def split_meta(blocks, kind):
+    meta = {'notes': [], 'links': [], 'status': []}
+    out = []; sec = None
+    for b in blocks:
+        h = b.get('h', ''); t = _re.sub('<[^>]+>', '', h).strip()
+        links = _re.findall(r'href="([^"]+)"', h)
+        if b['k'] == 'h2' and t in ('Status', 'Link resmi', 'Poin utama'):
+            sec = t; continue
+        if sec == 'Status':
+            meta['status'].append(t); continue
+        if sec == 'Link resmi' or t.startswith('Dokumen asli'):
+            for u in links: meta['links'].append([html.unescape(t.split(':')[0].strip()) or 'Link', u])
+            continue
+        if t.startswith('Keterangan warna'): continue
+        if b['k'] == 'h1': b = dict(b, h=_re.sub(r'\s*—\s*(FINEX|MIFX)\s*\(VERSI EDIT\)', '', h))
+        if _re.match(r'^(Versi kerja yang bisa diedit|Ringkasan ditulis ulang|Dokumen ini merupakan ringkasan|Dokumen ini adalah ringkasan)', t) or ' · Ringkasan untuk diedit' in t:
+            if ' · Ringkasan untuk diedit' not in t: meta['notes'].append(t)
+            continue
+        if t.startswith('Berlaku sejak') and 'Dokumen ini adalah usulan' in t:
+            i = h.find('Dokumen ini adalah usulan'); meta['notes'].append(t[t.find('Dokumen ini adalah usulan'):]); b = dict(b, h=h[:i].strip())
+        out.append(b)
+    return {'meta': meta, 'blocks': out}
 D = REPO + '/downloads/'
 S = REPO + '/tools/'
 data = {
@@ -145,6 +168,16 @@ data = {
         'mifx': docx_blocks(D + 'mifx/MIFX-Tentang-Perusahaan-ringkasan.docx'),
     },
 }
+LINKS = {'Privasi': 'https://cabinet.panenkapitalberjangka.co.id/privacy-policy', 'S&K': 'https://cabinet.panenkapitalberjangka.co.id/terms', 'About Us': 'https://panenkapitalberjangka.co.id/page/legalitas', 'AML': None}
+for d, cols in data.items():
+    for k in cols:
+        cols[k] = split_meta(cols[k], k)
+    if LINKS[d]: cols['panen_now']['meta']['links'].append(['Halaman resmi', LINKS[d]])
+    cols['panen_now']['meta']['notes'].append('Teks asli dari website/Client Area Panen, diambil 15 Desember 2026.')
+    cols['panen_now']['meta']['type'] = 'Teks asli'
+    cols['panen_rev']['meta']['type'] = 'Usulan revisi' if d in ('Privasi', 'AML') else 'Ringkasan revisi'
+    for k in ('finex', 'mifx'):
+        cols[k]['meta']['type'] = 'Ringkasan per bagian' if any('Versi kerja' in n for n in cols[k]['meta']['notes']) else 'Ringkasan'
 open(REPO + '/data/sbs.js', 'w', encoding='utf-8').write('window.SBS = ' + json.dumps(data, ensure_ascii=False) + ';\n')
 for d, cols in data.items():
-    print(d, {k: (len(v), sum(1 for b in v if b.get('m') == 'blue'), sum(1 for b in v if b.get('m') == 'yellow')) for k, v in cols.items()})
+    print(d, {k: (len(v['blocks']), v['meta']) for k, v in cols.items() if k in ('mifx','panen_rev')})

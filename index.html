@@ -175,7 +175,7 @@
   .dl-wrap{overflow-x:auto} table.dltab{width:100%!important;table-layout:fixed;border-collapse:collapse;min-width:720px}
   table.dltab th{background:#1E2A3A;color:#fff;text-align:left;padding:10px;font-size:13px}
   table.dltab td{border-bottom:1px solid #E3E7ED;padding:10px;vertical-align:top}
-  table.dltab .dl-doc{font-weight:700} table.dltab th:first-child{width:170px} table.dltab .acts{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+  table.dltab .dl-doc{font-weight:700} table.dltab th:first-child{width:140px} table.dltab th{text-align:center!important;vertical-align:middle} .dl-none{font-size:12.5px;color:#9E2A1C;font-style:italic} table.dltab .acts{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
   #download{break-before:page}
 
   /* logo center */
@@ -224,6 +224,52 @@
   .sbs-body .mk.sbs-flash{outline:3px solid #FF8A00}
   main.wide{max-width:none!important} #sbs{min-width:0} .sbs-bar{top:var(--navh,60px)}
   table.todo td:nth-child(2){min-width:300px;width:45%}
+
+  /* ===== berdampingan v2 ===== */
+  .sbs-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+  .sbs-top h2{margin:0}
+  .sbs-legend{display:flex;gap:8px;flex-wrap:wrap}
+  .lg{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:6px}
+  .lg-b{background:#EEF4FF;color:#1A4C9C;box-shadow:inset 4px 0 0 #2F6FD6} .lg-y{background:#FFF8DD;color:#7A5A00;box-shadow:inset 4px 0 0 #E0A800}
+  .sbs-bar{display:block!important;padding:8px 0 10px!important;border-bottom:none!important;background:#fff}
+  .sbs-docbar{position:static!important;margin:6px 0 8px!important}
+  .sbs-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .tg{display:inline-flex;align-items:center;gap:4px;background:#F4F7FB;border:1px solid #C9D6EA;border-radius:10px;padding:3px 6px}
+  .tg-l{font-size:12px;font-weight:700;color:#3A4A60;margin:0 4px}
+  .sbs-bar .tb{min-width:32px;height:30px;padding:0 8px;border:1.5px solid #8FB0E3;background:#fff;color:#1A4C9C;border-radius:7px;font-weight:800;font-size:15px;cursor:pointer}
+  .sbs-bar .tb:hover,.sbs-bar .tt:hover,.sbs-bar .tc:hover{background:#DCE8FC}
+  .sbs-bar .tt{height:36px;padding:0 14px;border:1.5px solid #8FB0E3;background:#fff;color:#1A4C9C;border-radius:999px;font-weight:700;font-size:13.5px;cursor:pointer}
+  .sbs-bar .tt[aria-pressed="true"]{background:#1F3A5F;border-color:#1F3A5F;color:#fff}
+  .sbs-bar .tt[aria-pressed="true"]::after{content:" ✓"}
+  .sbs-bar .tt-go{background:#2F6FD6;border-color:#2F6FD6;color:#fff} .sbs-bar .tt-go:hover{background:#1F5FAF}
+  .sbs-bar .tc{height:28px;padding:0 10px;border:1.5px solid #C9D6EA;background:#fff;color:#7A8492;border-radius:999px;font-weight:700;font-size:12.5px;cursor:pointer;text-decoration:line-through}
+  .sbs-bar .tc[aria-pressed="true"]{background:#E6EFFD;border-color:#8FB0E3;color:#1A4C9C;text-decoration:none}
+  .sbs-bar .tc[aria-pressed="true"]::before{content:"✓ "}
+  .sbs-bar button:focus-visible{outline:3px solid #FF8A00;outline-offset:2px}
+  .sbs-wrap{margin-top:6px!important}
+  .sbs-grid{width:100%!important} .sbs-grid.fixed{width:max-content!important}
+  .sbs-grid .sbs-col{flex:1 1 0;min-width:300px} .sbs-grid.fixed .sbs-col{flex:0 0 var(--cw)}
+  .sbs-h{display:grid!important;grid-template-columns:30px 1fr 30px;align-items:center;padding:8px!important}
+  .sbs-h .thlogo{height:36px;width:120px} .sbs-h .thsub{color:#fff}
+  .sbs-h .mv{position:static!important;transform:none!important;width:28px;height:28px;border-radius:6px;background:rgba(255,255,255,.18)!important;font-size:12px}
+  .sbs-h .mv:hover{background:rgba(255,255,255,.35)!important}
+  .sbs-meta{background:#F4F6F9;border-bottom:1px solid #E3E7ED;padding:6px 10px;text-align:center}
+  .sbs-cnt{background:none!important;border:0!important;padding:0 0 4px!important;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+  .cn{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#E8EBF0;color:#5A6472}
+  .cn-b{background:#DCEBFF;color:#1A4C9C} .cn-y{background:#FFF3B0;color:#6E5200}
+  .sbs-info{font-size:12px;color:#5A6472;line-height:1.6}
+  .sbs-info .nfo{border:1px solid #C9D6EA;background:#fff;border-radius:999px;font-size:11.5px;padding:1px 8px;cursor:pointer;color:#1A4C9C;font-weight:700}
+  .sbs-info .lk{font-weight:700;color:#0B7A75;white-space:nowrap}
+  .sbs-meta{position:relative} .sbs-notes{position:absolute;left:8px;right:8px;top:calc(100% - 4px);z-index:4;box-shadow:0 8px 20px rgba(0,0,0,.15);text-align:left;font-size:12px;color:#3A4452;background:#fff;border:1px solid #E3E7ED;border-radius:8px;padding:6px 8px;margin-top:6px}
+  .sbs-notes p{margin:0 0 4px}
+  .sbs-body .empty{color:#8A93A0;font-style:italic}
+  /* ===== tombol lebih jelas bisa diklik (semua halaman) ===== */
+  .act{cursor:pointer;transition:transform .1s,box-shadow .15s,filter .15s;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .act:hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(31,58,95,.15);filter:brightness(.97)}
+  .act:focus-visible,.tab:focus-visible{outline:3px solid #FF8A00;outline-offset:2px}
+  .tabs .tab{cursor:pointer}
+  .sbs-bar .tc{white-space:nowrap} .tg-cols{flex-wrap:wrap}
+  @media (max-width:640px){.sbs-grid .sbs-col{min-width:85vw} .tg-w,.sbs-sync{display:none!important} .sbs-docbar .tab{font-size:13.5px;padding:7px 11px} .sbs-legend{width:100%}.sbs-bar{position:static!important}}
   @media print{.dl-wrap{overflow:visible!important} table.dltab{min-width:0!important} table.dltab tr{break-inside:avoid}
     #sbs,.te-bar,.gh-box,table.todo .del,table.todo th:last-child{display:none!important}
     table.todo input,table.todo select{border:0!important;appearance:none;-webkit-appearance:none;padding:0;background:none}
@@ -242,6 +288,7 @@
   .logos .thlogo img{max-height:34px}
   /* ===== header logo seragam ===== */
   .thc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+  .thlogo,table.cmp th span.thlogo,table.cmp th span.thsub{display:inline-flex!important}
   .thlogo{display:inline-flex;align-items:center;justify-content:center;height:36px;width:112px;max-width:100%;background:#fff;border-radius:7px;padding:3px 6px;box-sizing:border-box}
   .thlogo img{max-height:28px;max-width:100%;width:auto;height:auto;display:block}
   .thlogo.thtxt{background:none;color:#fff;font-weight:800;font-size:14px;width:auto}
@@ -2656,10 +2703,17 @@ for (const b of BROKERS) {
   const DN = { "About Us": "Tentang Perusahaan", "Terms of Service": "Syarat & Ketentuan", "Privacy Policy": "Kebijakan Privasi", "AML Policy": "Kebijakan AML" };
   const FN = { "About Us": "Tentang-Perusahaan", "Terms of Service": "Syarat-dan-Ketentuan", "Privacy Policy": "Kebijakan-Privasi", "AML Policy": "Kebijakan-AML" };
   const P = PANEN, pw = l => (P.downloads.find(a => a.l.startsWith(l)) || {}).h;
-  const panenRows = {
-    "About Us": [{ t: "word", l: "Word ringkasan", h: "downloads/panen/Panen-Tentang-Perusahaan-ringkasan.docx" }, { t: "link", l: "Link resmi", h: P.docs["About Us"].link }],
-    "Terms of Service": [{ t: "word", l: "Word ringkasan", h: pw("S&K") }, { t: "link", l: "Link resmi", h: P.docs["Terms of Service"].link }],
-    "Privacy Policy": [{ t: "word", l: "Word revisi", h: pw("Kebijakan Privasi") }, { t: "link", l: "Link resmi", h: P.docs["Privacy Policy"].link }],
+  const ori = (f, link) => [{ t: "word", l: "Word asli (ditandai)", h: f ? `downloads/panen/Panen-${f}-ori.docx` : null }, { t: "link", l: "Link resmi", h: link }];
+  const panenOri = {
+    "About Us": ori("Tentang-Perusahaan", P.docs["About Us"].link),
+    "Terms of Service": ori("Syarat-dan-Ketentuan", P.docs["Terms of Service"].link),
+    "Privacy Policy": ori("Kebijakan-Privasi", P.docs["Privacy Policy"].link),
+    "AML Policy": []
+  };
+  const panenRev = {
+    "About Us": [{ t: "word", l: "Word revisi (ringkasan)", h: "downloads/panen/Panen-Tentang-Perusahaan-ringkasan.docx" }],
+    "Terms of Service": [{ t: "word", l: "Word revisi (28 bagian)", h: pw("S&K") }],
+    "Privacy Policy": [{ t: "word", l: "Word revisi", h: pw("Kebijakan Privasi") }],
     "AML Policy": [{ t: "word", l: "Word revisi", h: pw("Kebijakan AML") }]
   };
   const bRows = b => Object.fromEntries(Object.keys(DN).map(d => {
@@ -2667,12 +2721,12 @@ for (const b of BROKERS) {
     const hasW = a.some(z => z.t === "word");
     return [d, (hasW ? [] : [{ t: "word", l: "Word ringkasan", h: `downloads/${b.id}/${b.name}-${FN[d]}-ringkasan.docx` }]).concat(a)];
   }));
-  const cols = [["panen", "Panen (klien)", panenRows]].concat(BROKERS.map(b => [b.id, b.name, bRows(b)]));
-  let t = `<h2>Download dokumen</h2><p class="sub2">Semua Word bisa diedit. "Versi edit" dan "ringkasan" ditulis ulang dari dokumen resmi, bukan salinan; "revisi" adalah usulan dokumen untuk Panen.</p>
+  const cols = [["panen", "Asli (sekarang)", panenOri], ["panen", "Revisi", panenRev]].concat(BROKERS.map(b => [b.id, "Kompetitor", bRows(b)]));
+  let t = `<h2>Download dokumen</h2><p class="sub2">Semua Word bisa diedit. Panen <b>asli (ditandai)</b> = teks resmi Panen saat ini, bagian yang perlu diganti disorot biru dan diberi komentar Word. <b>Revisi</b> = usulan dokumen Panen. Word kompetitor ("versi edit"/"ringkasan") ditulis ulang, bukan salinan.</p>
     <div class="acts" style="margin:6px 0 18px"><a class="act act-pdf" href="downloads/Competitor-Analysis.pdf" download>📄 Laporan lengkap (PDF)</a><a class="act act-word" href="downloads/Competitor-Analysis.docx" download>⬇ Laporan lengkap (Word)</a></div>
-    <div class="dl-wrap"><table class="dltab"><tr><th>Dokumen</th>${cols.map(([id, n]) => `<th><img class="thl" src="assets/logos/${id}.png" alt="${esc(n)}"></th>`).join("")}</tr>`;
+    <div class="dl-wrap"><table class="dltab"><tr><th>Dokumen</th>${cols.map(([id, n]) => `<th><div class="thc"><span class="thlogo"><img src="assets/logos/${id}.png" alt="${id}"></span><span class="thsub">${esc(n)}</span></div></th>`).join("")}</tr>`;
   Object.keys(DN).forEach(d => {
-    t += `<tr><td class="dl-doc">${esc(DN[d])}</td>${cols.map(([, , r]) => `<td><div class="acts">${acts(r[d].filter(a => a.h))}</div></td>`).join("")}</tr>`;
+    t += `<tr><td class="dl-doc">${esc(DN[d])}</td>${cols.map(([, , r]) => `<td><div class="acts">${r[d].filter(a => a.h).length ? acts(r[d].filter(a => a.h)) : '<span class="dl-none">Belum ada dokumen</span>'}</div></td>`).join("")}</tr>`;
   });
   document.getElementById("download").innerHTML = t + `</table></div>`;
 }

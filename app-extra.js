@@ -164,36 +164,53 @@
     const tag = b.k === "h1" ? "h1" : b.k === "h2" ? "h2" : "p";
     return `<${tag} class="${mk.trim()}">${b.h}${nt}</${tag}>`;
   };
+  const ICON = { "Privasi": "🔒", "S&K": "📄", "AML": "🛡️", "About Us": "🏢" };
+  const SUB = { panen_now: "Sekarang", panen_rev: "Revisi", finex: "Kompetitor", mifx: "Kompetitor" };
+  const NAME = { panen_now: "Panen sekarang", panen_rev: "Panen revisi", finex: "Finex", mifx: "MIFX" };
+  const col = (d, id) => { const c = (S[d] || {})[id] || {}; return Array.isArray(c) ? { blocks: c, meta: {} } : c; };
   function draw() {
-    const D = S[st.doc];
     const cols = st.order.map(id => COLS.find(c => c.id === id)).filter(c => !st.hide.includes(c.id));
-    box.innerHTML = `<h2>Dokumen berdampingan</h2>
-      <p class="sub2">Baca dokumen Panen dan kompetitor berdampingan. Tiap kolom bisa di-scroll sendiri; geser tabel ke kiri/kanan dengan drag atau scroll. Garis <b style="color:#2F6FD6">biru</b> = perlu diganti, <b style="color:#B88A00">kuning</b> = placeholder yang harus diisi.</p>
+    const need = d => col(d, "panen_now").blocks.filter(b => b.m).length;
+    box.innerHTML = `<div class="sbs-top"><h2>Dokumen berdampingan</h2>
+        <div class="sbs-legend"><span class="lg lg-b">Garis biru = perlu diganti</span><span class="lg lg-y">Garis kuning = placeholder</span></div></div>
       <div class="sbs-bar">
-        <div class="grp">${Object.keys(DOCL).map(d => `<button type="button" class="sbs-doc${d === st.doc ? " on" : ""}" data-d="${ES(d)}">${ES(DOCL[d])}</button>`).join("")}</div>
-        <div class="grp"><button type="button" class="sbs-z" data-z="-1" aria-label="Perkecil">−</button><span class="sbs-zv">${Math.round(st.z * 100)}%</span><button type="button" class="sbs-z" data-z="1" aria-label="Perbesar">＋</button><button type="button" class="sbs-z" data-z="0">Reset</button></div>
-        <div class="grp"><span style="font-size:13px">Lebar kolom</span><button type="button" class="sbs-w" data-w="-1" aria-label="Kolom lebih sempit">−</button><button type="button" class="sbs-w" data-w="1" aria-label="Kolom lebih lebar">＋</button></div>
-        <label><input type="checkbox" class="sbs-sync"${st.sync ? " checked" : ""}> Scroll bareng</label>
-        <label><input type="checkbox" class="sbs-only"${st.only ? " checked" : ""}> Sorot yang perlu diganti</label>
-        <div class="grp">${COLS.map(c => `<label title="Tampilkan kolom"><input type="checkbox" class="sbs-show" data-c="${c.id}"${st.hide.includes(c.id) ? "" : " checked"}> ${c.id.startsWith("panen") ? "Panen " + c.label.toLowerCase() : c.label}</label>`).join("")}</div>
-        <button type="button" class="sbs-next">Perlu diganti berikutnya ↓</button>
+        <div class="docbar sbs-docbar"><span class="docbar-l">Pilih dokumen</span><div class="tabs">${Object.keys(DOCL).map(d => `<button type="button" class="tab sbs-doc${d === st.doc ? " on" : ""}" data-d="${ES(d)}"><span class="ti">${ICON[d]}</span>${ES(DOCL[d])}${need(d) ? `<span class="tn">${need(d)}</span>` : ""}</button>`).join("")}</div></div>
+        <div class="sbs-tools">
+          <div class="tg"><span class="tg-l">Zoom</span><button type="button" class="tb sbs-z" data-z="-1" aria-label="Perkecil">−</button><span class="sbs-zv">${Math.round(st.z * 100)}%</span><button type="button" class="tb sbs-z" data-z="1" aria-label="Perbesar">+</button></div>
+          <div class="tg tg-w"><span class="tg-l">Lebar kolom</span><button type="button" class="tb sbs-w" data-w="-1" aria-label="Kolom lebih sempit">−</button><button type="button" class="tb sbs-w" data-w="1" aria-label="Kolom lebih lebar">+</button><button type="button" class="tb sbs-z" data-z="0" title="Kembalikan zoom dan lebar">Reset</button></div>
+          <button type="button" class="tt sbs-sync" aria-pressed="${st.sync}">⇅ Scroll bareng</button>
+          <button type="button" class="tt sbs-only" aria-pressed="${st.only}">🖍 Sorot yang perlu diganti</button>
+          <button type="button" class="tt tt-go sbs-next">↓ Lompat ke yang perlu diganti</button>
+          <div class="tg tg-cols"><span class="tg-l">Kolom</span>${COLS.map(c => `<button type="button" class="tc sbs-show" data-c="${c.id}" aria-pressed="${!st.hide.includes(c.id)}">${NAME[c.id]}</button>`).join("")}</div>
+        </div>
       </div>
-      <div class="sbs-wrap"><div class="sbs-grid" style="--cw:${st.cw}px">
+      <div class="sbs-wrap"><div class="sbs-grid${st.cwSet ? " fixed" : ""}" style="--cw:${st.cw}px">
       ${cols.map((c, i) => {
-        const bl = D[c.id] || [], nb = bl.filter(b => b.m === "blue").length, ny = bl.filter(b => b.m === "yellow").length;
+        const C = col(st.doc, c.id), bl = C.blocks || [], M = C.meta || {}, nb = bl.filter(b => b.m === "blue").length, ny = bl.filter(b => b.m === "yellow").length;
+        const info = [M.type, ...(M.status || [])].filter(Boolean).join(" · ");
         return `<div class="sbs-col" data-c="${c.id}">
-          <div class="sbs-h">${i ? `<button type="button" class="mv l" data-c="${c.id}" title="Geser kolom ke kiri">◀</button>` : ""}
-            <img src="assets/logos/${c.logo}.png" alt="${c.logo}">${c.id.startsWith("panen") ? `<b>${c.label}</b>` : ""}
-            ${i < cols.length - 1 ? `<button type="button" class="mv r" data-c="${c.id}" title="Geser kolom ke kanan">▶</button>` : ""}</div>
-          <div class="sbs-cnt">${nb ? `<span style="color:#1A4C9C">✎ ${nb} perlu diganti</span>` : ""}${nb && ny ? " · " : ""}${ny ? `<span style="color:#7A5A00">! ${ny} placeholder</span>` : ""}${nb || ny ? "" : "Tidak ada tanda"}</div>
-          <div class="sbs-body${st.only ? " only-mk" : ""}" style="--z:${st.z}">${bl.map(blockH).join("")}</div></div>`;
+          <div class="sbs-h">${i ? `<button type="button" class="mv l" data-c="${c.id}" title="Pindah kolom ke kiri" aria-label="Pindah kolom ke kiri">◀</button>` : `<span class="mv-sp"></span>`}
+            <div class="thc"><span class="thlogo"><img src="assets/logos/${c.logo}.png" alt="${c.logo}"></span><span class="thsub">${SUB[c.id]}</span></div>
+            ${i < cols.length - 1 ? `<button type="button" class="mv r" data-c="${c.id}" title="Pindah kolom ke kanan" aria-label="Pindah kolom ke kanan">▶</button>` : `<span class="mv-sp"></span>`}</div>
+          <div class="sbs-meta">
+            <div class="sbs-cnt">${nb ? `<span class="cn cn-b">✎ ${nb} perlu diganti</span>` : ""}${ny ? `<span class="cn cn-y">! ${ny} placeholder</span>` : ""}${nb || ny ? "" : `<span class="cn">Tidak ada tanda</span>`}</div>
+            <div class="sbs-info">${ES(info)}${(M.notes || []).length ? ` <button type="button" class="nfo" aria-expanded="false" title="Keterangan dokumen">ⓘ Keterangan</button>` : ""}${(M.links || []).map(([l, u]) => ` <a class="lk" href="${ES(u)}" target="_blank" rel="noopener">🔗 ${ES(l)}</a>`).join("")}</div>
+            <div class="sbs-notes" hidden>${(M.notes || []).map(n => `<p>${ES(n)}</p>`).join("")}</div>
+          </div>
+          <div class="sbs-body${st.only ? " only-mk" : ""}" style="--z:${st.z}">${bl.length ? bl.map(blockH).join("") : '<p class="empty">Tidak ada dokumen.</p>'}</div></div>`;
       }).join("")}</div></div>`;
     fit(); bindScroll();
   }
   function fit() {
-    if (st.cwSet) return;
-    const w = $(".sbs-wrap", box), n = box.querySelectorAll(".sbs-col").length; if (!w || !n) return;
-    $(".sbs-grid", box).style.setProperty("--cw", Math.max(300, Math.floor((w.clientWidth - 10 * (n - 1) - 2) / n)) + "px");
+    const g = $(".sbs-grid", box), w = $(".sbs-wrap", box); if (!g || !w) return;
+    if (!st.cwSet) g.style.removeProperty("--cw");
+    // tinggi kolom = sisa layar di bawah toolbar
+    const metas = [...box.querySelectorAll(".sbs-meta")]; metas.forEach(m => m.style.minHeight = "");
+    const mh = Math.max(...metas.map(m => m.offsetHeight), 0); metas.forEach(m => m.style.minHeight = mh + "px");
+    const navH = document.querySelector("nav")?.offsetHeight || 0, barH = $(".sbs-bar", box).offsetHeight;
+    const headH = Math.max(...[...box.querySelectorAll(".sbs-col")].map(c => c.querySelector(".sbs-h").offsetHeight + c.querySelector(".sbs-meta").offsetHeight), 0);
+    const h = Math.max(320, innerHeight - navH - barH - headH - 34);
+    box.querySelectorAll(".sbs-body").forEach(b => b.style.height = h + "px");
   }
   window.addEventListener("resize", () => fit());
   let syncing = false;
@@ -208,30 +225,29 @@
   const setZ = z => { st.z = Math.min(2, Math.max(.6, Math.round(z * 10) / 10)); keep(); box.querySelectorAll(".sbs-body").forEach(b => b.style.setProperty("--z", st.z)); $(".sbs-zv", box).textContent = Math.round(st.z * 100) + "%"; };
   let nextIdx = -1;
   box.addEventListener("click", e => {
+    if (!e.target.closest(".nfo, .sbs-notes")) box.querySelectorAll(".sbs-notes").forEach(x => x.hidden = true);
     const t = e.target.closest("button"); if (!t) return;
     if (t.classList.contains("sbs-doc")) { st.doc = t.dataset.d; nextIdx = -1; keep(); draw(); toBar(); }
-    else if (t.classList.contains("sbs-z")) { if (+t.dataset.z === 0) { st.cwSet = false; fit(); } setZ(+t.dataset.z === 0 ? 1 : st.z + +t.dataset.z * .1); }
-    else if (t.classList.contains("sbs-w")) { const cur = parseInt(getComputedStyle($(".sbs-grid", box)).getPropertyValue("--cw")) || st.cw; st.cw = Math.min(720, Math.max(260, cur + +t.dataset.w * 60)); st.cwSet = true; keep(); $(".sbs-grid", box).style.setProperty("--cw", st.cw + "px"); }
+    else if (t.classList.contains("sbs-z")) { if (+t.dataset.z === 0) { st.cwSet = false; keep(); $(".sbs-grid", box).classList.remove("fixed"); fit(); } setZ(+t.dataset.z === 0 ? 1 : st.z + +t.dataset.z * .1); }
+    else if (t.classList.contains("sbs-w")) { const g = $(".sbs-grid", box), cur = st.cwSet ? st.cw : Math.round(g.querySelector(".sbs-col").getBoundingClientRect().width); st.cw = Math.min(900, Math.max(260, cur + +t.dataset.w * 60)); st.cwSet = true; keep(); g.classList.add("fixed"); g.style.setProperty("--cw", st.cw + "px"); }
     else if (t.classList.contains("mv")) {
       const vis = st.order.filter(id => !st.hide.includes(id)), i = vis.indexOf(t.dataset.c), j = i + (t.classList.contains("l") ? -1 : 1);
       if (j < 0 || j >= vis.length) return;
       const a = st.order.indexOf(vis[i]), b = st.order.indexOf(vis[j]);[st.order[a], st.order[b]] = [st.order[b], st.order[a]]; keep(); draw();
-    } else if (t.classList.contains("sbs-next")) {
-      const col = box.querySelector('.sbs-col[data-c="panen_now"] .sbs-body') || box.querySelector(".sbs-body");
-      const mks = [...col.querySelectorAll(".mk")]; if (!mks.length) return;
-      nextIdx = (nextIdx + 1) % mks.length; const m = mks[nextIdx];
-      col.scrollTo({ top: m.offsetTop - col.offsetTop - 20, behavior: "smooth" });
-      box.querySelectorAll(".sbs-flash").forEach(x => x.classList.remove("sbs-flash")); m.classList.add("sbs-flash"); setTimeout(() => m.classList.remove("sbs-flash"), 1500);
-    }
-  });
-  box.addEventListener("change", e => {
-    const t = e.target;
-    if (t.classList.contains("sbs-sync")) { st.sync = t.checked; keep(); }
-    else if (t.classList.contains("sbs-only")) { st.only = t.checked; keep(); box.querySelectorAll(".sbs-body").forEach(b => b.classList.toggle("only-mk", st.only)); }
-    else if (t.classList.contains("sbs-show")) {
-      const c = t.dataset.c; st.hide = t.checked ? st.hide.filter(x => x !== c) : [...st.hide, c];
+    } else if (t.classList.contains("sbs-sync")) { st.sync = !st.sync; keep(); t.setAttribute("aria-pressed", st.sync);
+    } else if (t.classList.contains("sbs-only")) { st.only = !st.only; keep(); t.setAttribute("aria-pressed", st.only); box.querySelectorAll(".sbs-body").forEach(b => b.classList.toggle("only-mk", st.only));
+    } else if (t.classList.contains("sbs-show")) {
+      const c = t.dataset.c; st.hide = st.hide.includes(c) ? st.hide.filter(x => x !== c) : [...st.hide, c];
       if (st.hide.length >= COLS.length) st.hide = st.hide.filter(x => x !== c);
       keep(); draw();
+    } else if (t.classList.contains("nfo")) {
+      const n = t.closest(".sbs-meta").querySelector(".sbs-notes"); box.querySelectorAll(".sbs-notes").forEach(x => { if (x !== n) x.hidden = true; }); n.hidden = !n.hidden; t.setAttribute("aria-expanded", !n.hidden);
+    } else if (t.classList.contains("sbs-next")) {
+      const cb = box.querySelector('.sbs-col[data-c="panen_now"] .sbs-body') || box.querySelector(".sbs-body");
+      const mks = [...cb.querySelectorAll(".mk")]; if (!mks.length) return;
+      nextIdx = (nextIdx + 1) % mks.length; const m = mks[nextIdx];
+      cb.scrollTo({ top: m.offsetTop - cb.offsetTop - 20, behavior: "smooth" }); toBar();
+      box.querySelectorAll(".sbs-flash").forEach(x => x.classList.remove("sbs-flash")); m.classList.add("sbs-flash"); setTimeout(() => m.classList.remove("sbs-flash"), 1500);
     }
   });
   // ctrl/cmd + scroll = zoom
@@ -246,8 +262,8 @@
   const end = () => { if (drag) { drag.w.classList.remove("drag"); drag = null; } };
   box.addEventListener("pointerup", end); box.addEventListener("pointercancel", end);
   const toBar = () => { const b = $(".sbs-bar", box); if (b && b.getBoundingClientRect().top > 140) window.scrollTo({ top: b.getBoundingClientRect().top + scrollY - (document.querySelector("nav")?.offsetHeight || 0) - 8, behavior: "smooth" }); };
-  const wide = () => document.getElementById("main").classList.toggle("wide", location.hash === "#sbs");
-  window.addEventListener("hashchange", wide); wide();
+  const wide = () => { document.getElementById("main").classList.toggle("wide", location.hash === "#sbs"); requestAnimationFrame(fit); };
+  window.addEventListener("hashchange", () => { wide(); if (location.hash === "#sbs") setTimeout(toBar, 60); }); wide();
   const navh = () => document.documentElement.style.setProperty("--navh", (document.querySelector("nav")?.offsetHeight || 0) + "px");
   window.addEventListener("resize", navh); navh();
   draw();

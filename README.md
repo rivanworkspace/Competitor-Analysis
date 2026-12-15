@@ -37,3 +37,6 @@ Halaman `#download` berisi semua Word per dokumen (Panen, Finex, MIFX). File "ri
 
 ## Halaman Berdampingan
 Halaman `#sbs` menampilkan Panen sekarang, Panen revisi, Finex, dan MIFX berdampingan per dokumen (zoom, lebar kolom, scroll bareng, geser kolom). Data dari `data/sbs.js`, dibangun ulang dengan `build_sbs.py` dari teks Panen + file Word di `downloads/`.
+
+## Word asli Panen (ditandai)
+`downloads/panen/Panen-…-ori.docx` = teks resmi Panen saat ini, bagian yang perlu diganti disorot biru + komentar Word. Dibangun dengan `node tools/build_panen_ori.js <repo>` dari `tools/panen_now_*.txt`.
