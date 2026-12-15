@@ -167,6 +167,18 @@
   const ICON = { "Privasi": "🔒", "S&K": "📄", "AML": "🛡️", "About Us": "🏢" };
   const SUB = { panen_now: "Sekarang", panen_rev: "Revisi", finex: "Kompetitor", mifx: "Kompetitor" };
   const NAME = { panen_now: "Panen sekarang", panen_rev: "Panen revisi", finex: "Finex", mifx: "MIFX" };
+  const OFFICIAL = {
+    finex: { "Privasi": [["Kebijakan Privasi Finex", "https://finex.co.id/about/privacy-policy"]], "S&K": [["Pernyataan Menerima Kondisi Default (PDF)", "https://finex.co.id/docs/default-conditions.pdf"], ["Trading Rules (PDF)", "https://finex.co.id/docs/trading-rules-finex.pdf"]], "AML": [["Kebijakan Privasi Finex (bag. 3 & 10 soal AML)", "https://finex.co.id/about/privacy-policy"], ["Help Center: CDD Standar", "https://www.finex.co.id/help-center/verifikasi-akun/verifikasi-tambahan-untuk-cdd-standar"]], "About Us": [["Website Finex", "https://www.finex.co.id/"]] },
+    mifx: { "Privasi": [["Kebijakan Privasi MIFX", "https://mifx.com/about-us/kebijakan-privasi"]], "S&K": [["Pop-up S&K saat buka akun", "https://client.mifx.com/open-live-account"]], "AML": [["Support Center: Pembukaan Akun", "https://support.mifx.com/hc/id/sections/360011592674-Pembukaan-Akun"]], "About Us": [["Tentang MIFX", "https://mifx.com/about-us"]] }
+  };
+  const NOPAGE = { finex: { "AML": "Finex tidak punya dokumen Kebijakan AML tersendiri." }, mifx: { "S&K": "MIFX tidak punya halaman S&K publik; teksnya hanya muncul sebagai pop-up saat buka akun.", "AML": "MIFX tidak punya dokumen Kebijakan AML tersendiri." } };
+  const official = (id, bl) => {
+    const L = (OFFICIAL[id] || {})[st.doc] || [], np = (NOPAGE[id] || {})[st.doc];
+    return `<div class="off">${np ? `<p class="off-np">${ES(np)}</p>` : ""}
+      <p class="off-t">Teks asli ${id === "finex" ? "Finex" : "MIFX"} tidak dimuat di halaman ini (milik kompetitor, dan situsnya menolak ditampilkan di dalam halaman lain). Buka dokumen asli di jendela samping:</p>
+      ${L.map(([l, u]) => `<button type="button" class="off-btn" data-u="${ES(u)}">↗ ${ES(l)}</button>`).join("")}
+      ${bl.length ? `<details class="off-sum"><summary>Lihat poin catatan kita (bukan teks asli)</summary>${bl.map(blockH).join("")}</details>` : ""}</div>`;
+  };
   const col = (d, id) => { const c = (S[d] || {})[id] || {}; return Array.isArray(c) ? { blocks: c, meta: {} } : c; };
   function draw() {
     const cols = st.order.map(id => COLS.find(c => c.id === id)).filter(c => !st.hide.includes(c.id));
@@ -187,17 +199,18 @@
       <div class="sbs-wrap"><div class="sbs-grid${st.cwSet ? " fixed" : ""}" style="--cw:${st.cw}px">
       ${cols.map((c, i) => {
         const C = col(st.doc, c.id), bl = C.blocks || [], M = C.meta || {}, nb = bl.filter(b => b.m === "blue").length, ny = bl.filter(b => b.m === "yellow").length;
-        const info = [M.type, ...(M.status || [])].filter(Boolean).join(" · ");
+        const comp = c.id === "finex" || c.id === "mifx";
+        const info = (comp ? ["Dokumen asli di situs resmi", ...(M.status || [])] : [M.type]).filter(Boolean).join(" · ");
         return `<div class="sbs-col" data-c="${c.id}">
           <div class="sbs-h">${i ? `<button type="button" class="mv l" data-c="${c.id}" title="Pindah kolom ke kiri" aria-label="Pindah kolom ke kiri">◀</button>` : `<span class="mv-sp"></span>`}
             <div class="thc"><span class="thlogo"><img src="assets/logos/${c.logo}.png" alt="${c.logo}"></span><span class="thsub">${SUB[c.id]}</span></div>
             ${i < cols.length - 1 ? `<button type="button" class="mv r" data-c="${c.id}" title="Pindah kolom ke kanan" aria-label="Pindah kolom ke kanan">▶</button>` : `<span class="mv-sp"></span>`}</div>
           <div class="sbs-meta">
             <div class="sbs-cnt">${nb ? `<span class="cn cn-b">✎ ${nb} perlu diganti</span>` : ""}${ny ? `<span class="cn cn-y">! ${ny} placeholder</span>` : ""}${nb || ny ? "" : `<span class="cn">Tidak ada tanda</span>`}</div>
-            <div class="sbs-info">${ES(info)}${(M.notes || []).length ? ` <button type="button" class="nfo" aria-expanded="false" title="Keterangan dokumen">ⓘ Keterangan</button>` : ""}${(M.links || []).map(([l, u]) => ` <a class="lk" href="${ES(u)}" target="_blank" rel="noopener">🔗 ${ES(l)}</a>`).join("")}</div>
+            <div class="sbs-info">${ES(info)}${!comp && (M.notes || []).length ? ` <button type="button" class="nfo" aria-expanded="false" title="Keterangan dokumen">ⓘ Keterangan</button>` : ""}${(comp ? [] : M.links || []).map(([l, u]) => ` <a class="lk" href="${ES(u)}" target="_blank" rel="noopener">🔗 ${ES(l)}</a>`).join("")}</div>
             <div class="sbs-notes" hidden>${(M.notes || []).map(n => `<p>${ES(n)}</p>`).join("")}</div>
           </div>
-          <div class="sbs-body${st.only ? " only-mk" : ""}" style="--z:${st.z}">${bl.length ? bl.map(blockH).join("") : '<p class="empty">Tidak ada dokumen.</p>'}</div></div>`;
+          <div class="sbs-body${st.only ? " only-mk" : ""}" style="--z:${st.z}">${c.id === "finex" || c.id === "mifx" ? official(c.id, bl) : bl.length ? bl.map(blockH).join("") : '<p class="empty">Tidak ada dokumen.</p>'}</div></div>`;
       }).join("")}</div></div>`;
     fit(); bindScroll();
   }
@@ -242,6 +255,10 @@
       keep(); draw();
     } else if (t.classList.contains("nfo")) {
       const n = t.closest(".sbs-meta").querySelector(".sbs-notes"); box.querySelectorAll(".sbs-notes").forEach(x => { if (x !== n) x.hidden = true; }); n.hidden = !n.hidden; t.setAttribute("aria-expanded", !n.hidden);
+    } else if (t.classList.contains("off-btn")) {
+      const W = screen.availWidth, H = screen.availHeight;
+      const w = window.open(t.dataset.u, "dok_asli", `width=${Math.round(W / 2)},height=${H},left=${Math.round(W / 2)},top=0,noopener`);
+      if (!w) window.open(t.dataset.u, "_blank", "noopener");
     } else if (t.classList.contains("sbs-next")) {
       const cb = box.querySelector('.sbs-col[data-c="panen_now"] .sbs-body') || box.querySelector(".sbs-body");
       const mks = [...cb.querySelectorAll(".mk")]; if (!mks.length) return;
