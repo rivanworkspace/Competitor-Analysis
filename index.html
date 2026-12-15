@@ -80,6 +80,23 @@
   .src{word-break:break-all}
   .ex-note{margin:10px 0 0;font-size:13.5px;color:#173F73;font-weight:600}
   .appbox{margin-top:26px;border-top:2px dashed var(--line);padding-top:6px}
+  .ver{border:1px solid var(--line);border-radius:12px;padding:6px 16px 14px;margin-top:18px}
+  .ver-web{border-top:5px solid #1F5FAF} .ver-app{border-top:5px solid #0B7A75;background:#FBFEFD}
+  .ver-h{font-size:19px;margin:10px 0 4px}
+  .sub-h{font-size:15px;margin:16px 0 4px;color:#1d2430}
+  .appdocs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin:10px 0}
+  .appdoc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+  .appdoc p{margin:6px 0 0;color:#33404f;line-height:1.5}
+  .appdoc-h{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .acts,.links{display:flex;flex-wrap:wrap;gap:6px}
+  .appdoc-h .acts{width:100%;margin-top:4px}
+  .act{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;text-decoration:none;border-radius:999px;padding:4px 10px;border:1px solid}
+  .act-word{background:#E8F0FD;border-color:#9EBCEB;color:#1A4C9C} .act-pdf{background:#FDECEA;border-color:#EFB3AB;color:#9E2A1C}
+  .act-link{background:#EEF7F6;border-color:#9ED9D3;color:#0B5F5B} .act-img{background:#F3F0FB;border-color:#C9BCEB;color:#55399A}
+  .act:hover{filter:brightness(.96)}
+  .tag-app{background:#5fd3c8;color:#062b28}
+  .tscroll{overflow-x:auto} table.sum tr.sub th{background:#2b3a50;font-size:12.5px;font-weight:600}
+  .nav-app{opacity:.85}
   .shots.app{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
   .appref{background:#F0FAF8;border:1px solid #9ED9D3;border-radius:10px;padding:10px 12px;margin:4px 0 10px;font-size:14px;color:#24433F}
   .appref.nf{background:#F6F7F9;border-color:#D5DAE1;color:#4a5563}
@@ -105,7 +122,7 @@
   .step-head{font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
   .step-no{background:var(--navy);color:#fff;border-radius:5px;padding:1px 7px;font-size:12px;font-weight:700}
   .step-desc{margin:4px 0 8px;font-size:13.5px;color:#3a4452}
-  .step-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+  .step-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .step-grid figure img{aspect-ratio:9/19.5;object-fit:cover;object-position:top}
   .step-grid figcaption{padding:4px 5px;font-size:10.5px;display:flex;flex-wrap:wrap;gap:2px;align-items:center}
   .fno{font-weight:700;color:#5b6573;margin-right:3px}
@@ -121,7 +138,10 @@
     section[id="finex"],section[id="mifx"]{break-before:page}
     h2{font-size:18px} h3{font-size:14px;break-after:avoid}
     .loc,.appref,.doc-head{break-inside:avoid}
-    .appbox{break-before:page}
+    .appbox,.ver-app{break-before:page}
+    .ver{border:none;padding:0}
+    .act{font-size:10px;padding:2px 7px}
+    .appdoc{break-inside:avoid}
     .ex-head{flex-wrap:wrap}
     .pts li,.related li{line-height:1.45;margin:3px 0}
     .example,.related,.scope,table,figure,.ex-card{break-inside:avoid}
@@ -164,7 +184,7 @@
 const LAST_UPDATE = "15 Desember 2026";
 
 // Cakupan pengecekan. Ubah teks ini kalau versi aplikasi (app) sudah dicek.
-const SCOPE_NOTE = "Versi web + aplikasi MIFX (menu akun demo dan alur pendaftaran live) + aplikasi Finex (menu Lainnya dan Dokumen legal).";
+const SCOPE_NOTE = "Tiap broker dipisah: Versi Web (website di browser) dan Versi Aplikasi (MIFX iOS: menu + alur pendaftaran live; Finex Android: menu + Dokumen legal).";
 
 const STATUS = {
   "ada": [
@@ -196,15 +216,15 @@ const BROKERS = [
     "website": "https://www.finex.co.id/",
     "license": "BAPPEBTI 47/BAPPEBTI/SI/04/2013",
     "appNotes": {
-      "checked": "15 Desember 2026, aplikasi Finex Android v2.32.1 (foto menu + video Dokumen legal).",
+      "checked": "15 Desember 2026 · aplikasi Finex Android v2.32.1 (foto menu + 2 video Dokumen legal)",
       "points": [
         "Menu Lainnya: Verifikasi akun, Kalender Ekonomi, Akun trading, Profil & Keamanan, Pengaturan aplikasi, Dukungan (live chat 24/7), dan Dokumen legal. Berbeda dengan MIFX, Finex punya menu Dokumen legal.",
         "Verifikasi: banner menyebut tanpa verifikasi akun tidak bisa trading di akun real, deposit, atau menarik dana.",
-        "Dokumen legal membuka halaman web finex.co.id di browser, jadi isinya sama dengan versi web.",
-        "Kebijakan Privasi: 15 bagian, lengkap dengan tabel data, dasar hukum (AML/CTF/KYC), hak subjek data, dan laporan pelanggaran 3 x 24 jam. https://finex.co.id/about/privacy",
-        "Syarat & Ketentuan: Pernyataan Menerima Kondisi Default (4 halaman) sama dengan dokumen web dan panjang, jadi cukup tautannya. https://finex.co.id/docs/default-conditions.pdf",
-        "Trading Rules: dokumen S&K versi web yang sudah dibahas di atas. https://finex.co.id/docs/trading-rules-finex.pdf",
-        "AML: tidak ada dokumen kebijakan AML tersendiri; AML/KYC dibahas di Kebijakan Privasi bagian 3 dan 10."
+        "Dokumen legal: membuka halaman web finex.co.id di browser, jadi isinya sama dengan versi web.",
+        "Kebijakan Privasi: 15 bagian, terakhir diperbarui April 2026; ada tabel jenis data, dasar hukum AML/CTF/KYC, hak subjek data, dan laporan pelanggaran 3 x 24 jam.",
+        "Syarat & Ketentuan: Pernyataan Menerima Kondisi Default (PDF 4 halaman) berisi 16 peristiwa default, 20 tindakan perusahaan, larangan teknik trading, dan lalu lintas penipuan. Foto tidak dilampirkan karena panjang dan sama dengan web; pakai tautan atau versi Word.",
+        "AML: tidak ada dokumen kebijakan AML tersendiri; AML/KYC dibahas di Kebijakan Privasi bagian 3 dan 10.",
+        "Catatan video: rekaman dimulai setelah judul halaman, jadi judul \"Kebijakan Privasi\", tanggal \"Terakhir Diperbarui: April 2026\", dan judul \"1. Pendahuluan\" tidak ikut terekam; isinya ada di tautan asli."
       ],
       "related": [
         {
@@ -212,24 +232,24 @@ const BROKERS = [
           "title": "Terkait Privacy Policy",
           "items": [
             [
-              "Jenis data yang dikumpulkan, termasuk data biometrik dari swafoto (bagian 2).",
+              "Jenis data yang dikumpulkan, termasuk biometrik dari swafoto (bagian 2).",
               "finex_app/p02.jpg"
             ],
             [
-              "Penerima data: afiliasi, auditor, mitra pembayaran, Facebook/Google, Trustpilot (bagian 7).",
-              "finex_app/p07.jpg"
+              "Penerima data dalam tabel yang digeser ke samping: afiliasi, auditor, mitra pembayaran, Facebook/Google, Trustpilot (bagian 7).",
+              "finex_app/p14.jpg"
             ],
             [
               "Transfer ke luar negeri dengan SCC (bagian 8).",
-              "finex_app/p08.jpg"
+              "finex_app/p24.jpg"
             ],
             [
               "Hak subjek data lengkap (bagian 11).",
-              "finex_app/p11.jpg"
+              "finex_app/p30.jpg"
             ],
             [
               "Laporan pelanggaran data paling lambat 3 x 24 jam (bagian 12).",
-              "finex_app/p12.jpg"
+              "finex_app/p31.jpg"
             ]
           ]
         },
@@ -239,25 +259,15 @@ const BROKERS = [
           "items": [
             [
               "Dasar hukum: kewajiban AML, CTF, KYC dan pelaporan keuangan (bagian 3).",
-              "finex_app/p03.jpg"
+              "finex_app/p05.jpg"
             ],
             [
-              "Data verifikasi identitas dan transaksi disimpan sesuai aturan pencegahan pencucian uang (bagian 10).",
-              "finex_app/p10.jpg"
+              "Data identitas dan transaksi disimpan sesuai aturan pencegahan pencucian uang (bagian 10).",
+              "finex_app/p29.jpg"
             ],
             [
               "Banner verifikasi: tanpa verifikasi tidak bisa deposit, trading akun real, atau tarik dana.",
               "finex_app_lainnya.jpg"
-            ]
-          ]
-        },
-        {
-          "icon": "📄",
-          "title": "Terkait Syarat & Ketentuan",
-          "items": [
-            [
-              "Pernyataan Menerima Kondisi Default (4 halaman) — buka lewat tautan di atas, foto tidak dilampirkan karena sama dengan dokumen web.",
-              null
             ]
           ]
         }
@@ -268,16 +278,16 @@ const BROKERS = [
           "Aplikasi Finex: menu Lainnya dengan Dokumen legal"
         ]
       ],
-      "stepsTitle": "📸 Kebijakan Privasi dari menu Dokumen legal (per bagian)",
+      "stepsTitle": "📸 Kebijakan Privasi dari menu Dokumen legal — 35 foto, semua isi terbaca",
       "steps": [
         {
-          "form": "Dokumen legal",
-          "title": "Kebijakan Privasi (finex.co.id/about/privacy), 15 bagian",
+          "form": "Bagian 1",
+          "title": "Pendahuluan",
           "cats": [
             "Privacy",
-            "AML/KYC"
+            "About Us"
           ],
-          "desc": "Satu foto per bagian, judul bagian dan klasifikasi ada di bawah tiap foto. Bagian 3 dan 10 juga memuat AML/KYC.",
+          "desc": "Komitmen pelindungan data, Finex sebagai Pengendali Data, alamat dan email perusahaan, persetujuan lewat tombol SETUJU.",
           "frames": [
             {
               "img": "finex_app/p01.jpg",
@@ -286,8 +296,19 @@ const BROKERS = [
                 "Privacy",
                 "About Us"
               ],
-              "label": "Pembuka & Pengendali Data"
-            },
+              "label": "Bag. 1"
+            }
+          ]
+        },
+        {
+          "form": "Bagian 2",
+          "title": "Informasi yang kami kumpulkan",
+          "cats": [
+            "Privacy",
+            "AML/KYC"
+          ],
+          "desc": "Tabel 13 jenis data: umum, kontak, biometrik, identitas resmi, keuangan, transaksi, pajak, lokasi, penelusuran, perangkat, penggunaan, platform pihak ketiga, pemasaran.",
+          "frames": [
             {
               "img": "finex_app/p02.jpg",
               "no": 2,
@@ -295,7 +316,7 @@ const BROKERS = [
                 "Privacy",
                 "AML/KYC"
               ],
-              "label": "2. Informasi yang kami kumpulkan"
+              "label": "Bag. 2"
             },
             {
               "img": "finex_app/p03.jpg",
@@ -304,47 +325,72 @@ const BROKERS = [
                 "Privacy",
                 "AML/KYC"
               ],
-              "label": "3. Dasar hukum pemrosesan"
+              "label": "Bag. 2"
             },
             {
               "img": "finex_app/p04.jpg",
               "no": 4,
               "cats": [
-                "Privacy"
+                "Privacy",
+                "AML/KYC"
               ],
-              "label": "4. Tujuan pengumpulan dan pemrosesan"
-            },
+              "label": "Bag. 2"
+            }
+          ]
+        },
+        {
+          "form": "Bagian 3",
+          "title": "Dasar hukum pemrosesan",
+          "cats": [
+            "Privacy",
+            "AML/KYC"
+          ],
+          "desc": "Kontrak, kewajiban hukum (AML, CTF, KYC, pelaporan), kepentingan sah; penyimpanan saat akun dihapus; data agregat.",
+          "frames": [
             {
               "img": "finex_app/p05.jpg",
               "no": 5,
               "cats": [
-                "Privacy"
+                "Privacy",
+                "AML/KYC"
               ],
-              "label": "5. Cookie"
+              "label": "Bag. 3"
             },
             {
               "img": "finex_app/p06.jpg",
               "no": 6,
               "cats": [
-                "Privacy"
+                "Privacy",
+                "AML/KYC"
               ],
-              "label": "6. Disclaimer"
+              "label": "Bag. 3"
             },
             {
               "img": "finex_app/p07.jpg",
               "no": 7,
               "cats": [
-                "Privacy"
+                "Privacy",
+                "AML/KYC"
               ],
-              "label": "7. Pengungkapan informasi"
-            },
+              "label": "Bag. 3"
+            }
+          ]
+        },
+        {
+          "form": "Bagian 4",
+          "title": "Tujuan pengumpulan dan pemrosesan",
+          "cats": [
+            "Privacy"
+          ],
+          "desc": "17 tujuan, dari autentikasi akun sampai pencegahan penipuan.",
+          "frames": [
             {
               "img": "finex_app/p08.jpg",
               "no": 8,
               "cats": [
                 "Privacy"
               ],
-              "label": "8. Transfer data ke luar negeri"
+              "label": "Bag. 4"
             },
             {
               "img": "finex_app/p09.jpg",
@@ -352,16 +398,25 @@ const BROKERS = [
               "cats": [
                 "Privacy"
               ],
-              "label": "9. Komunikasi pemasaran"
-            },
+              "label": "Bag. 4"
+            }
+          ]
+        },
+        {
+          "form": "Bagian 5–6",
+          "title": "Cookie & Disclaimer",
+          "cats": [
+            "Privacy"
+          ],
+          "desc": "Cookie situs dan pihak ketiga (Trustpilot); batas tanggung jawab Finex.",
+          "frames": [
             {
               "img": "finex_app/p10.jpg",
               "no": 10,
               "cats": [
-                "Privacy",
-                "AML/KYC"
+                "Privacy"
               ],
-              "label": "10. Penyimpanan data"
+              "label": "Bag. 5–6"
             },
             {
               "img": "finex_app/p11.jpg",
@@ -369,7 +424,7 @@ const BROKERS = [
               "cats": [
                 "Privacy"
               ],
-              "label": "11. Hak subjek data"
+              "label": "Bag. 5–6"
             },
             {
               "img": "finex_app/p12.jpg",
@@ -377,27 +432,295 @@ const BROKERS = [
               "cats": [
                 "Privacy"
               ],
-              "label": "12. Pemberitahuan pelanggaran data"
-            },
+              "label": "Bag. 5–6"
+            }
+          ]
+        },
+        {
+          "form": "Bagian 7",
+          "title": "Pengungkapan informasi",
+          "cats": [
+            "Privacy"
+          ],
+          "desc": "Tabel tiga kolom (penerima, keterangan, tujuan) yang digeser ke samping di HP, jadi butuh beberapa foto.",
+          "frames": [
             {
               "img": "finex_app/p13.jpg",
               "no": 13,
               "cats": [
                 "Privacy"
               ],
-              "label": "13. Perubahan kebijakan privasi"
+              "label": "Bag. 6–7"
             },
             {
               "img": "finex_app/p14.jpg",
               "no": 14,
               "cats": [
+                "Privacy"
+              ],
+              "label": "Bag. 7"
+            },
+            {
+              "img": "finex_app/p15.jpg",
+              "no": 15,
+              "cats": [
+                "Privacy"
+              ],
+              "label": "Bag. 7"
+            },
+            {
+              "img": "finex_app/p16.jpg",
+              "no": 16,
+              "cats": [
+                "Privacy"
+              ],
+              "label": "Bag. 7"
+            },
+            {
+              "img": "finex_app/p17.jpg",
+              "no": 17,
+              "cats": [
+                "Privacy"
+              ],
+              "label": "Bag. 7"
+            },
+            {
+              "img": "finex_app/p18.jpg",
+              "no": 18,
+              "cats": [
+                "Privacy"
+              ],
+              "label": "Bag. 7"
+            },
+            {
+              "img": "finex_app/p19.jpg",
+              "no": 19,
+              "cats": [
+                "Privacy"
+              ],
+              "label": "Bag. 7"
+            },
+            {
+              "img": "finex_app/p20.jpg",
+              "no": 20,
+              "cats": [
+                "Privacy"
+              ],
+              "label": "Bag. 7"
+            },
+            {
+              "img": "finex_app/p21.jpg",
+              "no": 21,
+              "cats": [
+                "Privacy"
+              ],
+              "label": "Bag. 7"
+            },
+            {
+              "img": "finex_app/p22.jpg",
+              "no": 22,
+              "cats": [
+                "Privacy"
+              ],
+              "label": "Bag. 7"
+            },
+            {
+              "img": "finex_app/p23.jpg",
+              "no": 23,
+              "cats": [
+                "Privacy"
+              ],
+              "label": "Bag. 7"
+            }
+          ]
+        },
+        {
+          "form": "Bagian 8",
+          "title": "Transfer data ke luar negeri",
+          "cats": [
+            "Privacy"
+          ],
+          "desc": "Transfer Impact Assessment, Standard Contractual Clauses, detail atas permintaan ke support@finex.co.id.",
+          "frames": [
+            {
+              "img": "finex_app/p24.jpg",
+              "no": 24,
+              "cats": [
+                "Privacy"
+              ],
+              "label": "Bag. 8"
+            },
+            {
+              "img": "finex_app/p25.jpg",
+              "no": 25,
+              "cats": [
+                "Privacy"
+              ],
+              "label": "Bag. 8"
+            },
+            {
+              "img": "finex_app/p26.jpg",
+              "no": 26,
+              "cats": [
+                "Privacy"
+              ],
+              "label": "Bag. 8"
+            }
+          ]
+        },
+        {
+          "form": "Bagian 9–10",
+          "title": "Komunikasi pemasaran & Penyimpanan data",
+          "cats": [
+            "Privacy",
+            "AML/KYC"
+          ],
+          "desc": "Berhenti berlangganan; penyimpanan sesuai aturan keuangan dan pencegahan pencucian uang.",
+          "frames": [
+            {
+              "img": "finex_app/p27.jpg",
+              "no": 27,
+              "cats": [
+                "Privacy",
+                "AML/KYC"
+              ],
+              "label": "Bag. 9–10"
+            },
+            {
+              "img": "finex_app/p28.jpg",
+              "no": 28,
+              "cats": [
+                "Privacy",
+                "AML/KYC"
+              ],
+              "label": "Bag. 9–10"
+            },
+            {
+              "img": "finex_app/p29.jpg",
+              "no": 29,
+              "cats": [
+                "Privacy",
+                "AML/KYC"
+              ],
+              "label": "Bag. 10–11"
+            }
+          ]
+        },
+        {
+          "form": "Bagian 11",
+          "title": "Hak subjek data",
+          "cats": [
+            "Privacy"
+          ],
+          "desc": "8 hak, diajukan lewat support@finex.co.id atau ke kantor.",
+          "frames": [
+            {
+              "img": "finex_app/p30.jpg",
+              "no": 30,
+              "cats": [
+                "Privacy"
+              ],
+              "label": "Bag. 11"
+            }
+          ]
+        },
+        {
+          "form": "Bagian 12–13",
+          "title": "Pelanggaran data & Perubahan kebijakan",
+          "cats": [
+            "Privacy"
+          ],
+          "desc": "Pemberitahuan paling lambat 3 x 24 jam; tanggal Revisi Terakhir diperbarui.",
+          "frames": [
+            {
+              "img": "finex_app/p31.jpg",
+              "no": 31,
+              "cats": [
+                "Privacy"
+              ],
+              "label": "Bag. 12–13"
+            },
+            {
+              "img": "finex_app/p32.jpg",
+              "no": 32,
+              "cats": [
+                "Privacy"
+              ],
+              "label": "Bag. 12–13"
+            },
+            {
+              "img": "finex_app/p33.jpg",
+              "no": 33,
+              "cats": [
+                "Privacy"
+              ],
+              "label": "Bag. 12–13"
+            }
+          ]
+        },
+        {
+          "form": "Bagian 14–15",
+          "title": "Lain-lain & Pertanyaan",
+          "cats": [
+            "Privacy",
+            "About Us"
+          ],
+          "desc": "Transfer saat aksi korporasi, data pihak ketiga, kontak, footer website.",
+          "frames": [
+            {
+              "img": "finex_app/p34.jpg",
+              "no": 34,
+              "cats": [
                 "Privacy",
                 "About Us"
               ],
-              "label": "14–15. Lain-lain & Pertanyaan"
+              "label": "Bag. 14–15"
+            },
+            {
+              "img": "finex_app/p35.jpg",
+              "no": 35,
+              "cats": [
+                "Privacy",
+                "About Us"
+              ],
+              "label": "Bag. 14–15"
             }
           ]
         }
+      ],
+      "links": [
+        [
+          "Kebijakan Privasi",
+          "https://finex.co.id/about/privacy-policy"
+        ],
+        [
+          "Pernyataan Menerima Kondisi Default (PDF)",
+          "https://finex.co.id/docs/default-conditions.pdf"
+        ],
+        [
+          "Trading Rules (PDF)",
+          "https://finex.co.id/docs/trading-rules-finex.pdf"
+        ],
+        [
+          "Pusat bantuan",
+          "https://finex.co.id/help-center"
+        ],
+        [
+          "Help Center: verifikasi tambahan CDD Standar",
+          "https://www.finex.co.id/help-center/verifikasi-akun/verifikasi-tambahan-untuk-cdd-standar"
+        ],
+        [
+          "Pengaduan nasabah (email pengaduannasabah@finex.co.id) dan Bappebti",
+          "https://pengaduan.bappebti.go.id/"
+        ],
+        [
+          "Profil Finex di Bappebti",
+          "https://bappebti.go.id/pialang_berjangka/detail/133"
+        ],
+        [
+          "Download aplikasi Finex",
+          "https://finextrader.onelink.me/Ih8g"
+        ]
       ]
     },
     "docs": {
@@ -426,14 +749,22 @@ const BROKERS = [
         ],
         "appRef": {
           "found": true,
-          "text": "Tidak ada menu Tentang di aplikasi; info perusahaan (alamat, email) tercantum di pembuka Kebijakan Privasi.",
+          "text": "Tidak ada menu Tentang; info perusahaan (alamat, email) ada di pembuka Kebijakan Privasi.",
           "shots": [
             [
               "finex_app/p01.jpg",
               "Info perusahaan"
             ]
           ]
-        }
+        },
+        "appStatus": "sebagian",
+        "actions": [
+          {
+            "t": "link",
+            "l": "Website",
+            "h": "https://www.finex.co.id/"
+          }
+        ]
       },
       "Terms of Service": {
         "status": "sebagian",
@@ -454,8 +785,26 @@ const BROKERS = [
         ],
         "appRef": {
           "found": true,
-          "text": "Menu Dokumen legal membuka Pernyataan Menerima Kondisi Default (PDF 4 halaman): https://finex.co.id/docs/default-conditions.pdf"
-        }
+          "text": "Menu Dokumen legal membuka Pernyataan Menerima Kondisi Default (PDF 4 halaman). Isinya panjang dan sama dengan web, jadi cukup tautan + versi Word untuk diedit."
+        },
+        "appStatus": "sebagian",
+        "actions": [
+          {
+            "t": "word",
+            "l": "Word (versi edit)",
+            "h": "downloads/finex/Finex-Kondisi-Default-versi-edit.docx"
+          },
+          {
+            "t": "pdf",
+            "l": "PDF asli",
+            "h": "https://finex.co.id/docs/default-conditions.pdf"
+          },
+          {
+            "t": "pdf",
+            "l": "Trading Rules",
+            "h": "https://finex.co.id/docs/trading-rules-finex.pdf"
+          }
+        ]
       },
       "Privacy Policy": {
         "status": "ada",
@@ -474,18 +823,36 @@ const BROKERS = [
         ],
         "appRef": {
           "found": true,
-          "text": "Menu Dokumen legal membuka Kebijakan Privasi 15 bagian (sama dengan web).",
+          "text": "Menu Dokumen legal membuka Kebijakan Privasi 15 bagian (terakhir diperbarui April 2026), sama dengan web.",
           "shots": [
             [
               "finex_app/p01.jpg",
               "Pembuka"
             ],
             [
-              "finex_app/p11.jpg",
+              "finex_app/p30.jpg",
               "Hak subjek data"
             ]
           ]
-        }
+        },
+        "appStatus": "ada",
+        "actions": [
+          {
+            "t": "word",
+            "l": "Word (versi edit)",
+            "h": "downloads/finex/Finex-Kebijakan-Privasi-versi-edit.docx"
+          },
+          {
+            "t": "link",
+            "l": "Link asli",
+            "h": "https://finex.co.id/about/privacy-policy"
+          },
+          {
+            "t": "img",
+            "l": "35 foto",
+            "h": "#finex-steps"
+          }
+        ]
       },
       "AML Policy": {
         "status": "tidak",
@@ -560,19 +927,32 @@ const BROKERS = [
           ]
         ],
         "appRef": {
-          "found": true,
+          "found": false,
           "text": "Tidak ada dokumen AML tersendiri; AML/KYC dibahas di Kebijakan Privasi bagian 3 dan 10.",
           "shots": [
             [
-              "finex_app/p03.jpg",
+              "finex_app/p05.jpg",
               "Bagian 3"
             ],
             [
-              "finex_app/p10.jpg",
+              "finex_app/p29.jpg",
               "Bagian 10"
             ]
           ]
-        }
+        },
+        "appStatus": "tidak",
+        "actions": [
+          {
+            "t": "link",
+            "l": "Kebijakan Privasi bag. 3 & 10",
+            "h": "https://finex.co.id/about/privacy-policy"
+          },
+          {
+            "t": "link",
+            "l": "Help Center CDD Standar",
+            "h": "https://www.finex.co.id/help-center/verifikasi-akun/verifikasi-tambahan-untuk-cdd-standar"
+          }
+        ]
       }
     }
   },
@@ -1527,7 +1907,22 @@ const BROKERS = [
             }
           ]
         }
-      ]
+      ],
+      "links": [
+        [
+          "Kebijakan Privasi MIFX",
+          "https://mifx.com/about-us/kebijakan-privasi"
+        ],
+        [
+          "Buka akun live (pop-up S&K & Privasi)",
+          "https://client.mifx.com/open-live-account"
+        ],
+        [
+          "Support Center: Pembukaan Akun",
+          "https://support.mifx.com/hc/id/sections/360011592674-Pembukaan-Akun"
+        ]
+      ],
+      "stepsTitle": "📸 Semua halaman pendaftaran akun live (step by step)"
     },
     "docs": {
       "About Us": {
@@ -1566,6 +1961,19 @@ const BROKERS = [
             "mifx_about_footer.jpg",
             "Footer: daftar izin regulator, bursa, dan kliring"
           ]
+        ],
+        "appStatus": "sebagian",
+        "actions": [
+          {
+            "t": "link",
+            "l": "Website",
+            "h": "https://mifx.com/about-us"
+          },
+          {
+            "t": "img",
+            "l": "Foto PBK.CDDS.01",
+            "h": "#mifx-steps"
+          }
         ]
       },
       "Terms of Service": {
@@ -1603,6 +2011,19 @@ const BROKERS = [
             "mifx_terms.jpg",
             "Pop-up Syarat dan Ketentuan Client Area MIFX"
           ]
+        ],
+        "appStatus": "sebagian",
+        "actions": [
+          {
+            "t": "link",
+            "l": "Pop-up S&K",
+            "h": "https://client.mifx.com/open-live-account"
+          },
+          {
+            "t": "img",
+            "l": "Foto Perjanjian",
+            "h": "#mifx-steps"
+          }
         ]
       },
       "Privacy Policy": {
@@ -1631,6 +2052,14 @@ const BROKERS = [
             "mifx_privacy.jpg",
             "Pop-up Kebijakan Privasi MIFX di formulir Buka Akun Live"
           ]
+        ],
+        "appStatus": "tidak",
+        "actions": [
+          {
+            "t": "link",
+            "l": "Link asli",
+            "h": "https://mifx.com/about-us/kebijakan-privasi"
+          }
         ]
       },
       "AML Policy": {
@@ -1722,6 +2151,19 @@ const BROKERS = [
             "mifx_aml_requirements.jpg",
             "Artikel: Persyaratan akun live, mengacu Perka Bappebti 107/BAPPEBTI/PER/11/2013"
           ]
+        ],
+        "appStatus": "tidak",
+        "actions": [
+          {
+            "t": "link",
+            "l": "Support Center",
+            "h": "https://support.mifx.com/hc/id/sections/360011592674-Pembukaan-Akun"
+          },
+          {
+            "t": "img",
+            "l": "Foto PBK.CDDS.09",
+            "h": "#mifx-steps"
+          }
         ]
       }
     }
@@ -1740,8 +2182,8 @@ const FINDINGS = [
 <header>
   <div class="wrap">
     <h1>Competitor Analysis</h1>
-    <p class="sub">Dokumen legal website broker: About Us, Terms of Service, Privacy Policy, AML Policy</p>
-    <span class="update" id="lastUpdate"></span><span class="tag">Versi Web</span>
+    <p class="sub">Dokumen legal broker di website dan aplikasi: About Us, Terms of Service, Privacy Policy, AML Policy</p>
+    <span class="update" id="lastUpdate"></span><span class="tag">🌐 Versi Web</span><span class="tag tag-app">📱 Versi Aplikasi</span>
     <div class="dl">
       <a class="btn" href="downloads/Competitor-Analysis.pdf" download>⬇ Download PDF</a>
       <a class="btn" href="downloads/Competitor-Analysis.docx" download>⬇ Download Word (bisa diedit)</a>
@@ -1760,7 +2202,7 @@ const FINDINGS = [
   </section>
 </main>
 
-<footer class="wrap">Sumber: website resmi masing-masing broker (versi web, belum versi aplikasi). Last update: <span id="lastUpdate2"></span></footer>
+<footer class="wrap">Sumber: website resmi dan aplikasi masing-masing broker. Last update: <span id="lastUpdate2"></span></footer>
 <div id="lightbox"><img alt=""></div>
 
 <script>
@@ -1776,28 +2218,26 @@ document.getElementById("lastUpdate").textContent = "Last update: " + LAST_UPDAT
 document.getElementById("lastUpdate2").textContent = LAST_UPDATE;
 document.getElementById("scopeNote").textContent = SCOPE_NOTE;
 
-let t = `<table><tr><th>Dokumen</th>${BROKERS.map(b => `<th>${esc(b.name)}</th>`).join("")}</tr>`;
-for (const d of DOCS) t += `<tr><td>${d}</td>${BROKERS.map(b => `<td>${badge(b.docs[d].status)}</td>`).join("")}</tr>`;
-document.getElementById("summary").innerHTML = t + "</table>";
+let t = `<table class="sum"><tr><th rowspan="2">Dokumen</th>${BROKERS.map(b => `<th colspan="2">${esc(b.name)}</th>`).join("")}</tr><tr class="sub">${BROKERS.map(() => "<th>🌐 Web</th><th>📱 Aplikasi</th>").join("")}</tr>`;
+for (const d of DOCS) t += `<tr><td>${d}</td>${BROKERS.map(b => `<td>${badge(b.docs[d].status)}</td><td>${b.docs[d].appStatus ? badge(b.docs[d].appStatus) : "–"}</td>`).join("")}</tr>`;
+document.getElementById("summary").innerHTML = `<div class="tscroll">${t}</table></div>`;
 document.getElementById("findings").innerHTML = FINDINGS.map(f => `<li>${esc(f)}</li>`).join("");
 
 const main = document.getElementById("main"), nav = document.getElementById("nav");
+const ACT = { word: ["⬇", "act-word"], pdf: ["📄", "act-pdf"], link: ["🔗", "act-link"], img: ["🖼", "act-img"] };
+const acts = list => (list || []).map(a => `<a class="act ${ACT[a.t][1]}" href="${a.h}" ${a.h.startsWith("#") ? "" : (a.t === "word" ? "download" : 'target="_blank" rel="noopener"')}>${ACT[a.t][0]} ${esc(a.l)}</a>`).join("");
 for (const b of BROKERS) {
-  nav.insertAdjacentHTML("beforeend", `<a href="#${b.id}">${esc(b.name)}</a>`);
+  nav.insertAdjacentHTML("beforeend", `<a href="#${b.id}">${esc(b.name)}</a>${b.appNotes ? `<a class="nav-app" href="#${b.id}-app">${esc(b.name)} · App</a>` : ""}`);
   let h = `<section id="${b.id}"><h2>${esc(b.name)} — ${esc(b.company)}</h2>
     <div class="meta"><span>Website: <a href="${b.website}" target="_blank" rel="noopener">${esc(b.website)}</a></span>
-    <span>Izin: <b>${esc(b.license)}</b></span></div>`;
+    <span>Izin: <b>${esc(b.license)}</b></span></div>
+    <div class="ver ver-web" id="${b.id}-web"><h3 class="ver-h">🌐 Versi Web</h3>`;
   for (const d of DOCS) {
     const x = b.docs[d];
     let loc = linkify(x.location);
     if (x.popup) loc = loc.replace(esc(x.popup.label),
       `<button type="button" class="popup-link" data-img="assets/${x.popup.img}" title="Klik untuk melihat pop-up">${esc(x.popup.label)} <span aria-hidden="true">⧉</span></button>`);
     h += `<div class="doc-head"><h3>${d} ${badge(x.status)}</h3><div class="loc">Lokasi: ${loc}</div>
-      ${x.appRef ? `<div class="appref ${x.appRef.found ? "" : "nf"}"><span class="appref-tag">📱 ${x.appRef.found ? "Juga ada di aplikasi" : "Tidak ada di aplikasi"}</span>
-        <span>${linkify(x.appRef.text)}</span>
-        ${(x.appRef.shots || []).length ? `<div class="appref-thumbs">${x.appRef.shots.map(([f, c]) =>
-          `<button type="button" class="popup-link thumb" data-img="assets/${f}" title="${esc(c)}"><img src="assets/${f}" alt="${esc(c)}"><span>${esc(c)}</span></button>`).join("")}
-          <a class="src-btn" href="#mifx-app">Lihat semua foto aplikasi ↓</a></div>` : ""}</div>` : ""}
       <ul class="pts">${x.points.map(p => `<li>${boldLead(linkPoint(p))}</li>`).join("")}</ul></div>`;
     if (x.examples) {
       const E = x.examples;
@@ -1815,17 +2255,25 @@ for (const b of BROKERS) {
       `<figure><img src="assets/${f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>`;
     else h += `<p class="note">Tidak ada halaman untuk difoto.</p>`;
   }
+  h += "</div>";
   if (b.appNotes) {
     const A = b.appNotes;
-    h += `<div class="appbox" id="${b.id}-app"><h3>📱 Versi Aplikasi <span class="badge ok">Sudah dicek</span></h3>
+    h += `<div class="ver ver-app" id="${b.id}-app"><h3 class="ver-h">📱 Versi Aplikasi</h3>
       <div class="loc">Dicek: ${esc(A.checked)}</div>
+      <div class="appdocs">${DOCS.map(d => { const x = b.docs[d], r = x.appRef || {};
+        return `<div class="appdoc"><div class="appdoc-h"><b>${d}</b> ${x.appStatus ? badge(x.appStatus) : ""}<span class="acts">${acts(x.actions)}</span></div>
+          ${r.text ? `<p>${linkify(r.text)}</p>` : ""}
+          ${(r.shots || []).length ? `<div class="appref-thumbs">${r.shots.map(([f, c]) =>
+            `<button type="button" class="popup-link thumb" data-img="assets/${f}" title="${esc(c)}"><img src="assets/${f}" alt="${esc(c)}"><span>${esc(c)}</span></button>`).join("")}</div>` : ""}</div>`; }).join("")}</div>
+      <h4 class="sub-h">Temuan aplikasi</h4>
       <ul class="pts">${A.points.map(p => `<li>${boldLead(linkPoint(p))}</li>`).join("")}</ul>
+      ${A.links ? `<h4 class="sub-h">Tautan dari website ${esc(b.name)}</h4><div class="links">${A.links.map(([l, u]) => `<a class="act act-link" href="${u}" target="_blank" rel="noopener" title="${u}">🔗 ${esc(l)}</a>`).join("")}</div>` : ""}
       ${(A.related || []).map(R => `<div class="related"><div class="rel-title">${R.icon} ${esc(R.title)}</div>
         <ul>${R.items.map(([t, img]) => `<li><span>${esc(t)}</span>${img ? ` <button type="button" class="popup-link rel-img" data-img="assets/${img}">Lihat foto ⧉</button>` : ""}</li>`).join("")}</ul></div>`).join("")}
       <div class="shots app">${A.shots.map(([f, c]) =>
         `<figure><img src="assets/${f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>
-      ${A.steps ? `<div class="steps" id="${b.id}-steps"><h3>${esc(A.stepsTitle || "📸 Semua halaman pendaftaran akun live (step by step)")}</h3>
-        <div class="legend">${Object.entries(CAT).map(([c, v]) => `<span class="cat ${v}">${esc(c)}</span>`).join("")}<span class="leg-note">Badge = klasifikasi isi tiap foto</span></div>
+      ${A.steps ? `<div class="steps" id="${b.id}-steps"><h3>${esc(A.stepsTitle)}</h3>
+        <div class="legend">${Object.entries(CAT).map(([c, v]) => `<span class="cat ${v}">${esc(c)}</span>`).join("")}<span class="leg-note">Badge = klasifikasi isi tiap foto · klik foto untuk memperbesar</span></div>
         ${A.steps.map((st, si) => `<div class="step ${st.frames.length > 14 ? "big" : "small"}"><div class="step-head"><span class="step-no">Step ${si + 1}</span>
           <b>${esc(st.form)}</b> · ${esc(st.title)} ${st.cats.map(c => `<span class="cat ${CAT[c]}">${esc(c)}</span>`).join("")}</div>
           <p class="step-desc">${esc(st.desc)}</p>

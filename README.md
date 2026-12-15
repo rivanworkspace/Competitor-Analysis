@@ -10,6 +10,7 @@ Link: https://rivanworkspace.github.io/Competitor-Analysis/ (GitHub Pages, branc
 
 - `downloads/Competitor-Analysis.pdf` — versi PDF untuk dibagikan/dicetak.
 - `downloads/Competitor-Analysis.docx` — versi Word yang bisa langsung diedit.
+- `downloads/finex/` — Word versi edit dari dokumen yang dibuka di aplikasi Finex (Kebijakan Privasi dan Pernyataan Menerima Kondisi Default). Isinya ringkasan per bagian dengan struktur yang sama; teks resmi ada di tautan dalam dokumen.
 
 Keduanya bisa diunduh lewat tombol di bagian atas halaman. Kalau isi `index.html` diupdate, ganti juga kedua file ini supaya isinya sama.
 
