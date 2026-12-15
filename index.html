@@ -111,6 +111,33 @@
   table.cmp td.diff{font-weight:600;color:#1d2430;background:#fafbfc}
   .pn-ph{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
   .nav-panen{font-weight:700;color:#B12418!important}
+  [hidden]{display:none!important}
+  nav a.on{background:var(--navy);color:#fff!important;border-radius:999px}
+  #nav{display:flex;flex-wrap:wrap;gap:4px}
+  #nav a{padding:6px 12px}
+  #fab{position:fixed;left:18px;bottom:18px;z-index:60}
+  #fab-btn{background:#1F3A5F;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:600 15px/1 inherit;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+  #fab-btn:hover{background:#16304f}
+  #fab-menu{position:absolute;left:0;bottom:56px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.18);padding:6px;min-width:220px;display:flex;flex-direction:column}
+  #fab-menu a{padding:10px 12px;border-radius:8px;text-decoration:none;color:#1d2430;font-weight:600;font-size:14.5px}
+  #fab-menu a:hover{background:#f1f4f8} #fab-menu a.on{background:#E8F0FD;color:#1A4C9C}
+  table.cmp{font-size:14px;table-layout:fixed;width:100%;min-width:640px;border-collapse:separate;border-spacing:0 3px}
+  table.cmp th{font-size:13px} table.cmp th:first-child{width:21%}
+  table.cmp td{vertical-align:middle;line-height:1.35;padding:9px 10px;border:none}
+  table.cmp tr.grp td{background:#eef1f5;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#4a5563;padding:6px 10px}
+  table.cmp td.asp{font-weight:600;color:#1d2430;background:#fff}
+  .ic{display:inline-block;width:18px;font-weight:800}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+  .tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font:600 14.5px/1 inherit;cursor:pointer;color:#1d2430}
+  .tab.on{background:#1F3A5F;color:#fff;border-color:#1F3A5F}
+  .sub2{color:#5b6573;margin:0}
+  .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+  .cc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+  .cc ul{margin:6px 0 8px;padding-left:18px} .cc li{margin:4px 0;line-height:1.45}
+  .cc-h{font-weight:800;font-size:15.5px;margin-bottom:4px}
+  .cc-panen{border-top:4px solid #B12418} .cc-rev{border-top:4px solid #2E7D32;background:#F7FCF7}
+  .cc-st{display:flex;flex-direction:column;gap:4px;font-size:12px;margin:2px 0 4px} .cc-st small{display:inline-block;width:30px;color:#5b6573;font-weight:700}
+
 
   .shots.app{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
   .appref{background:#F0FAF8;border:1px solid #9ED9D3;border-radius:10px;padding:10px 12px;margin:4px 0 10px;font-size:14px;color:#24433F}
@@ -157,7 +184,9 @@
     .ver{border:none;padding:0}
     .act{font-size:10px;padding:2px 7px}
     .appdoc{break-inside:avoid}
-    #panen{break-before:page}
+    #panen,#compare{break-before:page}
+    #fab{display:none!important}
+    #compare .tabpane[hidden]{display:block!important}
     table.cmp{min-width:0;font-size:9.5px}
     .tscroll{overflow:visible}
     .ex-head{flex-wrap:wrap}
@@ -199,459 +228,12 @@
   ================================================================
 -->
 <script>
-const PANEN = {
- "name": "Panen Kapital Berjangka",
- "company": "PT Panen Kapital Berjangka (klien kami)",
- "license": "13/BAPPEBTI/SI/03/2008",
- "website": "https://panenkapitalberjangka.co.id/",
- "checked": "15 Desember 2026 · website panenkapitalberjangka.co.id, Client Area cabinet.panenkapitalberjangka.co.id, dan prototype aplikasi buatan kami",
- "actions": [
-  {
-   "t": "word",
-   "l": "Kebijakan Privasi (usulan)",
-   "h": "downloads/panen/Panen-Kebijakan-Privasi-usulan.docx"
-  },
-  {
-   "t": "word",
-   "l": "Kebijakan APU-PPT (usulan)",
-   "h": "downloads/panen/Panen-Kebijakan-APU-PPT-usulan.docx"
-  },
-  {
-   "t": "word",
-   "l": "S&K (ringkasan 28 bagian)",
-   "h": "downloads/panen/Panen-Syarat-dan-Ketentuan-ringkasan.docx"
-  },
-  {
-   "t": "img",
-   "l": "Prototype aplikasi",
-   "h": "https://claude.ai/artifact/5Kjo263CzXqoAn2rz11pth"
-  },
-  {
-   "t": "link",
-   "l": "S&K resmi (Client Area)",
-   "h": "https://cabinet.panenkapitalberjangka.co.id/terms"
-  },
-  {
-   "t": "link",
-   "l": "Kebijakan Privasi (Client Area)",
-   "h": "https://cabinet.panenkapitalberjangka.co.id/privacy-policy"
-  },
-  {
-   "t": "link",
-   "l": "Legalitas",
-   "h": "https://panenkapitalberjangka.co.id/page/legalitas"
-  },
-  {
-   "t": "link",
-   "l": "Pengaduan nasabah",
-   "h": "https://panenkapitalberjangka.co.id/pengaduan"
-  }
- ],
- "rows": [
-  [
-   "About Us / profil",
-   [
-    "ok",
-    "Halaman Latar Belakang (berdiri 2008), Legalitas (izin, BBJ, KBI, Aspebtindo, ISO 27001, rekening terpisah), Visi Misi."
-   ],
-   [
-    "ok",
-    "Identitas dan semua nomor izin dimasukkan ke pembuka Kebijakan Privasi dan layar login aplikasi."
-   ],
-   [
-    "no",
-    "Tidak ada halaman About; info di beranda."
-   ],
-   [
-    "ok",
-    "Halaman /about-us lengkap, termasuk nama Direktur Kepatuhan."
-   ],
-   "Panen belum mencantumkan susunan direksi dan Direktur Kepatuhan; MIFX mencantumkan."
-  ],
-  [
-   "S&K: halaman",
-   [
-    "blue",
-    "Client Area /terms lengkap 28 bagian, tapi website /terms-and-conditions masih teks template \"Term Heading\"."
-   ],
-   [
-    "ok",
-    "7 poin wajib tahu + 28 bagian dalam 5 kelompok + tautan ke teks resmi."
-   ],
-   [
-    "ok",
-    "PDF Trading Rules + Pernyataan Menerima Kondisi Default (aplikasi)."
-   ],
-   [
-    "no",
-    "Hanya pop-up saat buka akun live."
-   ],
-   "Panen paling lengkap di Client Area, tapi halaman S&K di website utama kosong."
-  ],
-  [
-   "S&K: isi yang perlu diperbaiki",
-   [
-    "blue",
-    "Bagian 27 masih berisi \"ganti link ke halaman panen...\" dan menyebut VIDA padahal penyedianya Privy. Rekening Panin USD di S&K 1006.007.386, di halaman Legalitas 1006001386."
-   ],
-   [
-    "yellow",
-    "[TAUTAN DAFTAR MITRA] menunggu halaman mitra dari Panen."
-   ],
-   [
-    "na",
-    "Tidak ditemukan masalah serupa."
-   ],
-   [
-    "na",
-    "Tidak ditemukan masalah serupa."
-   ],
-   "Hanya Panen yang masih punya teks template di dokumen resmi."
-  ],
-  [
-   "Kebijakan Privasi: halaman",
-   [
-    "blue",
-    "Client Area /privacy-policy ada, tapi website /privacy-policy masih teks template \"Privacy Heading / Privacy Content\"."
-   ],
-   [
-    "ok",
-    "12 bagian (dasar hukum, data, tujuan, penerima, peraturan, hak, simpan, kebocoran, kontak)."
-   ],
-   [
-    "ok",
-    "15 bagian, terakhir diperbarui April 2026, dibuka dari menu Dokumen legal."
-   ],
-   [
-    "ok",
-    "Halaman khusus, tapi tidak ditautkan di website."
-   ],
-   "Finex paling lengkap; usulan Panen menyamai Finex."
-  ],
-  [
-   "Tanggal berlaku / revisi",
-   [
-    "blue",
-    "Tidak ada tanggal."
-   ],
-   [
-    "yellow",
-    "[TANGGAL] berlaku perlu diisi Panen."
-   ],
-   [
-    "ok",
-    "\"Terakhir Diperbarui: April 2026\"."
-   ],
-   [
-    "na",
-    "Tidak tercatat dalam pengecekan."
-   ],
-   "Finex satu-satunya yang mencantumkan tanggal."
-  ],
-  [
-   "Hak subjek data",
-   [
-    "blue",
-    "Tidak ada daftar hak nasabah (UU PDP)."
-   ],
-   [
-    "ok",
-    "7 hak sesuai UU 27/2022, dijawab maks. 3 x 24 jam."
-   ],
-   [
-    "ok",
-    "8 hak, diajukan lewat support@finex.co.id."
-   ],
-   [
-    "na",
-    "Tidak tercatat dalam pengecekan."
-   ],
-   "Wajib menurut UU PDP; Panen perlu menambahkan."
-  ],
-  [
-   "Laporan kebocoran data",
-   [
-    "blue",
-    "Tidak disebut."
-   ],
-   [
-    "ok",
-    "Pemberitahuan maks. 3 x 24 jam."
-   ],
-   [
-    "ok",
-    "Maks. 3 x 24 jam."
-   ],
-   [
-    "na",
-    "Tidak tercatat dalam pengecekan."
-   ],
-   "Panen perlu menambahkan sesuai UU PDP."
-  ],
-  [
-   "Masa simpan data",
-   [
-    "blue",
-    "Disebut umum (selama diperlukan / sesuai hukum), tanpa jangka waktu."
-   ],
-   [
-    "ok",
-    "Minimal 5 tahun setelah hubungan usaha berakhir (Perka Bappebti 8/2017)."
-   ],
-   [
-    "ok",
-    "Sesuai aturan keuangan dan anti pencucian uang, tanpa angka."
-   ],
-   [
-    "na",
-    "Tidak tercatat dalam pengecekan."
-   ],
-   "Usulan Panen satu-satunya yang menyebut angka."
-  ],
-  [
-   "Kontak privasi",
-   [
-    "blue",
-    "Tidak ada kontak di Kebijakan Privasi; website hanya cso@panenkapitalberjangka.co.id."
-   ],
-   [
-    "blue",
-    "Diisi cso@panenkapitalberjangka.co.id sementara; ganti bila ada email khusus Petugas Pelindungan Data."
-   ],
-   [
-    "ok",
-    "support@finex.co.id."
-   ],
-   [
-    "na",
-    "Tidak tercatat dalam pengecekan."
-   ],
-   "Perlu email/petugas khusus data pribadi."
-  ],
-  [
-   "Kebijakan AML / APU-PPT",
-   [
-    "blue",
-    "Tidak ada, dan tidak disebut di Kebijakan Privasi maupun S&K."
-   ],
-   [
-    "yellow",
-    "Dokumen APU-PPT 13 bagian (KYC, CDD, CDD Standar, PEP, EDD, PPATK). Nama Direktur Kepatuhan [NAMA] perlu diisi."
-   ],
-   [
-    "no",
-    "Tidak ada; hanya disebut di Kebijakan Privasi bag. 3 & 10."
-   ],
-   [
-    "no",
-    "Tidak ada; artikel PEP di Support Center dan pernyataan PBK.CDDS.09."
-   ],
-   "Kalau diterbitkan, Panen jadi satu-satunya yang punya kebijakan AML."
-  ],
-  [
-   "Panduan CDD Standar",
-   [
-    "blue",
-    "Tidak ada."
-   ],
-   [
-    "ok",
-    "Panduan CDD di aplikasi: batas Rp10 juta, Rp25 juta, cek cepat, 5 contoh kasus."
-   ],
-   [
-    "ok",
-    "Help Center: verifikasi tambahan CDD Standar."
-   ],
-   [
-    "ok",
-    "Support Center: persyaratan akun live."
-   ],
-   "Batas sama di semua broker: Rp10 juta (setoran) / Rp25 juta (ekuitas)."
-  ],
-  [
-   "Pengaduan nasabah",
-   [
-    "ok",
-    "Halaman /pengaduan: berjenjang (perusahaan, bursa, BAKTI/PN), link Bappebti, selesai maks. 21 hari kerja."
-   ],
-   [
-    "ok",
-    "Disebut juga di Kebijakan Privasi usulan."
-   ],
-   [
-    "ok",
-    "Email pengaduannasabah@finex.co.id + link Bappebti di footer."
-   ],
-   [
-    "na",
-    "Tidak tercatat dalam pengecekan."
-   ],
-   "Panen sudah baik di sini."
-  ],
-  [
-   "Halaman kontak website",
-   [
-    "blue",
-    "/page/kontak menampilkan error PHP (Trying to access array offset)."
-   ],
-   [
-    "na",
-    "Di luar dokumen legal; perlu diperbaiki tim web."
-   ],
-   [
-    "ok",
-    "Footer: WhatsApp, telepon, email."
-   ],
-   [
-    "na",
-    "Tidak dicek."
-   ],
-   "Bug teknis di website Panen."
-  ],
-  [
-   "Dokumen legal di aplikasi",
-   [
-    "na",
-    "Aplikasi Panen belum ada (baru prototype)."
-   ],
-   [
-    "ok",
-    "Prototype: menu Dokumen legal (S&K, Privasi, AML, CDD) + centang wajib saat daftar."
-   ],
-   [
-    "ok",
-    "Menu Dokumen legal (membuka web)."
-   ],
-   [
-    "no",
-    "Tidak ada menu; hanya di alur pendaftaran."
-   ],
-   "Prototype Panen paling lengkap di aplikasi."
-  ],
-  [
-   "Rekening terpisah",
-   [
-    "blue",
-    "BCA & Panin (IDR/USD) di S&K bag. 20 dan Legalitas, tapi nomor Panin USD berbeda di dua halaman."
-   ],
-   [
-    "ok",
-    "Nomor dari S&K dipakai di layar Deposit prototype."
-   ],
-   [
-    "ok",
-    "Disebut di Trading Rules."
-   ],
-   [
-    "ok",
-    "Disebut di pop-up S&K."
-   ],
-   "Samakan nomor Panin USD."
-  ]
- ],
- "issues": [
-  [
-   "web_privacy_placeholder.jpg",
-   "Website /privacy-policy masih teks template \"Privacy Heading\" dan \"Privacy Content\".",
-   "https://panenkapitalberjangka.co.id/privacy-policy"
-  ],
-  [
-   "web_terms_placeholder.jpg",
-   "Website /terms-and-conditions masih teks template \"Term Heading\".",
-   "https://panenkapitalberjangka.co.id/terms-and-conditions"
-  ],
-  [
-   "cabinet_terms_27.jpg",
-   "S&K bagian 27: teks \"ganti link ke halaman panen...\" dan penyebutan VIDA (penyedia sertifikat elektronik Panen adalah Privy).",
-   "https://cabinet.panenkapitalberjangka.co.id/terms"
-  ],
-  [
-   "web_legalitas.jpg",
-   "Legalitas: rekening Panin USD 1006001386, sedangkan S&K bagian 20 menulis 1006.007.386.",
-   "https://panenkapitalberjangka.co.id/page/legalitas"
-  ],
-  [
-   "cabinet_terms_20.jpg",
-   "S&K bagian 20: rekening terpisah, alamat, telepon, email cso@panenkapitalberjangka.co.id.",
-   "https://cabinet.panenkapitalberjangka.co.id/terms"
-  ],
-  [
-   "web_kontak_error.jpg",
-   "Halaman /page/kontak menampilkan error PHP.",
-   "https://panenkapitalberjangka.co.id/page/kontak"
-  ],
-  [
-   "web_pengaduan.jpg",
-   "Halaman Pengaduan Nasabah sudah lengkap (contoh yang sudah baik).",
-   "https://panenkapitalberjangka.co.id/pengaduan"
-  ]
- ],
- "placeholders": [
-  [
-   "yellow",
-   "[TANGGAL] berlaku Kebijakan Privasi dan APU-PPT"
-  ],
-  [
-   "yellow",
-   "[NAMA] Direktur Kepatuhan (tidak ditemukan di website Panen maupun halaman Bappebti)"
-  ],
-  [
-   "yellow",
-   "[TAUTAN DAFTAR MITRA] untuk S&K bagian 27 dan Kebijakan Privasi"
-  ],
-  [
-   "blue",
-   "Email privasi/kepatuhan: sementara cso@panenkapitalberjangka.co.id (dari website)"
-  ],
-  [
-   "blue",
-   "Nomor rekening Panin USD: 1006.007.386 (S&K) vs 1006001386 (Legalitas)"
-  ]
- ],
- "filled": [
-  "Tahun berdiri 2008 (halaman Latar Belakang).",
-  "Izin Bappebti, BBJ, KBI, Aspebtindo 1788/ASPEBTINDO/ANG-B/12/2024, ISO 27001 SOA No. 001/001/FRM/COMP/PKB (halaman Legalitas).",
-  "Alamat lengkap Panen Tower Lt. 5, Jl. Patal Senayan No. 31, Grogol Utara, Kebayoran Lama, Jakarta Selatan 12210 (S&K bagian 20 + website).",
-  "Email cso@panenkapitalberjangka.co.id dan telepon 021 21684233 (website + S&K bagian 20).",
-  "Rekening terpisah BCA dan Panin (S&K bagian 20).",
-  "Alur pengaduan berjenjang dan pengaduan.bappebti.go.id (halaman Pengaduan)."
- ],
- "app": [
-  [
-   "app_01_login.jpg",
-   "Login + nomor izin"
-  ],
-  [
-   "app_09_legal.jpg",
-   "Menu Dokumen legal"
-  ],
-  [
-   "app_10_terms.jpg",
-   "S&K ringkas + 28 bagian"
-  ],
-  [
-   "app_11_privasi.jpg",
-   "Kebijakan Privasi usulan"
-  ],
-  [
-   "app_12_aml.jpg",
-   "AML & KYC usulan"
-  ],
-  [
-   "app_13_cddguide.jpg",
-   "Panduan CDD"
-  ],
-  [
-   "app_07_cdd.jpg",
-   "Upload CDD Standar"
-  ]
- ]
-};
+const PANEN = {"company": "PT Panen Kapital Berjangka", "license": "13/BAPPEBTI/SI/03/2008", "downloads": [{"t": "word", "l": "Kebijakan Privasi (revisi)", "h": "downloads/panen/Panen-Kebijakan-Privasi-usulan.docx"}, {"t": "word", "l": "Kebijakan AML (revisi)", "h": "downloads/panen/Panen-Kebijakan-APU-PPT-usulan.docx"}, {"t": "word", "l": "S&K (ringkasan 28 bagian)", "h": "downloads/panen/Panen-Syarat-dan-Ketentuan-ringkasan.docx"}, {"t": "link", "l": "S&K resmi", "h": "https://cabinet.panenkapitalberjangka.co.id/terms"}, {"t": "link", "l": "Privasi resmi", "h": "https://cabinet.panenkapitalberjangka.co.id/privacy-policy"}], "matrix": [["About Us", "Halaman profil", ["ok", "Latar Belakang, Legalitas, Visi Misi"], ["ok", "Sama"], ["no", "Hanya beranda"], ["ok", "/about-us"]], ["About Us", "Susunan direksi", ["blue", "Tidak dicantumkan"], ["yellow", "[NAMA] Direktur Kepatuhan"], ["no", "Tidak ada"], ["ok", "Ada, termasuk Kepatuhan"]], ["S&K", "Halaman S&K", ["blue", "Client Area ada; website masih template"], ["ok", "Ringkasan + 28 bagian"], ["ok", "PDF Trading Rules"], ["no", "Pop-up saja"]], ["S&K", "Teks template / salah", ["blue", "Bag. 27: \"ganti link…\" + VIDA"], ["yellow", "[TAUTAN DAFTAR MITRA]"], ["ok", "Tidak ada"], ["ok", "Tidak ada"]], ["S&K", "Rekening terpisah", ["blue", "Panin USD beda di 2 halaman"], ["blue", "Samakan nomor"], ["ok", "Ada"], ["ok", "Ada"]], ["Privasi", "Halaman Privasi", ["blue", "Client Area ada; website masih template"], ["ok", "12 bagian"], ["ok", "15 bagian"], ["ok", "Ada, tidak ditautkan"]], ["Privasi", "Tanggal berlaku", ["blue", "Tidak ada"], ["yellow", "[TANGGAL]"], ["ok", "April 2026"], ["na", "–"]], ["Privasi", "Hak nasabah (UU PDP)", ["blue", "Tidak ada"], ["ok", "7 hak"], ["ok", "8 hak"], ["na", "–"]], ["Privasi", "Laporan kebocoran 3x24 jam", ["blue", "Tidak ada"], ["ok", "Ada"], ["ok", "Ada"], ["na", "–"]], ["Privasi", "Masa simpan", ["blue", "Umum, tanpa angka"], ["ok", "Min. 5 tahun"], ["ok", "Sesuai aturan AML"], ["na", "–"]], ["Privasi", "Kontak privasi", ["blue", "Tidak ada"], ["blue", "cso@ (sementara)"], ["ok", "support@finex.co.id"], ["na", "–"]], ["AML", "Kebijakan AML", ["blue", "Tidak ada"], ["ok", "Ada, 13 bagian"], ["no", "Tidak ada"], ["no", "Tidak ada"]], ["AML", "Disebut di Privasi", ["blue", "Tidak"], ["ok", "Ya"], ["ok", "Bag. 3 & 10"], ["no", "Tidak"]], ["AML", "PEP & EDD", ["blue", "Tidak ada"], ["ok", "Ada"], ["no", "Tidak ada"], ["ok", "Artikel PEP"]], ["AML", "Panduan CDD Standar", ["blue", "Tidak ada"], ["ok", "Rp10 jt / Rp25 jt"], ["ok", "Help Center"], ["ok", "Support Center"]], ["Lainnya", "Pengaduan nasabah", ["ok", "Halaman /pengaduan"], ["ok", "Sama"], ["ok", "Email + Bappebti"], ["na", "–"]], ["Lainnya", "Halaman kontak", ["blue", "Error PHP"], ["blue", "Perbaiki"], ["ok", "Footer"], ["na", "–"]], ["Lainnya", "Menu legal di aplikasi", ["na", "Belum ada aplikasi"], ["ok", "Menu Dokumen legal"], ["ok", "Dokumen legal"], ["no", "Tidak ada"]]], "docs": {"About Us": {"now": ["Latar Belakang: berdiri 2008", "Legalitas: izin Bappebti, BBJ, KBI, Aspebtindo, ISO 27001", "Rekening terpisah BCA & Panin"], "rev": ["Identitas + semua izin di pembuka dokumen", "Tambah susunan direksi & Direktur Kepatuhan"], "link": "https://panenkapitalberjangka.co.id/page/legalitas"}, "Terms of Service": {"now": ["Client Area: 28 bagian lengkap", "Website /terms-and-conditions: teks template", "Bag. 27 masih \"ganti link…\" + sebut VIDA"], "rev": ["7 poin wajib tahu", "28 bagian dalam 5 kelompok", "Tautan ke teks resmi"], "link": "https://cabinet.panenkapitalberjangka.co.id/terms"}, "Privacy Policy": {"now": ["Client Area: data, tujuan, penerima, simpan (umum)", "Tanpa hak nasabah, tanggal, kontak", "Website /privacy-policy: teks template"], "rev": ["12 bagian sesuai UU PDP", "7 hak nasabah, kebocoran 3x24 jam", "Simpan min. 5 tahun"], "link": "https://cabinet.panenkapitalberjangka.co.id/privacy-policy"}, "AML Policy": {"now": ["Tidak ada kebijakan AML", "Tidak disebut di Privasi / S&K", "Tidak ada panduan CDD"], "rev": ["Kebijakan AML 13 bagian", "KYC, CDD, CDD Standar, PEP, EDD, PPATK", "Batas Rp10 jt / Rp25 jt"], "link": null}}};
 
 const LAST_UPDATE = "15 Desember 2026";
 
 // Cakupan pengecekan. Ubah teks ini kalau versi aplikasi (app) sudah dicek.
-const SCOPE_NOTE = "Tiap broker dipisah: Versi Web (website di browser) dan Versi Aplikasi (MIFX iOS: menu + alur pendaftaran live; Finex Android: menu + Dokumen legal).";
+const SCOPE_NOTE = "Website dan aplikasi Finex (Android) dan MIFX (iOS), dibandingkan dengan Panen (klien). Pakai tombol Halaman di kiri bawah untuk pindah halaman.";
 
 const STATUS = {
   "ada": [
@@ -2651,24 +2233,25 @@ const FINDINGS = [
   <div class="wrap">
     <h1>Competitor Analysis</h1>
     <p class="sub">Dokumen legal broker di website dan aplikasi: About Us, Terms of Service, Privacy Policy, AML Policy · Finex, MIFX, dan Panen (klien)</p>
-    <span class="update" id="lastUpdate"></span><span class="tag">🌐 Versi Web</span><span class="tag tag-app">📱 Versi Aplikasi</span>
+    <span class="update" id="lastUpdate"></span>
     <div class="dl">
       <a class="btn" href="downloads/Competitor-Analysis.pdf" download>⬇ Download PDF</a>
       <a class="btn" href="downloads/Competitor-Analysis.docx" download>⬇ Download Word (bisa diedit)</a>
     </div>
   </div>
 </header>
-<nav><div class="wrap" id="nav"><a href="#ringkasan">Ringkasan</a></div></nav>
+<nav><div class="wrap" id="nav"></div></nav>
 
 <main class="wrap" id="main">
-  <div class="scope"><b>Cakupan:</b> <span id="scopeNote"></span></div>
-  <section id="ringkasan">
+  <div class="scope" data-v="home"><b>Cakupan:</b> <span id="scopeNote"></span></div>
+  <section id="ringkasan" data-v="home">
     <h2>Ringkasan</h2>
     <div id="summary"></div>
     <h3>Temuan utama</h3>
     <ul id="findings"></ul>
   </section>
-  <section id="panen"></section>
+  <section id="panen" data-v="panen"></section>
+  <section id="compare" data-v="compare"></section>
 </main>
 
 <footer class="wrap">Sumber: website resmi dan aplikasi masing-masing broker. Last update: <span id="lastUpdate2"></span></footer>
@@ -2696,11 +2279,10 @@ const main = document.getElementById("main"), nav = document.getElementById("nav
 const ACT = { word: ["⬇", "act-word"], pdf: ["📄", "act-pdf"], link: ["🔗", "act-link"], img: ["🖼", "act-img"] };
 const acts = list => (list || []).map(a => `<a class="act ${ACT[a.t][1]}" href="${a.h}" ${a.h.startsWith("#") ? "" : (a.t === "word" ? "download" : 'target="_blank" rel="noopener"')}>${ACT[a.t][0]} ${esc(a.l)}</a>`).join("");
 for (const b of BROKERS) {
-  nav.insertAdjacentHTML("beforeend", `<a href="#${b.id}">${esc(b.name)}</a>${b.appNotes ? `<a class="nav-app" href="#${b.id}-app">${esc(b.name)} · App</a>` : ""}`);
-  let h = `<section id="${b.id}"><h2>${esc(b.name)} — ${esc(b.company)}</h2>
+  let h = `<section id="${b.id}" data-v="${b.id}-web ${b.id}-app"><h2>${esc(b.name)} — ${esc(b.company)}</h2>
     <div class="meta"><span>Website: <a href="${b.website}" target="_blank" rel="noopener">${esc(b.website)}</a></span>
     <span>Izin: <b>${esc(b.license)}</b></span></div>
-    <div class="ver ver-web" id="${b.id}-web"><h3 class="ver-h">🌐 Versi Web</h3>`;
+    <div class="ver ver-web" id="${b.id}-web" data-v="${b.id}-web"><h3 class="ver-h">🌐 Versi Web</h3>`;
   for (const d of DOCS) {
     const x = b.docs[d];
     let loc = linkify(x.location);
@@ -2727,7 +2309,7 @@ for (const b of BROKERS) {
   h += "</div>";
   if (b.appNotes) {
     const A = b.appNotes;
-    h += `<div class="ver ver-app" id="${b.id}-app"><h3 class="ver-h">📱 Versi Aplikasi</h3>
+    h += `<div class="ver ver-app" id="${b.id}-app" data-v="${b.id}-app"><h3 class="ver-h">📱 Versi Aplikasi</h3>
       <div class="loc">Dicek: ${esc(A.checked)}</div>
       <div class="appdocs">${DOCS.map(d => { const x = b.docs[d], r = x.appRef || {};
         return `<div class="appdoc"><div class="appdoc-h"><b>${d}</b> ${x.appStatus ? badge(x.appStatus) : ""}<span class="acts">${acts(x.actions)}</span></div>
@@ -2757,26 +2339,67 @@ for (const b of BROKERS) {
 
 {
   const Pn = PANEN, CL = { ok: "pc-ok", blue: "pc-blue", yellow: "pc-yellow", no: "pc-no", na: "pc-na" };
-  nav.insertAdjacentHTML("beforeend", `<a class="nav-panen" href="#panen">Panen vs Kompetitor</a>`);
-  const actsP = Pn.actions.map(a => `<a class="act ${ACT[a.t][1]}" href="${a.h}" ${a.t === "word" ? "download" : 'target="_blank" rel="noopener"'}>${ACT[a.t][0]} ${esc(a.l)}</a>`).join("");
-  let h = `<div class="pn-head"><img src="assets/panen/logo.jpg" alt="Panen Kapital Berjangka"><div><h2>Panen vs Finex vs MIFX</h2>
-    <div class="meta"><span>${esc(Pn.company)}</span><span>Izin: <b>${esc(Pn.license)}</b></span></div></div></div>
-    <div class="loc">Dicek: ${esc(Pn.checked)}</div>
-    <div class="acts pn-acts">${actsP}</div>
-    <div class="legend pn-legend"><span class="pc pc-blue">Biru = perlu diganti/diperbaiki di Panen</span><span class="pc pc-yellow">Kuning = placeholder, perlu diisi Panen</span><span class="pc pc-ok">Hijau = sudah baik</span><span class="pc pc-no">Merah = tidak ada</span><span class="pc pc-na">Abu = tidak tercatat / tidak berlaku</span></div>
-    <div class="tscroll"><table class="cmp"><tr><th>Aspek</th><th>Panen sekarang</th><th>Panen usulan kami</th><th>Finex</th><th>MIFX</th><th>Beda utama</th></tr>
-    ${Pn.rows.map(r => `<tr><td><b>${esc(r[0])}</b></td>${r.slice(1, 5).map(c => `<td class="${CL[c[0]]}">${esc(c[1])}</td>`).join("")}<td class="diff">${esc(r[5])}</td></tr>`).join("")}</table></div>
-    <h3>Placeholder & data yang perlu dikonfirmasi</h3>
-    <ul class="pn-ph">${Pn.placeholders.map(([c, t]) => `<li><span class="pc ${CL[c]}">${esc(t)}</span></li>`).join("")}</ul>
-    <h3>Sudah dilengkapi dari website & dokumen Panen</h3>
-    <ul class="pts">${Pn.filled.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
-    <h3>Bukti dari website Panen</h3>
-    <div class="shots">${Pn.issues.map(([f, c, u]) => `<figure><img src="assets/panen/${f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)} <a class="src" href="${u}" target="_blank" rel="noopener">${shortUrl(u)} ↗</a></figcaption></figure>`).join("")}</div>
-    <h3>Prototype aplikasi Panen (buatan kami)</h3>
-    <p class="note">Bisa dibuka di HP: <a href="https://claude.ai/artifact/5Kjo263CzXqoAn2rz11pth" target="_blank" rel="noopener">https://claude.ai/artifact/5Kjo263CzXqoAn2rz11pth</a></p>
-    <div class="shots app">${Pn.app.map(([f, c]) => `<figure><img src="assets/panen/${f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>`;
-  document.getElementById("panen").innerHTML = h;
+  const IC = { ok: "✓", blue: "✎", yellow: "!", no: "✗", na: "–" };
+  const cellH = c => `<td class="${CL[c[0]]}"><span class="ic">${IC[c[0]]}</span>${esc(c[1])}</td>`;
+  const legend = `<div class="pn-legend"><span class="pc pc-blue">✎ Perlu diganti</span><span class="pc pc-yellow">! Placeholder</span><span class="pc pc-ok">✓ Sudah baik</span><span class="pc pc-no">✗ Tidak ada</span><span class="pc pc-na">– Tidak tercatat</span></div>`;
+  const matrix = rows => {
+    let cur = "", t = `<table class="cmp"><tr><th>Aspek</th><th>Panen sekarang</th><th>Panen revisi</th><th>Finex</th><th>MIFX</th></tr>`;
+    for (const r of rows) {
+      if (r[0] !== cur) { cur = r[0]; t += `<tr class="grp"><td colspan="5">${esc(cur)}</td></tr>`; }
+      t += `<tr><td class="asp">${esc(r[1])}</td>${r.slice(2).map(cellH).join("")}</tr>`;
+    }
+    return `<div class="tscroll">${t}</table></div>`;
+  };
+  // ---- Panen page
+  document.getElementById("panen").innerHTML = `<div class="pn-head"><img src="assets/panen/logo.jpg" alt="Panen"><div><h2>Panen vs Finex vs MIFX</h2>
+    <div class="meta"><span>${esc(Pn.company)}</span><span>Izin <b>${esc(Pn.license)}</b></span></div></div></div>
+    <div class="acts pn-acts">${acts(Pn.downloads)}</div>${legend}${matrix(Pn.matrix)}`;
+  // ---- Compare page (side by side per document)
+  const DOCMAP = { "About Us": "About Us", "Terms of Service": "S&K", "Privacy Policy": "Privasi", "AML Policy": "AML" };
+  const F = BROKERS.find(b => b.id === "finex"), M = BROKERS.find(b => b.id === "mifx");
+  const sb = (d, i) => b => { const x = b.docs[d]; return `<div class="cc"><div class="cc-h">${esc(b.name)}</div>
+      <div class="cc-st"><span><small>Web</small> ${badge(x.status)}</span>${x.appStatus ? `<span><small>App</small> ${badge(x.appStatus)}</span>` : ""}</div>
+      <ul>${x.points.slice(0, 3).map(p => `<li>${linkPoint(p.replace(/^[^:]{1,40}: /, ""))}</li>`).join("")}</ul>
+      <div class="acts">${acts((x.actions || []).filter(a => !a.h.startsWith("#")).slice(0, 3))}</div></div>`; };
+  const tabs = Object.keys(DOCMAP);
+  let c = `<h2>Bandingkan dokumen</h2><p class="sub2">Pilih dokumen, lalu lihat Panen dan kompetitor berdampingan.</p>
+    <div class="tabs">${tabs.map((d, i) => `<button type="button" class="tab${i ? "" : " on"}" data-tab="${i}">${esc(DOCMAP[d])}</button>`).join("")}</div>`;
+  tabs.forEach((d, i) => {
+    const P0 = Pn.docs[d];
+    c += `<div class="tabpane" data-pane="${i}"${i ? " hidden" : ""}>${legend}${matrix(Pn.matrix.filter(r => r[0] === DOCMAP[d]))}
+      <div class="cgrid">
+        <div class="cc cc-panen"><div class="cc-h">Panen sekarang</div><ul>${P0.now.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${P0.link ? `<div class="acts"><a class="act act-link" href="${P0.link}" target="_blank" rel="noopener">🔗 Dokumen resmi</a></div>` : ""}</div>
+        <div class="cc cc-rev"><div class="cc-h">Panen revisi</div><ul>${P0.rev.map(t => `<li>${esc(t)}</li>`).join("")}</ul><div class="acts">${acts(Pn.downloads.filter(a => a.t === "word" && a.l.startsWith({ "About Us": "Kebijakan Privasi", "Terms of Service": "S&K", "Privacy Policy": "Kebijakan Privasi", "AML Policy": "Kebijakan AML" }[d])))}</div></div>
+        ${[F, M].map(sb(d, i)).join("")}
+      </div></div>`;
+  });
+  document.getElementById("compare").innerHTML = c;
+  document.getElementById("compare").addEventListener("click", e => {
+    const t = e.target.closest(".tab"); if (!t) return;
+    document.querySelectorAll("#compare .tab").forEach(x => x.classList.toggle("on", x === t));
+    document.querySelectorAll("#compare .tabpane").forEach(p => p.hidden = p.dataset.pane !== t.dataset.tab);
+  });
 }
+// ---- views (halaman terpisah) + navigasi
+const VIEWS = [["home", "Ringkasan"], ["compare", "Bandingkan dokumen"], ["panen", "Panen vs Kompetitor"], ["finex-web", "Finex · Web"], ["finex-app", "Finex · Aplikasi"], ["mifx-web", "MIFX · Web"], ["mifx-app", "MIFX · Aplikasi"]];
+nav.innerHTML = VIEWS.map(([v, l]) => `<a href="#${v}" data-view="${v}">${esc(l)}</a>`).join("");
+document.body.insertAdjacentHTML("beforeend", `<div id="fab"><div id="fab-menu" hidden>${VIEWS.map(([v, l]) => `<a href="#${v}" data-view="${v}">${esc(l)}</a>`).join("")}</div>
+  <button type="button" id="fab-btn" aria-label="Pindah halaman">☰ <span>Halaman</span></button></div>`);
+document.getElementById("fab-btn").addEventListener("click", () => { const m = document.getElementById("fab-menu"); m.hidden = !m.hidden; });
+function route() {
+  let id = location.hash.slice(1) || "home", view = id, target = null;
+  if (!VIEWS.some(v => v[0] === id) && id !== "all") {
+    target = document.getElementById(id);
+    const holder = target && target.closest("[data-v]");
+    view = holder ? holder.dataset.v.split(" ")[0] : "home";
+    if (target && target.matches("section[data-v]")) view = target.dataset.v.split(" ")[0];
+  }
+  document.querySelectorAll("[data-v]").forEach(el => el.hidden = !(view === "all" || el.dataset.v.split(" ").includes(view)));
+  document.querySelectorAll("[data-view]").forEach(a => a.classList.toggle("on", a.dataset.view === view));
+  document.getElementById("fab-menu").hidden = true;
+  if (target && view !== id) target.scrollIntoView(); else window.scrollTo(0, 0);
+}
+addEventListener("hashchange", route); route();
 
 const lb = document.getElementById("lightbox");
 document.addEventListener("click", e => {
