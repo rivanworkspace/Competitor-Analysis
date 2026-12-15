@@ -31,3 +31,6 @@ Keduanya bisa diunduh lewat tombol di bagian atas halaman. Kalau isi `index.html
 - Buka `index.html` di GitHub, klik ikon pensil, cari `const TODO`.
 - Isi `pic` (nama), `due` (tenggat) dan `status` (`"belum"`, `"proses"`, atau `"selesai"`), lalu Commit. Halaman Tindak lanjut, skor, dan export Excel ikut berubah dalam 1–2 menit.
 - Riwayat perubahan ada di `const CHANGELOG` (format: tanggal, broker, perubahan, sumber).
+
+## Halaman Download
+Halaman `#download` berisi semua Word per dokumen (Panen, Finex, MIFX). File "ringkasan" ada di `downloads/<broker>/…-ringkasan.docx`, ditulis ulang dari dokumen resmi (bukan salinan).

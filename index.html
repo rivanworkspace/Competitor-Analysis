@@ -171,6 +171,12 @@
   table.cmp th span{font-size:12px;font-weight:600;opacity:.9}
   .ccl{height:28px;width:auto;border-radius:4px;vertical-align:middle;margin-right:8px}
   .cc-h{display:flex;align-items:center;min-height:32px}
+
+  .dl-wrap{overflow-x:auto} table.dl{width:100%!important;table-layout:fixed;border-collapse:collapse;min-width:720px}
+  table.dl th{background:#1E2A3A;color:#fff;text-align:left;padding:10px;font-size:13px}
+  table.dl td{border-bottom:1px solid #E3E7ED;padding:10px;vertical-align:top}
+  table.dl .dl-doc{font-weight:700} table.dl th:first-child{width:170px} table.dl .acts{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+  #download{break-before:page}
   .cc-st{display:flex;flex-direction:column;gap:4px;font-size:12px;margin:2px 0 4px} .cc-st small{display:inline-block;width:30px;color:#5b6573;font-weight:700}
 
 
@@ -2422,6 +2428,7 @@ const FINDINGS = [
     <div id="changelog"></div>
   </section>
   <section id="todo" data-v="todo"></section>
+  <section id="download" data-v="download"></section>
   <section id="compare" data-v="compare"></section>
 </main>
 
@@ -2551,7 +2558,33 @@ for (const b of BROKERS) {
   });
 }
 // ---- views (halaman terpisah) + navigasi
-const VIEWS = [["home", "Ringkasan"], ["compare", "Panen vs Kompetitor"], ["todo", "Tindak lanjut"], ["finex-web", "Finex Web"], ["finex-app", "Finex App"], ["mifx-web", "MIFX Web"], ["mifx-app", "MIFX App"]];
+
+// ---- Download page
+{
+  const DN = { "About Us": "Tentang Perusahaan", "Terms of Service": "Syarat & Ketentuan", "Privacy Policy": "Kebijakan Privasi", "AML Policy": "Kebijakan AML" };
+  const FN = { "About Us": "Tentang-Perusahaan", "Terms of Service": "Syarat-dan-Ketentuan", "Privacy Policy": "Kebijakan-Privasi", "AML Policy": "Kebijakan-AML" };
+  const P = PANEN, pw = l => (P.downloads.find(a => a.l.startsWith(l)) || {}).h;
+  const panenRows = {
+    "About Us": [{ t: "word", l: "Word ringkasan", h: "downloads/panen/Panen-Tentang-Perusahaan-ringkasan.docx" }, { t: "link", l: "Link resmi", h: P.docs["About Us"].link }],
+    "Terms of Service": [{ t: "word", l: "Word ringkasan", h: pw("S&K") }, { t: "link", l: "Link resmi", h: P.docs["Terms of Service"].link }],
+    "Privacy Policy": [{ t: "word", l: "Word revisi", h: pw("Kebijakan Privasi") }, { t: "link", l: "Link resmi", h: P.docs["Privacy Policy"].link }],
+    "AML Policy": [{ t: "word", l: "Word revisi", h: pw("Kebijakan AML") }]
+  };
+  const bRows = b => Object.fromEntries(Object.keys(DN).map(d => {
+    const x = b.docs[d], a = (x.actions || []).filter(z => !z.h.startsWith("#"));
+    const hasW = a.some(z => z.t === "word");
+    return [d, (hasW ? [] : [{ t: "word", l: "Word ringkasan", h: `downloads/${b.id}/${b.name}-${FN[d]}-ringkasan.docx` }]).concat(a)];
+  }));
+  const cols = [["panen", "Panen (klien)", panenRows]].concat(BROKERS.map(b => [b.id, b.name, bRows(b)]));
+  let t = `<h2>Download dokumen</h2><p class="sub2">Semua Word bisa diedit. "Versi edit" dan "ringkasan" ditulis ulang dari dokumen resmi, bukan salinan; "revisi" adalah usulan dokumen untuk Panen.</p>
+    <div class="acts" style="margin:6px 0 18px"><a class="act act-pdf" href="downloads/Competitor-Analysis.pdf" download>📄 Laporan lengkap (PDF)</a><a class="act act-word" href="downloads/Competitor-Analysis.docx" download>⬇ Laporan lengkap (Word)</a></div>
+    <div class="dl-wrap"><table class="dl"><tr><th>Dokumen</th>${cols.map(([id, n]) => `<th><img class="thl" src="assets/logos/${id}.png" alt="${esc(n)}"></th>`).join("")}</tr>`;
+  Object.keys(DN).forEach(d => {
+    t += `<tr><td class="dl-doc">${esc(DN[d])}</td>${cols.map(([, , r]) => `<td><div class="acts">${acts(r[d].filter(a => a.h))}</div></td>`).join("")}</tr>`;
+  });
+  document.getElementById("download").innerHTML = t + `</table></div>`;
+}
+const VIEWS = [["home", "Ringkasan"], ["compare", "Panen vs Kompetitor"], ["todo", "Tindak lanjut"], ["download", "Download"], ["finex-web", "Finex Web"], ["finex-app", "Finex App"], ["mifx-web", "MIFX Web"], ["mifx-app", "MIFX App"]];
 nav.innerHTML = VIEWS.map(([v, l]) => `<a href="#${v}" data-view="${v}">${esc(l)}</a>`).join("");
 document.body.insertAdjacentHTML("beforeend", `<div id="fab"><div id="fab-menu" hidden>${VIEWS.map(([v, l]) => `<a href="#${v}" data-view="${v}">${esc(l)}</a>`).join("")}</div>
   <button type="button" id="fab-btn" aria-label="Pindah halaman">☰ <span>Halaman</span></button></div>`);
