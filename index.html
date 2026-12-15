@@ -17,7 +17,7 @@
   .sub{opacity:.85;margin:0}
   .update{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);border-radius:999px;
           padding:5px 14px;font-size:13px}
-  nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+  nav{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
   nav .wrap{display:flex;gap:18px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
   nav a{color:var(--navy);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
   section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:22px 0}
@@ -2836,7 +2836,11 @@ addEventListener("hashchange", route); route();
     if (k.length < 2) { res.hidden = true; return; }
     const norm = t => t.toLowerCase().replace(/\s+/g, " ").replace(/×/g, "x").replace(/ x /g, "x");
     const kk = norm(k).replace(/ x /g, "x");
-    const hits = items().filter(el => norm(el.textContent).replace(/ /g, "").includes(kk.replace(/ /g, ""))).slice(0, 40);
+    const seen = new Set();
+    const hits = items().filter(el => norm(el.textContent).replace(/ /g, "").includes(kk.replace(/ /g, ""))).filter(el => {
+      const key = el.closest("[data-v]").dataset.v + "|" + el.textContent.trim().replace(/\s+/g, " ").replace(/^✓/, "");
+      if (seen.has(key)) return false; seen.add(key); return true;
+    }).slice(0, 40);
     res.innerHTML = hits.length ? hits.map((el, i) => { const v = el.closest("[data-v]").dataset.v.split(" ")[0]; const t = el.textContent.trim().replace(/\s+/g, " ");
       return `<button type="button" data-i="${i}"><span class="qv">${esc(label[v] || v)}</span>${esc(t.length > 140 ? t.slice(0, 140) + "…" : t)}</button>`; }).join("") : `<div class="qnone">Tidak ditemukan.</div>`;
     res._hits = hits; res.hidden = false;
@@ -2850,6 +2854,7 @@ addEventListener("hashchange", route); route();
     setTimeout(() => { el.scrollIntoView({ block: "center" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2200); }, 80);
   });
   document.addEventListener("click", e => { if (!box.contains(e.target)) res.hidden = true; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") res.hidden = true; });
 }
 
 
@@ -2861,7 +2866,7 @@ document.addEventListener("click", e => {
   else if (lb.contains(e.target)) lb.style.display = "none";
 });
 </script>
-<script src="data/sbs.js?v=20261215135354"></script>
-<script src="app-extra.js?v=20261215135354"></script>
+<script src="data/sbs.js?v=20261215153226"></script>
+<script src="app-extra.js?v=20261215153226"></script>
 </body>
 </html>
