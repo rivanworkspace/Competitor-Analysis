@@ -97,6 +97,21 @@
   .tag-app{background:#5fd3c8;color:#062b28}
   .tscroll{overflow-x:auto} table.sum tr.sub th{background:#2b3a50;font-size:12.5px;font-weight:600}
   .nav-app{opacity:.85}
+  .pn-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .pn-head img{width:150px;height:auto;border-radius:8px;background:#fff}
+  .pn-head h2{margin:0}
+  .pn-acts{margin:10px 0}
+  .pn-legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+  .pc{display:inline-block;border-radius:6px;padding:3px 8px;font-size:12.5px;font-weight:600}
+  table.cmp{font-size:12.5px;table-layout:fixed;width:100%;min-width:760px} table.cmp td{vertical-align:top;line-height:1.42;word-wrap:break-word}
+  table.cmp th:nth-child(1){width:11%} table.cmp th:nth-child(6){width:17%}
+  .pc-ok{background:#E8F5E9;color:#1B5E20} .pc-blue{background:#DCEBFF;color:#0D3F8F;box-shadow:inset 3px 0 0 #1F5FAF}
+  .pc-yellow{background:#FFF3B0;color:#5C4400;box-shadow:inset 3px 0 0 #D4A800} .pc-no{background:#FDECEA;color:#9E2A1C}
+  .pc-na{background:#F2F4F7;color:#5b6573}
+  table.cmp td.diff{font-weight:600;color:#1d2430;background:#fafbfc}
+  .pn-ph{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+  .nav-panen{font-weight:700;color:#B12418!important}
+
   .shots.app{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
   .appref{background:#F0FAF8;border:1px solid #9ED9D3;border-radius:10px;padding:10px 12px;margin:4px 0 10px;font-size:14px;color:#24433F}
   .appref.nf{background:#F6F7F9;border-color:#D5DAE1;color:#4a5563}
@@ -142,6 +157,9 @@
     .ver{border:none;padding:0}
     .act{font-size:10px;padding:2px 7px}
     .appdoc{break-inside:avoid}
+    #panen{break-before:page}
+    table.cmp{min-width:0;font-size:9.5px}
+    .tscroll{overflow:visible}
     .ex-head{flex-wrap:wrap}
     .pts li,.related li{line-height:1.45;margin:3px 0}
     .example,.related,.scope,table,figure,.ex-card{break-inside:avoid}
@@ -181,6 +199,455 @@
   ================================================================
 -->
 <script>
+const PANEN = {
+ "name": "Panen Kapital Berjangka",
+ "company": "PT Panen Kapital Berjangka (klien kami)",
+ "license": "13/BAPPEBTI/SI/03/2008",
+ "website": "https://panenkapitalberjangka.co.id/",
+ "checked": "15 Desember 2026 · website panenkapitalberjangka.co.id, Client Area cabinet.panenkapitalberjangka.co.id, dan prototype aplikasi buatan kami",
+ "actions": [
+  {
+   "t": "word",
+   "l": "Kebijakan Privasi (usulan)",
+   "h": "downloads/panen/Panen-Kebijakan-Privasi-usulan.docx"
+  },
+  {
+   "t": "word",
+   "l": "Kebijakan APU-PPT (usulan)",
+   "h": "downloads/panen/Panen-Kebijakan-APU-PPT-usulan.docx"
+  },
+  {
+   "t": "word",
+   "l": "S&K (ringkasan 28 bagian)",
+   "h": "downloads/panen/Panen-Syarat-dan-Ketentuan-ringkasan.docx"
+  },
+  {
+   "t": "img",
+   "l": "Prototype aplikasi",
+   "h": "https://claude.ai/artifact/5Kjo263CzXqoAn2rz11pth"
+  },
+  {
+   "t": "link",
+   "l": "S&K resmi (Client Area)",
+   "h": "https://cabinet.panenkapitalberjangka.co.id/terms"
+  },
+  {
+   "t": "link",
+   "l": "Kebijakan Privasi (Client Area)",
+   "h": "https://cabinet.panenkapitalberjangka.co.id/privacy-policy"
+  },
+  {
+   "t": "link",
+   "l": "Legalitas",
+   "h": "https://panenkapitalberjangka.co.id/page/legalitas"
+  },
+  {
+   "t": "link",
+   "l": "Pengaduan nasabah",
+   "h": "https://panenkapitalberjangka.co.id/pengaduan"
+  }
+ ],
+ "rows": [
+  [
+   "About Us / profil",
+   [
+    "ok",
+    "Halaman Latar Belakang (berdiri 2008), Legalitas (izin, BBJ, KBI, Aspebtindo, ISO 27001, rekening terpisah), Visi Misi."
+   ],
+   [
+    "ok",
+    "Identitas dan semua nomor izin dimasukkan ke pembuka Kebijakan Privasi dan layar login aplikasi."
+   ],
+   [
+    "no",
+    "Tidak ada halaman About; info di beranda."
+   ],
+   [
+    "ok",
+    "Halaman /about-us lengkap, termasuk nama Direktur Kepatuhan."
+   ],
+   "Panen belum mencantumkan susunan direksi dan Direktur Kepatuhan; MIFX mencantumkan."
+  ],
+  [
+   "S&K: halaman",
+   [
+    "blue",
+    "Client Area /terms lengkap 28 bagian, tapi website /terms-and-conditions masih teks template \"Term Heading\"."
+   ],
+   [
+    "ok",
+    "7 poin wajib tahu + 28 bagian dalam 5 kelompok + tautan ke teks resmi."
+   ],
+   [
+    "ok",
+    "PDF Trading Rules + Pernyataan Menerima Kondisi Default (aplikasi)."
+   ],
+   [
+    "no",
+    "Hanya pop-up saat buka akun live."
+   ],
+   "Panen paling lengkap di Client Area, tapi halaman S&K di website utama kosong."
+  ],
+  [
+   "S&K: isi yang perlu diperbaiki",
+   [
+    "blue",
+    "Bagian 27 masih berisi \"ganti link ke halaman panen...\" dan menyebut VIDA padahal penyedianya Privy. Rekening Panin USD di S&K 1006.007.386, di halaman Legalitas 1006001386."
+   ],
+   [
+    "yellow",
+    "[TAUTAN DAFTAR MITRA] menunggu halaman mitra dari Panen."
+   ],
+   [
+    "na",
+    "Tidak ditemukan masalah serupa."
+   ],
+   [
+    "na",
+    "Tidak ditemukan masalah serupa."
+   ],
+   "Hanya Panen yang masih punya teks template di dokumen resmi."
+  ],
+  [
+   "Kebijakan Privasi: halaman",
+   [
+    "blue",
+    "Client Area /privacy-policy ada, tapi website /privacy-policy masih teks template \"Privacy Heading / Privacy Content\"."
+   ],
+   [
+    "ok",
+    "12 bagian (dasar hukum, data, tujuan, penerima, peraturan, hak, simpan, kebocoran, kontak)."
+   ],
+   [
+    "ok",
+    "15 bagian, terakhir diperbarui April 2026, dibuka dari menu Dokumen legal."
+   ],
+   [
+    "ok",
+    "Halaman khusus, tapi tidak ditautkan di website."
+   ],
+   "Finex paling lengkap; usulan Panen menyamai Finex."
+  ],
+  [
+   "Tanggal berlaku / revisi",
+   [
+    "blue",
+    "Tidak ada tanggal."
+   ],
+   [
+    "yellow",
+    "[TANGGAL] berlaku perlu diisi Panen."
+   ],
+   [
+    "ok",
+    "\"Terakhir Diperbarui: April 2026\"."
+   ],
+   [
+    "na",
+    "Tidak tercatat dalam pengecekan."
+   ],
+   "Finex satu-satunya yang mencantumkan tanggal."
+  ],
+  [
+   "Hak subjek data",
+   [
+    "blue",
+    "Tidak ada daftar hak nasabah (UU PDP)."
+   ],
+   [
+    "ok",
+    "7 hak sesuai UU 27/2022, dijawab maks. 3 x 24 jam."
+   ],
+   [
+    "ok",
+    "8 hak, diajukan lewat support@finex.co.id."
+   ],
+   [
+    "na",
+    "Tidak tercatat dalam pengecekan."
+   ],
+   "Wajib menurut UU PDP; Panen perlu menambahkan."
+  ],
+  [
+   "Laporan kebocoran data",
+   [
+    "blue",
+    "Tidak disebut."
+   ],
+   [
+    "ok",
+    "Pemberitahuan maks. 3 x 24 jam."
+   ],
+   [
+    "ok",
+    "Maks. 3 x 24 jam."
+   ],
+   [
+    "na",
+    "Tidak tercatat dalam pengecekan."
+   ],
+   "Panen perlu menambahkan sesuai UU PDP."
+  ],
+  [
+   "Masa simpan data",
+   [
+    "blue",
+    "Disebut umum (selama diperlukan / sesuai hukum), tanpa jangka waktu."
+   ],
+   [
+    "ok",
+    "Minimal 5 tahun setelah hubungan usaha berakhir (Perka Bappebti 8/2017)."
+   ],
+   [
+    "ok",
+    "Sesuai aturan keuangan dan anti pencucian uang, tanpa angka."
+   ],
+   [
+    "na",
+    "Tidak tercatat dalam pengecekan."
+   ],
+   "Usulan Panen satu-satunya yang menyebut angka."
+  ],
+  [
+   "Kontak privasi",
+   [
+    "blue",
+    "Tidak ada kontak di Kebijakan Privasi; website hanya cso@panenkapitalberjangka.co.id."
+   ],
+   [
+    "blue",
+    "Diisi cso@panenkapitalberjangka.co.id sementara; ganti bila ada email khusus Petugas Pelindungan Data."
+   ],
+   [
+    "ok",
+    "support@finex.co.id."
+   ],
+   [
+    "na",
+    "Tidak tercatat dalam pengecekan."
+   ],
+   "Perlu email/petugas khusus data pribadi."
+  ],
+  [
+   "Kebijakan AML / APU-PPT",
+   [
+    "blue",
+    "Tidak ada, dan tidak disebut di Kebijakan Privasi maupun S&K."
+   ],
+   [
+    "yellow",
+    "Dokumen APU-PPT 13 bagian (KYC, CDD, CDD Standar, PEP, EDD, PPATK). Nama Direktur Kepatuhan [NAMA] perlu diisi."
+   ],
+   [
+    "no",
+    "Tidak ada; hanya disebut di Kebijakan Privasi bag. 3 & 10."
+   ],
+   [
+    "no",
+    "Tidak ada; artikel PEP di Support Center dan pernyataan PBK.CDDS.09."
+   ],
+   "Kalau diterbitkan, Panen jadi satu-satunya yang punya kebijakan AML."
+  ],
+  [
+   "Panduan CDD Standar",
+   [
+    "blue",
+    "Tidak ada."
+   ],
+   [
+    "ok",
+    "Panduan CDD di aplikasi: batas Rp10 juta, Rp25 juta, cek cepat, 5 contoh kasus."
+   ],
+   [
+    "ok",
+    "Help Center: verifikasi tambahan CDD Standar."
+   ],
+   [
+    "ok",
+    "Support Center: persyaratan akun live."
+   ],
+   "Batas sama di semua broker: Rp10 juta (setoran) / Rp25 juta (ekuitas)."
+  ],
+  [
+   "Pengaduan nasabah",
+   [
+    "ok",
+    "Halaman /pengaduan: berjenjang (perusahaan, bursa, BAKTI/PN), link Bappebti, selesai maks. 21 hari kerja."
+   ],
+   [
+    "ok",
+    "Disebut juga di Kebijakan Privasi usulan."
+   ],
+   [
+    "ok",
+    "Email pengaduannasabah@finex.co.id + link Bappebti di footer."
+   ],
+   [
+    "na",
+    "Tidak tercatat dalam pengecekan."
+   ],
+   "Panen sudah baik di sini."
+  ],
+  [
+   "Halaman kontak website",
+   [
+    "blue",
+    "/page/kontak menampilkan error PHP (Trying to access array offset)."
+   ],
+   [
+    "na",
+    "Di luar dokumen legal; perlu diperbaiki tim web."
+   ],
+   [
+    "ok",
+    "Footer: WhatsApp, telepon, email."
+   ],
+   [
+    "na",
+    "Tidak dicek."
+   ],
+   "Bug teknis di website Panen."
+  ],
+  [
+   "Dokumen legal di aplikasi",
+   [
+    "na",
+    "Aplikasi Panen belum ada (baru prototype)."
+   ],
+   [
+    "ok",
+    "Prototype: menu Dokumen legal (S&K, Privasi, AML, CDD) + centang wajib saat daftar."
+   ],
+   [
+    "ok",
+    "Menu Dokumen legal (membuka web)."
+   ],
+   [
+    "no",
+    "Tidak ada menu; hanya di alur pendaftaran."
+   ],
+   "Prototype Panen paling lengkap di aplikasi."
+  ],
+  [
+   "Rekening terpisah",
+   [
+    "blue",
+    "BCA & Panin (IDR/USD) di S&K bag. 20 dan Legalitas, tapi nomor Panin USD berbeda di dua halaman."
+   ],
+   [
+    "ok",
+    "Nomor dari S&K dipakai di layar Deposit prototype."
+   ],
+   [
+    "ok",
+    "Disebut di Trading Rules."
+   ],
+   [
+    "ok",
+    "Disebut di pop-up S&K."
+   ],
+   "Samakan nomor Panin USD."
+  ]
+ ],
+ "issues": [
+  [
+   "web_privacy_placeholder.jpg",
+   "Website /privacy-policy masih teks template \"Privacy Heading\" dan \"Privacy Content\".",
+   "https://panenkapitalberjangka.co.id/privacy-policy"
+  ],
+  [
+   "web_terms_placeholder.jpg",
+   "Website /terms-and-conditions masih teks template \"Term Heading\".",
+   "https://panenkapitalberjangka.co.id/terms-and-conditions"
+  ],
+  [
+   "cabinet_terms_27.jpg",
+   "S&K bagian 27: teks \"ganti link ke halaman panen...\" dan penyebutan VIDA (penyedia sertifikat elektronik Panen adalah Privy).",
+   "https://cabinet.panenkapitalberjangka.co.id/terms"
+  ],
+  [
+   "web_legalitas.jpg",
+   "Legalitas: rekening Panin USD 1006001386, sedangkan S&K bagian 20 menulis 1006.007.386.",
+   "https://panenkapitalberjangka.co.id/page/legalitas"
+  ],
+  [
+   "cabinet_terms_20.jpg",
+   "S&K bagian 20: rekening terpisah, alamat, telepon, email cso@panenkapitalberjangka.co.id.",
+   "https://cabinet.panenkapitalberjangka.co.id/terms"
+  ],
+  [
+   "web_kontak_error.jpg",
+   "Halaman /page/kontak menampilkan error PHP.",
+   "https://panenkapitalberjangka.co.id/page/kontak"
+  ],
+  [
+   "web_pengaduan.jpg",
+   "Halaman Pengaduan Nasabah sudah lengkap (contoh yang sudah baik).",
+   "https://panenkapitalberjangka.co.id/pengaduan"
+  ]
+ ],
+ "placeholders": [
+  [
+   "yellow",
+   "[TANGGAL] berlaku Kebijakan Privasi dan APU-PPT"
+  ],
+  [
+   "yellow",
+   "[NAMA] Direktur Kepatuhan (tidak ditemukan di website Panen maupun halaman Bappebti)"
+  ],
+  [
+   "yellow",
+   "[TAUTAN DAFTAR MITRA] untuk S&K bagian 27 dan Kebijakan Privasi"
+  ],
+  [
+   "blue",
+   "Email privasi/kepatuhan: sementara cso@panenkapitalberjangka.co.id (dari website)"
+  ],
+  [
+   "blue",
+   "Nomor rekening Panin USD: 1006.007.386 (S&K) vs 1006001386 (Legalitas)"
+  ]
+ ],
+ "filled": [
+  "Tahun berdiri 2008 (halaman Latar Belakang).",
+  "Izin Bappebti, BBJ, KBI, Aspebtindo 1788/ASPEBTINDO/ANG-B/12/2024, ISO 27001 SOA No. 001/001/FRM/COMP/PKB (halaman Legalitas).",
+  "Alamat lengkap Panen Tower Lt. 5, Jl. Patal Senayan No. 31, Grogol Utara, Kebayoran Lama, Jakarta Selatan 12210 (S&K bagian 20 + website).",
+  "Email cso@panenkapitalberjangka.co.id dan telepon 021 21684233 (website + S&K bagian 20).",
+  "Rekening terpisah BCA dan Panin (S&K bagian 20).",
+  "Alur pengaduan berjenjang dan pengaduan.bappebti.go.id (halaman Pengaduan)."
+ ],
+ "app": [
+  [
+   "app_01_login.jpg",
+   "Login + nomor izin"
+  ],
+  [
+   "app_09_legal.jpg",
+   "Menu Dokumen legal"
+  ],
+  [
+   "app_10_terms.jpg",
+   "S&K ringkas + 28 bagian"
+  ],
+  [
+   "app_11_privasi.jpg",
+   "Kebijakan Privasi usulan"
+  ],
+  [
+   "app_12_aml.jpg",
+   "AML & KYC usulan"
+  ],
+  [
+   "app_13_cddguide.jpg",
+   "Panduan CDD"
+  ],
+  [
+   "app_07_cdd.jpg",
+   "Upload CDD Standar"
+  ]
+ ]
+};
+
 const LAST_UPDATE = "15 Desember 2026";
 
 // Cakupan pengecekan. Ubah teks ini kalau versi aplikasi (app) sudah dicek.
@@ -2175,14 +2642,15 @@ const FINDINGS = [
   "Finex: About Us dan ToS tidak punya halaman khusus (ToS berupa PDF Trading Rules).",
   "Aplikasi Finex punya menu Dokumen legal (membuka Kebijakan Privasi 15 bagian dan PDF Pernyataan Menerima Kondisi Default); aplikasi MIFX tidak punya menu dokumen legal.",
   "MIFX: ToS hanya pop-up di formulir Buka Akun Live; Kebijakan Privasi punya halaman khusus tapi tidak ditautkan di website (ditemukan lewat App Store).",
-  "Keduanya berizin BAPPEBTI dan menyimpan dana nasabah di rekening terpisah yang diawasi lembaga kliring."
+  "Keduanya berizin BAPPEBTI dan menyimpan dana nasabah di rekening terpisah yang diawasi lembaga kliring.",
+  "Panen (klien): S&K di Client Area paling lengkap (28 bagian), tapi halaman S&K dan Kebijakan Privasi di website utama masih teks template, Kebijakan Privasi belum punya hak nasabah, tanggal, dan kontak, dan belum ada kebijakan AML. Detail di bagian Panen vs Kompetitor."
 ];
 </script>
 
 <header>
   <div class="wrap">
     <h1>Competitor Analysis</h1>
-    <p class="sub">Dokumen legal broker di website dan aplikasi: About Us, Terms of Service, Privacy Policy, AML Policy</p>
+    <p class="sub">Dokumen legal broker di website dan aplikasi: About Us, Terms of Service, Privacy Policy, AML Policy · Finex, MIFX, dan Panen (klien)</p>
     <span class="update" id="lastUpdate"></span><span class="tag">🌐 Versi Web</span><span class="tag tag-app">📱 Versi Aplikasi</span>
     <div class="dl">
       <a class="btn" href="downloads/Competitor-Analysis.pdf" download>⬇ Download PDF</a>
@@ -2200,6 +2668,7 @@ const FINDINGS = [
     <h3>Temuan utama</h3>
     <ul id="findings"></ul>
   </section>
+  <section id="panen"></section>
 </main>
 
 <footer class="wrap">Sumber: website resmi dan aplikasi masing-masing broker. Last update: <span id="lastUpdate2"></span></footer>
@@ -2283,6 +2752,30 @@ for (const b of BROKERS) {
       ${A.note ? `<p class="note">🔒 ${esc(A.note)}</p>` : ""}</div>`;
   }
   main.insertAdjacentHTML("beforeend", h + "</section>");
+}
+
+
+{
+  const Pn = PANEN, CL = { ok: "pc-ok", blue: "pc-blue", yellow: "pc-yellow", no: "pc-no", na: "pc-na" };
+  nav.insertAdjacentHTML("beforeend", `<a class="nav-panen" href="#panen">Panen vs Kompetitor</a>`);
+  const actsP = Pn.actions.map(a => `<a class="act ${ACT[a.t][1]}" href="${a.h}" ${a.t === "word" ? "download" : 'target="_blank" rel="noopener"'}>${ACT[a.t][0]} ${esc(a.l)}</a>`).join("");
+  let h = `<div class="pn-head"><img src="assets/panen/logo.jpg" alt="Panen Kapital Berjangka"><div><h2>Panen vs Finex vs MIFX</h2>
+    <div class="meta"><span>${esc(Pn.company)}</span><span>Izin: <b>${esc(Pn.license)}</b></span></div></div></div>
+    <div class="loc">Dicek: ${esc(Pn.checked)}</div>
+    <div class="acts pn-acts">${actsP}</div>
+    <div class="legend pn-legend"><span class="pc pc-blue">Biru = perlu diganti/diperbaiki di Panen</span><span class="pc pc-yellow">Kuning = placeholder, perlu diisi Panen</span><span class="pc pc-ok">Hijau = sudah baik</span><span class="pc pc-no">Merah = tidak ada</span><span class="pc pc-na">Abu = tidak tercatat / tidak berlaku</span></div>
+    <div class="tscroll"><table class="cmp"><tr><th>Aspek</th><th>Panen sekarang</th><th>Panen usulan kami</th><th>Finex</th><th>MIFX</th><th>Beda utama</th></tr>
+    ${Pn.rows.map(r => `<tr><td><b>${esc(r[0])}</b></td>${r.slice(1, 5).map(c => `<td class="${CL[c[0]]}">${esc(c[1])}</td>`).join("")}<td class="diff">${esc(r[5])}</td></tr>`).join("")}</table></div>
+    <h3>Placeholder & data yang perlu dikonfirmasi</h3>
+    <ul class="pn-ph">${Pn.placeholders.map(([c, t]) => `<li><span class="pc ${CL[c]}">${esc(t)}</span></li>`).join("")}</ul>
+    <h3>Sudah dilengkapi dari website & dokumen Panen</h3>
+    <ul class="pts">${Pn.filled.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+    <h3>Bukti dari website Panen</h3>
+    <div class="shots">${Pn.issues.map(([f, c, u]) => `<figure><img src="assets/panen/${f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)} <a class="src" href="${u}" target="_blank" rel="noopener">${shortUrl(u)} ↗</a></figcaption></figure>`).join("")}</div>
+    <h3>Prototype aplikasi Panen (buatan kami)</h3>
+    <p class="note">Bisa dibuka di HP: <a href="https://claude.ai/artifact/5Kjo263CzXqoAn2rz11pth" target="_blank" rel="noopener">https://claude.ai/artifact/5Kjo263CzXqoAn2rz11pth</a></p>
+    <div class="shots app">${Pn.app.map(([f, c]) => `<figure><img src="assets/panen/${f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>`;
+  document.getElementById("panen").innerHTML = h;
 }
 
 const lb = document.getElementById("lightbox");
