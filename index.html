@@ -112,6 +112,7 @@
   .pn-ph{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
   .nav-panen{font-weight:700;color:#B12418!important}
   [hidden]{display:none!important}
+  [data-v],.steps{scroll-margin-top:120px}
   nav a.on{background:var(--navy);color:#fff!important;border-radius:999px}
   #nav{display:flex;flex-wrap:wrap;gap:4px}
   #nav a{padding:6px 12px}
@@ -136,6 +137,31 @@
   .cc ul{margin:6px 0 8px;padding-left:18px} .cc li{margin:4px 0;line-height:1.45}
   .cc-h{font-weight:800;font-size:15.5px;margin-bottom:4px}
   .cc-panen{border-top:4px solid #B12418} .cc-rev{border-top:4px solid #2E7D32;background:#F7FCF7}
+
+  .scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+  .sc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+  .sc-h{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px}
+  .bar{height:8px;background:#EEF1F5;border-radius:99px;overflow:hidden} .bar i{display:block;height:100%;background:#2E7D32;border-radius:99px}
+  .bar.big{height:10px;flex:1;min-width:160px}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:6px 0 10px}
+  .only{font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center;cursor:pointer}
+  .only input{width:18px;height:18px}
+  button.act{cursor:pointer;font-family:inherit}
+  table.cmp.only-need tr:not(.need):not(.grp), table.cmp.only-need tr.grp:not(.has-need){display:none}
+  .todo-sum{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700}
+  .st-no{background:#FDECEA;color:#9E2A1C} .st-part{background:#FFF4E0;color:#8A5200} .st-ok{background:#E8F5E9;color:#1B5E20}
+  table.todo{font-size:14px} table.todo td{vertical-align:top}
+  .pr{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px} .pr-tinggi{background:#FDECEA;color:#9E2A1C} .pr-sedang{background:#FFF4E0;color:#8A5200} .pr-rendah{background:#EEF1F5;color:#4a5563}
+  .ph{background:#FFF3B0;color:#5C4400;border-radius:4px;padding:1px 6px;font-size:12px;font-weight:700}
+  table.log{font-size:14px;width:100%} table.log td{border:none;border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top} table.log td.d{white-space:nowrap;color:#5b6573;width:110px}
+  .search{max-width:1100px;margin:0 auto;padding:8px 20px 0;position:relative}
+  .search input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:15px inherit;background:#fff}
+  #qres{position:absolute;left:20px;right:20px;top:52px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.16);max-height:60vh;overflow:auto;z-index:70;padding:6px}
+  #qres button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:8px;font:14px/1.4 inherit;color:#1d2430;cursor:pointer}
+  #qres button:hover{background:#f1f4f8} .qv{display:inline-block;font-size:11.5px;font-weight:700;background:#E8F0FD;color:#1A4C9C;border-radius:6px;padding:1px 7px;margin-right:8px}
+  .qnone{padding:10px;color:#5b6573}
+  .flash{outline:3px solid #F5B400;outline-offset:2px;background:#FFF8D6!important;transition:background .3s}
   .cc-st{display:flex;flex-direction:column;gap:4px;font-size:12px;margin:2px 0 4px} .cc-st small{display:inline-block;width:30px;color:#5b6573;font-weight:700}
 
 
@@ -185,7 +211,8 @@
     .act{font-size:10px;padding:2px 7px}
     .appdoc{break-inside:avoid}
     #panen,#compare{break-before:page}
-    #fab{display:none!important}
+    #fab,.search,.tools{display:none!important}
+    #todo{break-before:page}
     #compare .tabpane[hidden]{display:block!important}
     table.cmp{min-width:0;font-size:9.5px}
     .tscroll{overflow:visible}
@@ -228,7 +255,140 @@
   ================================================================
 -->
 <script>
-const PANEN = {"company": "PT Panen Kapital Berjangka", "license": "13/BAPPEBTI/SI/03/2008", "downloads": [{"t": "word", "l": "Kebijakan Privasi (revisi)", "h": "downloads/panen/Panen-Kebijakan-Privasi-usulan.docx"}, {"t": "word", "l": "Kebijakan AML (revisi)", "h": "downloads/panen/Panen-Kebijakan-APU-PPT-usulan.docx"}, {"t": "word", "l": "S&K (ringkasan 28 bagian)", "h": "downloads/panen/Panen-Syarat-dan-Ketentuan-ringkasan.docx"}, {"t": "link", "l": "S&K resmi", "h": "https://cabinet.panenkapitalberjangka.co.id/terms"}, {"t": "link", "l": "Privasi resmi", "h": "https://cabinet.panenkapitalberjangka.co.id/privacy-policy"}], "matrix": [["About Us", "Halaman profil", ["ok", "Latar Belakang, Legalitas, Visi Misi"], ["ok", "Sama"], ["no", "Hanya beranda"], ["ok", "/about-us"]], ["About Us", "Susunan direksi", ["blue", "Tidak dicantumkan"], ["yellow", "[NAMA] Direktur Kepatuhan"], ["no", "Tidak ada"], ["ok", "Ada, termasuk Kepatuhan"]], ["S&K", "Halaman S&K", ["blue", "Client Area ada; website masih template"], ["ok", "Ringkasan + 28 bagian"], ["ok", "PDF Trading Rules"], ["no", "Pop-up saja"]], ["S&K", "Teks template / salah", ["blue", "Bag. 27: \"ganti link…\" + VIDA"], ["yellow", "[TAUTAN DAFTAR MITRA]"], ["ok", "Tidak ada"], ["ok", "Tidak ada"]], ["S&K", "Rekening terpisah", ["blue", "Panin USD beda di 2 halaman"], ["blue", "Samakan nomor"], ["ok", "Ada"], ["ok", "Ada"]], ["Privasi", "Halaman Privasi", ["blue", "Client Area ada; website masih template"], ["ok", "12 bagian"], ["ok", "15 bagian"], ["ok", "Ada, tidak ditautkan"]], ["Privasi", "Tanggal berlaku", ["blue", "Tidak ada"], ["yellow", "[TANGGAL]"], ["ok", "April 2026"], ["na", "–"]], ["Privasi", "Hak nasabah (UU PDP)", ["blue", "Tidak ada"], ["ok", "7 hak"], ["ok", "8 hak"], ["na", "–"]], ["Privasi", "Laporan kebocoran 3x24 jam", ["blue", "Tidak ada"], ["ok", "Ada"], ["ok", "Ada"], ["na", "–"]], ["Privasi", "Masa simpan", ["blue", "Umum, tanpa angka"], ["ok", "Min. 5 tahun"], ["ok", "Sesuai aturan AML"], ["na", "–"]], ["Privasi", "Kontak privasi", ["blue", "Tidak ada"], ["blue", "cso@ (sementara)"], ["ok", "support@finex.co.id"], ["na", "–"]], ["AML", "Kebijakan AML", ["blue", "Tidak ada"], ["ok", "Ada, 13 bagian"], ["no", "Tidak ada"], ["no", "Tidak ada"]], ["AML", "Disebut di Privasi", ["blue", "Tidak"], ["ok", "Ya"], ["ok", "Bag. 3 & 10"], ["no", "Tidak"]], ["AML", "PEP & EDD", ["blue", "Tidak ada"], ["ok", "Ada"], ["no", "Tidak ada"], ["ok", "Artikel PEP"]], ["AML", "Panduan CDD Standar", ["blue", "Tidak ada"], ["ok", "Rp10 jt / Rp25 jt"], ["ok", "Help Center"], ["ok", "Support Center"]], ["Lainnya", "Pengaduan nasabah", ["ok", "Halaman /pengaduan"], ["ok", "Sama"], ["ok", "Email + Bappebti"], ["na", "–"]], ["Lainnya", "Halaman kontak", ["blue", "Error PHP"], ["blue", "Perbaiki"], ["ok", "Footer"], ["na", "–"]], ["Lainnya", "Menu legal di aplikasi", ["na", "Belum ada aplikasi"], ["ok", "Menu Dokumen legal"], ["ok", "Dokumen legal"], ["no", "Tidak ada"]]], "docs": {"About Us": {"now": ["Latar Belakang: berdiri 2008", "Legalitas: izin Bappebti, BBJ, KBI, Aspebtindo, ISO 27001", "Rekening terpisah BCA & Panin"], "rev": ["Identitas + semua izin di pembuka dokumen", "Tambah susunan direksi & Direktur Kepatuhan"], "link": "https://panenkapitalberjangka.co.id/page/legalitas"}, "Terms of Service": {"now": ["Client Area: 28 bagian lengkap", "Website /terms-and-conditions: teks template", "Bag. 27 masih \"ganti link…\" + sebut VIDA"], "rev": ["7 poin wajib tahu", "28 bagian dalam 5 kelompok", "Tautan ke teks resmi"], "link": "https://cabinet.panenkapitalberjangka.co.id/terms"}, "Privacy Policy": {"now": ["Client Area: data, tujuan, penerima, simpan (umum)", "Tanpa hak nasabah, tanggal, kontak", "Website /privacy-policy: teks template"], "rev": ["12 bagian sesuai UU PDP", "7 hak nasabah, kebocoran 3x24 jam", "Simpan min. 5 tahun"], "link": "https://cabinet.panenkapitalberjangka.co.id/privacy-policy"}, "AML Policy": {"now": ["Tidak ada kebijakan AML", "Tidak disebut di Privasi / S&K", "Tidak ada panduan CDD"], "rev": ["Kebijakan AML 13 bagian", "KYC, CDD, CDD Standar, PEP, EDD, PPATK", "Batas Rp10 jt / Rp25 jt"], "link": null}}};
+// Tindak lanjut Panen: isi pic (nama), due (tanggal), status: "belum" | "proses" | "selesai"
+const TODO = [
+ {
+  "item": "Ganti teks template di halaman Kebijakan Privasi website (/privacy-policy) dengan Kebijakan Privasi revisi",
+  "doc": "Privasi",
+  "prio": "Tinggi",
+  "pic": "",
+  "due": "",
+  "status": "belum"
+ },
+ {
+  "item": "Ganti teks template di halaman S&K website (/terms-and-conditions) atau arahkan ke S&K resmi",
+  "doc": "S&K",
+  "prio": "Tinggi",
+  "pic": "",
+  "due": "",
+  "status": "belum"
+ },
+ {
+  "item": "S&K bagian 27: hapus \"ganti link…\", ganti VIDA menjadi Privy, isi tautan daftar mitra",
+  "doc": "S&K",
+  "prio": "Tinggi",
+  "pic": "",
+  "due": "",
+  "status": "belum"
+ },
+ {
+  "item": "Samakan nomor rekening Panin USD (S&K 1006.007.386 vs Legalitas 1006001386)",
+  "doc": "S&K",
+  "prio": "Tinggi",
+  "pic": "",
+  "due": "",
+  "status": "belum"
+ },
+ {
+  "item": "Terbitkan Kebijakan Privasi revisi (hak nasabah, kebocoran 3x24 jam, masa simpan, kontak, tanggal)",
+  "doc": "Privasi",
+  "prio": "Tinggi",
+  "pic": "",
+  "due": "",
+  "status": "belum"
+ },
+ {
+  "item": "Terbitkan Kebijakan AML revisi",
+  "doc": "AML",
+  "prio": "Sedang",
+  "pic": "",
+  "due": "",
+  "status": "belum"
+ },
+ {
+  "item": "Buat Panduan CDD Standar (batas Rp10 juta / Rp25 juta)",
+  "doc": "AML",
+  "prio": "Sedang",
+  "pic": "",
+  "due": "",
+  "status": "belum"
+ },
+ {
+  "item": "Isi nama Direktur Kepatuhan dan cantumkan susunan direksi",
+  "doc": "About Us",
+  "prio": "Sedang",
+  "pic": "",
+  "due": "",
+  "status": "belum"
+ },
+ {
+  "item": "Tentukan email Petugas Pelindungan Data Pribadi (pengganti cso@ sementara)",
+  "doc": "Privasi",
+  "prio": "Sedang",
+  "pic": "",
+  "due": "",
+  "status": "belum"
+ },
+ {
+  "item": "Isi tanggal berlaku semua dokumen",
+  "doc": "Semua",
+  "prio": "Sedang",
+  "pic": "",
+  "due": "",
+  "status": "belum"
+ },
+ {
+  "item": "Buat halaman daftar mitra (PSrE, bank, payment gateway)",
+  "doc": "S&K",
+  "prio": "Rendah",
+  "pic": "",
+  "due": "",
+  "status": "belum"
+ },
+ {
+  "item": "Perbaiki error PHP di halaman kontak (/page/kontak)",
+  "doc": "Lainnya",
+  "prio": "Rendah",
+  "pic": "",
+  "due": "",
+  "status": "belum"
+ }
+];
+// Riwayat perubahan: [tanggal, broker, perubahan, sumber]
+const CHANGELOG = [
+ [
+  "15 Des 2026",
+  "Panen",
+  "Dicek: halaman Privasi & S&K website masih template, S&K bag. 27 belum final, nomor Panin USD berbeda, halaman kontak error.",
+  "https://panenkapitalberjangka.co.id/"
+ ],
+ [
+  "15 Des 2026",
+  "Finex",
+  "Aplikasi Android dicek: menu Dokumen legal membuka Kebijakan Privasi 15 bagian dan PDF Kondisi Default.",
+  "https://finex.co.id/about/privacy-policy"
+ ],
+ [
+  "14 Des 2026",
+  "MIFX",
+  "Aplikasi iOS dicek: tidak ada menu dokumen legal; S&K dan pernyataan AML ada di alur pendaftaran (PBK.CDDS).",
+  "https://mifx.com/"
+ ],
+ [
+  "14 Des 2026",
+  "Finex, MIFX",
+  "Website dicek: About Us, S&K, Privasi, AML.",
+  "https://www.finex.co.id/"
+ ],
+ [
+  "Apr 2026",
+  "Finex",
+  "Kebijakan Privasi direvisi (\"Terakhir Diperbarui: April 2026\").",
+  "https://finex.co.id/about/privacy-policy"
+ ]
+];
+
+const PANEN = {"company": "PT Panen Kapital Berjangka", "license": "13/BAPPEBTI/SI/03/2008", "downloads": [{"t": "word", "l": "Kebijakan Privasi (revisi)", "h": "downloads/panen/Panen-Kebijakan-Privasi-usulan.docx"}, {"t": "word", "l": "Kebijakan AML (revisi)", "h": "downloads/panen/Panen-Kebijakan-APU-PPT-usulan.docx"}, {"t": "word", "l": "S&K (ringkasan 28 bagian)", "h": "downloads/panen/Panen-Syarat-dan-Ketentuan-ringkasan.docx"}, {"t": "link", "l": "S&K resmi", "h": "https://cabinet.panenkapitalberjangka.co.id/terms"}, {"t": "link", "l": "Privasi resmi", "h": "https://cabinet.panenkapitalberjangka.co.id/privacy-policy"}], "matrix": [["About Us", "Halaman profil", ["ok", "Latar Belakang, Legalitas, Visi Misi"], ["ok", "Sama"], ["no", "Hanya beranda"], ["ok", "/about-us"]], ["About Us", "Susunan direksi", ["blue", "Tidak dicantumkan"], ["yellow", "[NAMA] Direktur Kepatuhan"], ["no", "Tidak ada"], ["ok", "Ada, termasuk Kepatuhan"]], ["S&K", "Halaman S&K", ["blue", "Client Area ada; website masih template"], ["ok", "Ringkasan + 28 bagian"], ["ok", "PDF Trading Rules"], ["no", "Pop-up saja"]], ["S&K", "Teks template / salah", ["blue", "Bag. 27: \"ganti link…\" + VIDA"], ["yellow", "[TAUTAN DAFTAR MITRA]"], ["ok", "Tidak ada"], ["ok", "Tidak ada"]], ["S&K", "Rekening terpisah", ["blue", "Panin USD beda di 2 halaman"], ["blue", "Samakan nomor"], ["ok", "Ada"], ["ok", "Ada"]], ["Privasi", "Halaman Privasi", ["blue", "Client Area ada; website masih template"], ["ok", "12 bagian"], ["ok", "15 bagian"], ["ok", "Ada, tidak ditautkan"]], ["Privasi", "Tanggal berlaku", ["blue", "Tidak ada"], ["yellow", "[TANGGAL]"], ["ok", "April 2026"], ["na", ""]], ["Privasi", "Hak nasabah (UU PDP)", ["blue", "Tidak ada"], ["ok", "7 hak"], ["ok", "8 hak"], ["na", ""]], ["Privasi", "Laporan kebocoran 3x24 jam", ["blue", "Tidak ada"], ["ok", "Ada"], ["ok", "Ada"], ["na", ""]], ["Privasi", "Masa simpan", ["blue", "Umum, tanpa angka"], ["ok", "Min. 5 tahun"], ["ok", "Sesuai aturan AML"], ["na", ""]], ["Privasi", "Kontak privasi", ["blue", "Tidak ada"], ["blue", "cso@ (sementara)"], ["ok", "support@finex.co.id"], ["na", ""]], ["AML", "Kebijakan AML", ["blue", "Tidak ada"], ["ok", "Ada, 13 bagian"], ["no", "Tidak ada"], ["no", "Tidak ada"]], ["AML", "Disebut di Privasi", ["blue", "Tidak"], ["ok", "Ya"], ["ok", "Bag. 3 & 10"], ["no", "Tidak"]], ["AML", "PEP & EDD", ["blue", "Tidak ada"], ["ok", "Ada"], ["no", "Tidak ada"], ["ok", "Artikel PEP"]], ["AML", "Panduan CDD Standar", ["blue", "Tidak ada"], ["ok", "Rp10 jt / Rp25 jt"], ["ok", "Help Center"], ["ok", "Support Center"]], ["Lainnya", "Pengaduan nasabah", ["ok", "Halaman /pengaduan"], ["ok", "Sama"], ["ok", "Email + Bappebti"], ["na", ""]], ["Lainnya", "Halaman kontak", ["blue", "Error PHP"], ["blue", "Perbaiki"], ["ok", "Footer"], ["na", ""]], ["Lainnya", "Menu legal di aplikasi", ["na", "Belum ada aplikasi"], ["ok", "Menu Dokumen legal"], ["ok", "Dokumen legal"], ["no", "Tidak ada"]]], "docs": {"About Us": {"now": ["Latar Belakang: berdiri 2008", "Legalitas: izin Bappebti, BBJ, KBI, Aspebtindo, ISO 27001", "Rekening terpisah BCA & Panin"], "rev": ["Identitas + semua izin di pembuka dokumen", "Tambah susunan direksi & Direktur Kepatuhan"], "link": "https://panenkapitalberjangka.co.id/page/legalitas"}, "Terms of Service": {"now": ["Client Area: 28 bagian lengkap", "Website /terms-and-conditions: teks template", "Bag. 27 masih \"ganti link…\" + sebut VIDA"], "rev": ["7 poin wajib tahu", "28 bagian dalam 5 kelompok", "Tautan ke teks resmi"], "link": "https://cabinet.panenkapitalberjangka.co.id/terms"}, "Privacy Policy": {"now": ["Client Area: data, tujuan, penerima, simpan (umum)", "Tanpa hak nasabah, tanggal, kontak", "Website /privacy-policy: teks template"], "rev": ["12 bagian sesuai UU PDP", "7 hak nasabah, kebocoran 3x24 jam", "Simpan min. 5 tahun"], "link": "https://cabinet.panenkapitalberjangka.co.id/privacy-policy"}, "AML Policy": {"now": ["Tidak ada kebijakan AML", "Tidak disebut di Privasi / S&K", "Tidak ada panduan CDD"], "rev": ["Kebijakan AML 13 bagian", "KYC, CDD, CDD Standar, PEP, EDD, PPATK", "Batas Rp10 jt / Rp25 jt"], "link": null}}};
 
 const LAST_UPDATE = "15 Desember 2026";
 
@@ -2249,8 +2409,11 @@ const FINDINGS = [
     <div id="summary"></div>
     <h3>Temuan utama</h3>
     <ul id="findings"></ul>
+    <h3>Riwayat perubahan</h3>
+    <div id="changelog"></div>
   </section>
   <section id="panen" data-v="panen"></section>
+  <section id="todo" data-v="todo"></section>
   <section id="compare" data-v="compare"></section>
 </main>
 
@@ -2381,7 +2544,7 @@ for (const b of BROKERS) {
   });
 }
 // ---- views (halaman terpisah) + navigasi
-const VIEWS = [["home", "Ringkasan"], ["compare", "Bandingkan dokumen"], ["panen", "Panen vs Kompetitor"], ["finex-web", "Finex · Web"], ["finex-app", "Finex · Aplikasi"], ["mifx-web", "MIFX · Web"], ["mifx-app", "MIFX · Aplikasi"]];
+const VIEWS = [["home", "Ringkasan"], ["compare", "Bandingkan"], ["panen", "Panen vs Kompetitor"], ["todo", "Tindak lanjut"], ["finex-web", "Finex Web"], ["finex-app", "Finex App"], ["mifx-web", "MIFX Web"], ["mifx-app", "MIFX App"]];
 nav.innerHTML = VIEWS.map(([v, l]) => `<a href="#${v}" data-view="${v}">${esc(l)}</a>`).join("");
 document.body.insertAdjacentHTML("beforeend", `<div id="fab"><div id="fab-menu" hidden>${VIEWS.map(([v, l]) => `<a href="#${v}" data-view="${v}">${esc(l)}</a>`).join("")}</div>
   <button type="button" id="fab-btn" aria-label="Pindah halaman">☰ <span>Halaman</span></button></div>`);
@@ -2400,6 +2563,101 @@ function route() {
   if (target && view !== id) target.scrollIntoView(); else window.scrollTo(0, 0);
 }
 addEventListener("hashchange", route); route();
+
+// ---- fitur: skor, filter, checklist, riwayat, cari, export
+{
+  const Pn = PANEN, COLS = ["Panen sekarang", "Panen revisi", "Finex", "MIFX"];
+  const score = rows => COLS.map((c, i) => ({ c, ok: rows.filter(r => r[i + 2][0] === "ok").length, n: rows.length }));
+  const scoreH = rows => `<div class="scores">${score(rows).map(x => `<div class="sc"><div class="sc-h"><b>${esc(x.c)}</b><span>✓ ${x.ok}/${x.n}</span></div>
+    <div class="bar"><i style="width:${Math.round(x.ok / x.n * 100)}%"></i></div></div>`).join("")}</div>`;
+  const tools = `<div class="tools"><label class="only"><input type="checkbox" class="only-cb"> Tampilkan yang perlu ditindaklanjuti saja</label>
+    <button type="button" class="act act-word xls-btn">⬇ Export Excel</button></div>`;
+  // Panen page: scores + tools above legend
+  const pn = document.getElementById("panen");
+  pn.querySelector(".pn-legend").insertAdjacentHTML("beforebegin", scoreH(Pn.matrix) + tools);
+  // compare panes: scores per doc + tools
+  const DOCS2 = ["About Us", "S&K", "Privasi", "AML"];
+  document.querySelectorAll("#compare .tabpane").forEach((p, i) => p.querySelector(".pn-legend").insertAdjacentHTML("beforebegin", scoreH(Pn.matrix.filter(r => r[0] === DOCS2[i])) + tools));
+  // mark rows needing action
+  document.querySelectorAll("table.cmp").forEach(t => {
+    let grp = null;
+    [...t.rows].forEach(tr => {
+      if (tr.classList.contains("grp")) { grp = tr; return; }
+      const c = [...tr.cells].slice(1, 3).map(td => td.className);
+      if (c.some(x => /pc-blue|pc-yellow/.test(x))) { tr.classList.add("need"); grp && grp.classList.add("has-need"); }
+    });
+  });
+  document.addEventListener("change", e => {
+    if (!e.target.classList.contains("only-cb")) return;
+    const on = e.target.checked;
+    document.querySelectorAll(".only-cb").forEach(cb => cb.checked = on);
+    document.querySelectorAll("table.cmp").forEach(t => t.classList.toggle("only-need", on));
+  });
+  // checklist page
+  const ST = { belum: ["Belum", "st-no"], proses: ["Proses", "st-part"], selesai: ["Selesai", "st-ok"] };
+  const cnt = k => TODO.filter(t => t.status === k).length;
+  document.getElementById("todo").innerHTML = `<h2>Tindak lanjut Panen</h2>
+    <div class="todo-sum"><span class="pill st-no">Belum ${cnt("belum")}</span><span class="pill st-part">Proses ${cnt("proses")}</span><span class="pill st-ok">Selesai ${cnt("selesai")}</span>
+    <div class="bar big"><i style="width:${Math.round(cnt("selesai") / TODO.length * 100)}%"></i></div></div>
+    <div class="tools"><button type="button" class="act act-word xls-btn">⬇ Export Excel</button></div>
+    <div class="tscroll"><table class="todo"><tr><th>#</th><th>Tindak lanjut</th><th>Dokumen</th><th>Prioritas</th><th>PIC</th><th>Tenggat</th><th>Status</th></tr>
+    ${TODO.map((t, i) => `<tr><td>${i + 1}</td><td>${esc(t.item)}</td><td>${esc(t.doc)}</td><td><span class="pr pr-${t.prio.toLowerCase()}">${esc(t.prio)}</span></td>
+      <td>${t.pic ? esc(t.pic) : '<span class="ph">isi</span>'}</td><td>${t.due ? esc(t.due) : '<span class="ph">isi</span>'}</td><td><span class="pill ${ST[t.status][1]}">${ST[t.status][0]}</span></td></tr>`).join("")}</table></div>
+    <p class="note">Cara update: buka index.html di GitHub, cari <b>const TODO</b>, isi pic, due, dan status ("belum", "proses", "selesai"), lalu Commit. Halaman ikut berubah dalam 1–2 menit.</p>`;
+  // changelog
+  document.getElementById("changelog").innerHTML = `<table class="log">${CHANGELOG.map(([d, b, c, u]) => `<tr><td class="d">${esc(d)}</td><td><b>${esc(b)}</b></td><td>${esc(c)} <a class="src" href="${u}" target="_blank" rel="noopener">↗</a></td></tr>`).join("")}</table>`;
+  // export Excel (SheetJS dimuat saat tombol diklik)
+  const IC = { ok: "✓", blue: "✎ perlu diganti", yellow: "! placeholder", no: "✗", na: "–" };
+  function exportXls() {
+    const go = () => {
+      const X = window.XLSX, wb = X.utils.book_new();
+      const m = [["Dokumen", "Aspek", ...COLS.flatMap(c => [c, c + " (status)"])]].concat(Pn.matrix.map(r => [r[0], r[1], ...r.slice(2).flatMap(c => [c[1], IC[c[0]]])]));
+      const ws1 = X.utils.aoa_to_sheet(m); ws1["!cols"] = [{ wch: 10 }, { wch: 28 }, ...Array(8).fill({ wch: 26 })];
+      X.utils.book_append_sheet(wb, ws1, "Perbandingan");
+      const sc = [["Kolom", "Sudah baik (✓)", "Total aspek", "Persen"]].concat(score(Pn.matrix).map(x => [x.c, x.ok, x.n, Math.round(x.ok / x.n * 100) + "%"]));
+      X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet(sc), "Skor");
+      const td = X.utils.aoa_to_sheet([["#", "Tindak lanjut", "Dokumen", "Prioritas", "PIC", "Tenggat", "Status"]].concat(TODO.map((t, i) => [i + 1, t.item, t.doc, t.prio, t.pic, t.due, ST[t.status][0]])));
+      td["!cols"] = [{ wch: 4 }, { wch: 70 }, { wch: 10 }, { wch: 10 }, { wch: 18 }, { wch: 14 }, { wch: 10 }];
+      X.utils.book_append_sheet(wb, td, "Tindak lanjut");
+      X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet([["Tanggal", "Broker", "Perubahan", "Sumber"]].concat(CHANGELOG)), "Riwayat");
+      X.writeFile(wb, "Perbandingan-Panen-Finex-MIFX.xlsx");
+    };
+    if (window.XLSX) return go();
+    const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; sc.onload = go;
+    sc.onerror = () => alert("Gagal memuat modul Excel. Coba lagi saat online."); document.head.appendChild(sc);
+  }
+  document.addEventListener("click", e => { if (e.target.closest(".xls-btn")) exportXls(); });
+}
+// ---- pencarian di semua halaman
+{
+  const box = document.createElement("div"); box.className = "search";
+  box.innerHTML = `<input type="search" id="q" placeholder="Cari di semua halaman… (mis. 3x24, PEP)" aria-label="Cari"><div id="qres" hidden></div>`;
+  document.getElementById("nav").after(box);
+  const label = Object.fromEntries(VIEWS);
+  const items = () => [...document.querySelectorAll("[data-v] li, [data-v] td, [data-v] p, [data-v] figcaption, [data-v] .step-desc")]
+    .filter(el => el.textContent.trim().length > 3 && !el.querySelector("li, td, p"));
+  const q = box.querySelector("#q"), res = box.querySelector("#qres");
+  q.addEventListener("input", () => {
+    const k = q.value.trim().toLowerCase().replace(/\s+/g, " ");
+    if (k.length < 2) { res.hidden = true; return; }
+    const norm = t => t.toLowerCase().replace(/\s+/g, " ").replace(/×/g, "x").replace(/ x /g, "x");
+    const kk = norm(k).replace(/ x /g, "x");
+    const hits = items().filter(el => norm(el.textContent).replace(/ /g, "").includes(kk.replace(/ /g, ""))).slice(0, 40);
+    res.innerHTML = hits.length ? hits.map((el, i) => { const v = el.closest("[data-v]").dataset.v.split(" ")[0]; const t = el.textContent.trim().replace(/\s+/g, " ");
+      return `<button type="button" data-i="${i}"><span class="qv">${esc(label[v] || v)}</span>${esc(t.length > 140 ? t.slice(0, 140) + "…" : t)}</button>`; }).join("") : `<div class="qnone">Tidak ditemukan.</div>`;
+    res._hits = hits; res.hidden = false;
+  });
+  res.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const el = res._hits[+b.dataset.i], holder = el.closest("[data-v]"), v = holder.dataset.v.split(" ")[0];
+    const pane = el.closest(".tabpane"); if (pane) document.querySelector(`#compare .tab[data-tab="${pane.dataset.pane}"]`).click();
+    if (location.hash.slice(1) !== v) location.hash = v; else route();
+    res.hidden = true;
+    setTimeout(() => { el.scrollIntoView({ block: "center" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2200); }, 80);
+  });
+  document.addEventListener("click", e => { if (!box.contains(e.target)) res.hidden = true; });
+}
+
 
 const lb = document.getElementById("lightbox");
 document.addEventListener("click", e => {

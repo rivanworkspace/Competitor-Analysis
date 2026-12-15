@@ -26,3 +26,8 @@ Keduanya bisa diunduh lewat tombol di bagian atas halaman. Kalau isi `index.html
 4. Screenshot baru ditaruh di folder `assets/`.
 5. Untuk menambah broker baru, salin satu objek broker di `BROKERS` lalu ganti isinya.
 6. Commit dan push.
+
+## Update tindak lanjut Panen & riwayat
+- Buka `index.html` di GitHub, klik ikon pensil, cari `const TODO`.
+- Isi `pic` (nama), `due` (tenggat) dan `status` (`"belum"`, `"proses"`, atau `"selesai"`), lalu Commit. Halaman Tindak lanjut, skor, dan export Excel ikut berubah dalam 1–2 menit.
+- Riwayat perubahan ada di `const CHANGELOG` (format: tanggal, broker, perubahan, sumber).
