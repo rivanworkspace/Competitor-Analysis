@@ -32,14 +32,15 @@
         <button type="button" class="act act-word xls-btn">⬇ Export Excel</button>
         <span class="sp"></span><span class="te-st"></span>
       </div>
+      <div class="te-legend"><span class="tl tl-tinggi">● Tinggi</span><span class="tl tl-sedang">● Sedang</span><span class="tl tl-rendah">● Rendah</span><span class="tl tl-done">Selesai = abu-abu</span></div>
       <div class="tscroll"><table class="todo"><tr><th>#</th><th>Tindak lanjut</th><th>Dokumen</th><th>Prioritas</th><th>PIC</th><th>Tenggat</th><th>Status</th><th></th></tr>
-      ${TODO.map((t, i) => `<tr data-i="${i}" class="s-${t.status}"><td>${i + 1}</td>
+      ${TODO.map((t, i) => `<tr data-i="${i}" class="s-${t.status}"><td class="pb pb-${(t.prio || "").toLowerCase()}">${i + 1}</td>
         <td><div contenteditable="true" data-f="item">${ES(t.item)}</div></td>
         <td><select data-f="doc">${DOCS.map(d => `<option${d === t.doc ? " selected" : ""}>${ES(d)}</option>`).join("")}</select></td>
-        <td><select data-f="prio">${PRIO.map(d => `<option${d === t.prio ? " selected" : ""}>${d}</option>`).join("")}</select></td>
+        <td><select data-f="prio" class="prio prio-${(t.prio || "").toLowerCase()}">${PRIO.map(d => `<option${d === t.prio ? " selected" : ""}>${d}</option>`).join("")}</select></td>
         <td><input type="text" data-f="pic" value="${ES(t.pic)}" placeholder="nama"></td>
         <td><input type="date" data-f="due" value="${ES(t.due)}"></td>
-        <td><select data-f="status">${Object.entries(STL).map(([k, v]) => `<option value="${k}"${k === t.status ? " selected" : ""}>${v[0]}</option>`).join("")}</select></td>
+        <td><select data-f="status" class="stsel st-${t.status}">${Object.entries(STL).map(([k, v]) => `<option value="${k}"${k === t.status ? " selected" : ""}>${v[0]}</option>`).join("")}</select></td>
         <td><button type="button" class="del" title="Hapus baris" aria-label="Hapus baris">✕</button></td></tr>`).join("")}</table></div>
       <div class="gh-box">
         <b>Simpan untuk semua orang (GitHub).</b> Perubahan otomatis tersimpan di browser ini. Klik <b>Simpan</b> untuk menyimpan ke GitHub agar tim melihat versi yang sama.
@@ -71,7 +72,8 @@
     const f = e.target.dataset.f, tr = e.target.closest("tr[data-i]"); if (!f || !tr) return;
     const t = TODO[+tr.dataset.i];
     t[f] = f === "item" ? e.target.innerText.trim() : e.target.value;
-    if (f === "status") { tr.className = "s-" + t.status; summary(); }
+    if (f === "status") { tr.className = "s-" + t.status; e.target.className = "stsel st-" + t.status; summary(); }
+    if (f === "prio") { e.target.className = "prio prio-" + t.prio.toLowerCase(); tr.querySelector("td").className = "pb pb-" + t.prio.toLowerCase(); }
     saveDraft();
   });
   root.addEventListener("keydown", e => { if (e.target.matches("[contenteditable]") && e.key === "Enter") { e.preventDefault(); e.target.blur(); } });

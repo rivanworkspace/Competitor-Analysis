@@ -195,6 +195,19 @@
   table.todo input,table.todo select{font:inherit;font-size:13px;border:1px solid #D5DAE1;border-radius:6px;padding:4px 6px;background:#fff;max-width:100%}
   table.todo input[type=text]{width:120px} table.todo .del{border:0;background:none;color:#9E2A1C;cursor:pointer;font-size:16px}
   table.todo tr.s-selesai td [contenteditable]{text-decoration:line-through;color:#7A8492}
+  /* prioritas */
+  table.todo select.prio{font-weight:700;border-width:1.5px}
+  .prio-tinggi{background:#FDECEA!important;color:#B42318!important;border-color:#F3A79F!important}
+  .prio-sedang{background:#FFF4D6!important;color:#8A5A00!important;border-color:#F0CF7A!important}
+  .prio-rendah{background:#E8F5E9!important;color:#1B5E20!important;border-color:#9FD3A5!important}
+  table.todo td.pb{font-weight:800;box-shadow:inset 5px 0 0 #C9CFD8}
+  table.todo td.pb-tinggi{box-shadow:inset 5px 0 0 #D92D20} table.todo td.pb-sedang{box-shadow:inset 5px 0 0 #E0A800} table.todo td.pb-rendah{box-shadow:inset 5px 0 0 #2E9E48}
+  table.todo select.stsel{font-weight:700} .st-belum{color:#9E2A1C!important} .st-proses{color:#8A5A00!important;background:#FFF8E6!important} .st-selesai{color:#1F7A3A!important;background:#E8F5E9!important}
+  table.todo tr.s-selesai td{background:#F1F2F4!important;color:#9AA1AB}
+  table.todo tr.s-selesai td > *:not(.stsel):not(.del){opacity:.5}
+  table.todo tr.s-selesai td.pb{box-shadow:inset 5px 0 0 #C9CFD8}
+  .te-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;font-weight:700;margin:0 0 8px}
+  .tl-tinggi{color:#D92D20} .tl-sedang{color:#B88A00} .tl-rendah{color:#2E9E48} .tl-done{color:#8A93A0}
   .gh-box{border:1px solid #D5DAE1;border-radius:10px;padding:10px 12px;background:#F7F9FC;margin:8px 0;font-size:13px}
   .gh-box input{font:inherit;width:min(420px,100%);padding:5px 8px;border:1px solid #C9CFD8;border-radius:6px}
   /* side by side */
@@ -2848,7 +2861,7 @@ document.addEventListener("click", e => {
   else if (lb.contains(e.target)) lb.style.display = "none";
 });
 </script>
-<script src="data/sbs.js?v=20261215134044"></script>
-<script src="app-extra.js?v=20261215134044"></script>
+<script src="data/sbs.js?v=20261215135354"></script>
+<script src="app-extra.js?v=20261215135354"></script>
 </body>
 </html>
