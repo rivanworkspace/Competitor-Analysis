@@ -2712,7 +2712,7 @@ for (const b of BROKERS) {
     c += `<div class="tabpane" data-pane="${i}" hidden>${legend}${matrix(Pn.matrix.filter(r => r[0] === DOCMAP[d]))}
       <div class="cgrid">
         <div class="cc cc-panen"><div class="cc-h"><span class="thlogo"><img src="assets/logos/panen.png?v=20261215172942" alt="Panen"></span><span class="thsub">Sekarang</span></div><ul>${P0.now.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${P0.link ? `<div class="acts"><a class="act act-link" href="${P0.link}" target="_blank" rel="noopener">🔗 Dokumen resmi</a></div>` : ""}</div>
-        <div class="cc cc-rev"><div class="cc-h"><span class="thlogo"><img src="assets/logos/panen.png?v=20261215172942" alt="Panen"></span><span class="thsub">Revisi</span></div><ul>${P0.rev.map(t => `<li>${esc(t)}</li>`).join("")}</ul><div class="acts">${acts(Pn.downloads.filter(a => a.t === "word" && a.l.startsWith({ "About Us": "Kebijakan Privasi", "Terms of Service": "S&K", "Privacy Policy": "Kebijakan Privasi", "AML Policy": "Kebijakan AML" }[d])))}</div></div>
+        <div class="cc cc-rev"><div class="cc-h"><span class="thlogo"><img src="assets/logos/panen.png?v=20261215172942" alt="Panen"></span><span class="thsub">Revisi</span></div><ul>${P0.rev.map(t => `<li>${esc(t)}</li>`).join("")}</ul><div class="acts">${d === "About Us" ? acts([{ t: "word", l: "Word revisi (lengkap)", h: "downloads/panen/Panen-Tentang-Kami-revisi-lengkap.docx" }, { t: "link", l: "Versi lengkap", h: "#akun" }]) : acts(Pn.downloads.filter(a => a.t === "word" && a.l.startsWith({ "About Us": "Kebijakan Privasi", "Terms of Service": "S&K", "Privacy Policy": "Kebijakan Privasi", "AML Policy": "Kebijakan AML" }[d])))}</div></div>
         ${[F, M].map(sb(d, i)).join("")}
       </div></div>`;
   });
@@ -2738,7 +2738,7 @@ for (const b of BROKERS) {
     "AML Policy": []
   };
   const panenRev = {
-    "About Us": [{ t: "word", l: "Word revisi (ringkasan)", h: "downloads/panen/Panen-Tentang-Perusahaan-ringkasan.docx" }],
+    "About Us": [{ t: "word", l: "Word revisi (lengkap)", h: "downloads/panen/Panen-Tentang-Kami-revisi-lengkap.docx" }, { t: "pdf", l: "PDF revisi", h: "downloads/panen/Panen-Tentang-Kami-revisi-lengkap.pdf" }, { t: "link", l: "Lihat di halaman", h: "#akun" }],
     "Terms of Service": [{ t: "word", l: "Word revisi (28 bagian)", h: pw("S&K") }],
     "Privacy Policy": [{ t: "word", l: "Word revisi", h: pw("Kebijakan Privasi") }],
     "AML Policy": [{ t: "word", l: "Word revisi", h: pw("Kebijakan AML") }]
@@ -2876,7 +2876,7 @@ document.addEventListener("click", e => {
 </script>
 <script src="data/sbs.js?v=20261215172942"></script>
 <script src="app-extra.js?v=20261215172942"></script>
-<script src="data/akun.js?v=20261216a"></script>
-<script src="akun.js?v=20261216a"></script>
+<script src="data/akun.js?v=20261216b"></script>
+<script src="akun.js?v=20261216b"></script>
 </body>
 </html>

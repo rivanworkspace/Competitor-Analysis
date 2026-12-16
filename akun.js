@@ -167,8 +167,9 @@
     const modes = d.rewrite ? [["mark", "Revisi"], ["asli", "Asli (website)"], ["both", "Berdampingan"]] : [["mark", "Revisi + tanda"], ["clean", "Revisi bersih"], ["asli", "Asli"], ["both", "Berdampingan"]];
     if (!modes.some(m => m[0] === mode)) mode = "mark";
     const pdf = d.pdf ? `<a class="act act-pdf" href="downloads/panen/akun/${encodeURIComponent(d.pdf)}" target="_blank" rel="noopener">📄 PDF asli</a>` : "";
+    const dl = (d.dl || []).map(([t, l, h]) => `<a class="act act-${t}" href="${h}" ${t === "word" ? "download" : 'target="_blank" rel="noopener"'}>${l}</a>`).join("");
     let h = `<div class="ak-head"><div><h3>${d.no ? E(d.no) + ". " : ""}${E(d.title)}</h3><p class="ak-sub">${E(d.form || "")}${nOps(d) ? ` · ${nOps(d)} perubahan` : ""}${d.note ? " · " + E(d.note) : ""}</p></div>
-      <div class="acts">${pdf}<button type="button" class="act act-word ak-print">🖨 Cetak / PDF</button></div></div>
+      <div class="acts">${dl}${pdf}<button type="button" class="act act-word ak-print">🖨 Cetak / PDF</button></div></div>
       <div class="ak-modes">${modes.map(([k, l]) => `<button type="button" data-m="${k}" class="${k === mode ? "on" : ""}">${l}</button>`).join("")}</div>`;
     const notes = d.ops.map((o, i) => `<li><a href="#" data-go="${i}">${E(o.note)}</a></li>`).join("");
     if (notes || (d.checks || []).length) h += `<div class="ak-panels">${notes ? `<div class="ak-box"><h5>Catatan perubahan (${d.ops.length})</h5><ol>${notes}</ol></div>` : ""}${(d.checks || []).length ? `<div class="ak-box chk"><h5>⚠ Perlu dicek tim Kepatuhan</h5><ol>${d.checks.map(c => `<li>${E(c)}</li>`).join("")}</ol></div>` : ""}</div>`;
