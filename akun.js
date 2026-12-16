@@ -48,6 +48,7 @@
   #akun .paper .yn{display:flex;gap:18px;align-items:center;margin:14px 0 6px;flex-wrap:wrap} #akun .paper .yn .lbl{min-width:220px;font-weight:600}
   #akun .paper .yn span.r{display:inline-flex;gap:6px;align-items:center} #akun .paper .yn span.r:before{content:"";width:14px;height:14px;border:1.5px solid #7b8794;border-radius:50%}
   #akun .paper .warn{border:2px solid #C62828;background:#FFF5F5;border-radius:8px;padding:10px 14px;margin:12px 0;font-weight:600;text-align:center}
+  #akun .paper .ednote{background:#FFF1A8;border-left:4px solid #E6B800;border-radius:4px;padding:6px 10px;margin:8px 0 12px;font-size:12.5px;color:#5A4500} #akun .paper .ednote b{color:#7A5B00}
   #akun .paper .fn{font-size:12px;color:var(--muted);margin:6px 0}
   #akun .paper table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:13px}
   #akun .paper td,#akun .paper th{border:1px solid #DDE3EA;padding:7px 10px;text-align:left;vertical-align:middle}
@@ -136,6 +137,7 @@
         case "Q": out.push(`<p class="q ${cls}">${I(rest)}${mk}</p>`); break;
         case "C": out.push(`<p class="c ${cls}">${I(rest)}${mk}</p>`); break;
         case "W": out.push(`<div class="warn ${cls}">${I(rest)}${mk}</div>`); break;
+        case "NOTE": out.push(`<div class="ednote ${cls}"><b>CATATAN (hapus sebelum diterbitkan):</b> ${I(rest)}${mk}</div>`); break;
         case "FN": out.push(`<div class="fn ${cls}">${I(rest)}${mk}</div>`); break;
         case "BL": out.push(`<div class="bl ${cls}">${I(rest)}${mk}</div>`); break;
         case "N1": out.push(`<div class="n1 ${cls}"><b>${I(parts[0])}</b><div>${I(parts.slice(1).join("|"))}${mk}</div></div>`); break;
