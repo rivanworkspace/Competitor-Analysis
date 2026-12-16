@@ -2593,6 +2593,7 @@ const FINDINGS = [
   <section id="todo" data-v="todo"></section>
   <section id="sbs" data-v="sbs"></section>
   <section id="download" data-v="download"></section>
+  <section id="akun" data-v="akun"></section>
   <section id="compare" data-v="compare"></section>
 </main>
 
@@ -2756,7 +2757,7 @@ for (const b of BROKERS) {
   });
   document.getElementById("download").innerHTML = t + `</table></div>`;
 }
-const VIEWS = [["home", "Ringkasan"], ["compare", "Panen vs Kompetitor"], ["todo", "Tindak lanjut"], ["sbs", "Berdampingan"], ["download", "Download"], ["finex-web", "Finex Web"], ["finex-app", "Finex App"], ["mifx-web", "MIFX Web"], ["mifx-app", "MIFX App"]];
+const VIEWS = [["home", "Ringkasan"], ["compare", "Panen vs Kompetitor"], ["todo", "Tindak lanjut"], ["sbs", "Berdampingan"], ["download", "Download"], ["akun", "Dokumen Panen"], ["finex-web", "Finex Web"], ["finex-app", "Finex App"], ["mifx-web", "MIFX Web"], ["mifx-app", "MIFX App"]];
 nav.innerHTML = VIEWS.map(([v, l]) => `<a href="#${v}" data-view="${v}">${esc(l)}</a>`).join("");
 document.body.insertAdjacentHTML("beforeend", `<div id="fab"><div id="fab-menu" hidden>${VIEWS.map(([v, l]) => `<a href="#${v}" data-view="${v}">${esc(l)}</a>`).join("")}</div>
   <button type="button" id="fab-btn" aria-label="Pindah halaman">☰ <span>Halaman</span></button></div>`);
@@ -2875,5 +2876,7 @@ document.addEventListener("click", e => {
 </script>
 <script src="data/sbs.js?v=20261215172942"></script>
 <script src="app-extra.js?v=20261215172942"></script>
+<script src="data/akun.js?v=20261216a"></script>
+<script src="akun.js?v=20261216a"></script>
 </body>
 </html>
