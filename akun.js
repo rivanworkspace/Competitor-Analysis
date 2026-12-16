@@ -39,7 +39,7 @@
   #akun .paper .n2{display:grid;grid-template-columns:34px 1fr;margin:0 0 6px 28px}
   #akun .paper .n3{display:grid;grid-template-columns:30px 1fr;margin:0 0 4px 62px}
   #akun .paper .bl{margin:0 0 6px 18px;position:relative} #akun .paper .bl:before{content:"•";position:absolute;left:-14px;color:var(--navy)}
-  #akun .paper .kv{display:grid;grid-template-columns:minmax(150px,38%) 1fr;gap:10px;padding:5px 0;border-bottom:1px dashed #E5E9EF}
+  #akun .paper .kv{display:grid;grid-template-columns:minmax(150px,38%) 1fr;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed #E5E9EF}
   #akun .paper .kv.i{margin-left:28px;grid-template-columns:minmax(120px,30%) 1fr}
   #akun .paper .kv .k{color:#3a4350} #akun .paper .kv .v{font-weight:600}
   #akun .paper .f{display:grid;grid-template-columns:minmax(150px,38%) 1fr;gap:10px;align-items:center;margin:5px 0}
@@ -50,7 +50,8 @@
   #akun .paper .warn{border:2px solid #C62828;background:#FFF5F5;border-radius:8px;padding:10px 14px;margin:12px 0;font-weight:600;text-align:center}
   #akun .paper .fn{font-size:12px;color:var(--muted);margin:6px 0}
   #akun .paper table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:13px}
-  #akun .paper td,#akun .paper th{border:1px solid #DDE3EA;padding:6px 8px;text-align:left;vertical-align:top}
+  #akun .paper td,#akun .paper th{border:1px solid #DDE3EA;padding:7px 10px;text-align:left;vertical-align:middle}
+  #akun .paper td.yr{width:70px;text-align:center;font-weight:700;color:var(--navy);background:#EEF3F9}
   #akun .paper th{background:#F1F5FA;color:var(--navy);font-weight:700}
   #akun .paper .party{margin:10px 0 2px;font-weight:700}
   #akun del.ch{background:#FDE7E7;color:#9E2A1C;text-decoration:line-through;border-radius:3px;padding:0 2px}
@@ -121,7 +122,7 @@
       const parts = rest.split("|");
       if (/^T[23H]$/.test(code)) {
         if (!tbl) tbl = [];
-        const cells = parts.map(x => code === "TH" ? `<th>${I(x)}</th>` : `<td>${I(x)}</td>`).join("");
+        const cells = parts.map((x, k) => code === "TH" ? `<th>${I(x)}</th>` : `<td${k === 0 && /^\d{4}$/.test(x) ? ' class="yr"' : ""}>${IB(x)}</td>`).join("");
         tbl.push(`<tr${C}>${cells.replace(/<\/t[dh]>$/, mk + "$&")}</tr>`); return;
       }
       flush();
